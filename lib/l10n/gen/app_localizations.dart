@@ -914,11 +914,17 @@ abstract class AppLocalizations {
   /// **'Surprise · all families'**
   String get styleSummaryAll;
 
-  /// No description provided for @styleNumbered.
+  /// No description provided for @styleNamed.
   ///
   /// In en, this message translates to:
-  /// **'{family} {n}'**
-  String styleNumbered(String family, int n);
+  /// **'{family} · {variant}'**
+  String styleNamed(String family, String variant);
+
+  /// The colour or variant part of a style name; the key is the end of the recipe name.
+  ///
+  /// In en, this message translates to:
+  /// **'{variant, select, amber{Amber} blue{Blue} blue_pink{Blue & pink} board{Chalkboard} charcoal{Charcoal} classic{Classic} cream{Cream} dark{Dark} desert{Desert} dracula{Midnight violet} earth{Earth} forest{Forest} green_red{Green & red} grid{Grid} grid_green{Green grid} ink{Ink} ivory{Ivory} lined{Lined} mint{Mint} mustard{Mustard} navy{Navy} night{Night} ocean{Ocean} olive{Olive} orange_teal{Orange & teal} paper{Paper} pastel{Pastel} phosphor{Phosphor} pink_blue{Pink & blue} plum{Plum} red{Red} rose{Rose} sage{Sage} sea{Sea} sepia{Sepia} slate{Slate} solar{Solar} sunset{Sunset} teal{Teal} walnut{Walnut} yellow{Yellow} yellow_violet{Yellow & violet} other{{variant}}}'**
+  String styleVariant(String variant);
 
   /// No description provided for @welcomeTitle.
   ///

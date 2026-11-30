@@ -458,8 +458,58 @@ class AppLocalizationsTr extends AppLocalizations {
   String get styleSummaryAll => 'Sürpriz · bütün aileler';
 
   @override
-  String styleNumbered(String family, int n) {
-    return '$family $n';
+  String styleNamed(String family, String variant) {
+    return '$family · $variant';
+  }
+
+  @override
+  String styleVariant(String variant) {
+    String _temp0 = intl.Intl.selectLogic(variant, {
+      'amber': 'Kehribar',
+      'blue': 'Mavi',
+      'blue_pink': 'Mavi ve pembe',
+      'board': 'Kara tahta',
+      'charcoal': 'Kömür',
+      'classic': 'Klasik',
+      'cream': 'Krem',
+      'dark': 'Koyu',
+      'desert': 'Çöl',
+      'dracula': 'Gece moru',
+      'earth': 'Toprak',
+      'forest': 'Orman',
+      'green_red': 'Yeşil ve kırmızı',
+      'grid': 'Kareli',
+      'grid_green': 'Yeşil kareli',
+      'ink': 'Mürekkep',
+      'ivory': 'Fildişi',
+      'lined': 'Çizgili',
+      'mint': 'Nane',
+      'mustard': 'Hardal',
+      'navy': 'Lacivert',
+      'night': 'Gece',
+      'ocean': 'Okyanus',
+      'olive': 'Zeytin',
+      'orange_teal': 'Turuncu ve petrol',
+      'paper': 'Kağıt',
+      'pastel': 'Pastel',
+      'phosphor': 'Fosfor',
+      'pink_blue': 'Pembe ve mavi',
+      'plum': 'Erik',
+      'red': 'Kırmızı',
+      'rose': 'Gül',
+      'sage': 'Adaçayı',
+      'sea': 'Deniz',
+      'sepia': 'Sepya',
+      'slate': 'Arduvaz',
+      'solar': 'Güneş',
+      'sunset': 'Gün batımı',
+      'teal': 'Petrol',
+      'walnut': 'Ceviz',
+      'yellow': 'Sarı',
+      'yellow_violet': 'Sarı ve mor',
+      'other': '$variant',
+    });
+    return '$_temp0';
   }
 
   @override

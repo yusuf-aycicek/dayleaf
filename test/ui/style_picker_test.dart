@@ -23,6 +23,23 @@ void main() {
     ).load();
   });
 
+  test('every style has a translated, unique name in both languages', () {
+    for (final l10n in [en, tr]) {
+      final names = <String>{};
+      for (final r in book.recipes) {
+        final label = recipeLabel(l10n, book, r);
+        // The select message falls back to the raw key when a variant has
+        // no translation; a raw key contains "_" or is all lowercase.
+        final variant = l10n.styleVariant(recipeVariant(r));
+        expect(variant, isNot(recipeVariant(r)), reason: r.name);
+        expect(names.add(label), isTrue, reason: 'duplicate $label');
+      }
+    }
+    final ivory = book.byName('dictionary_ivory')!;
+    expect(recipeLabel(tr, book, ivory), 'Sözlük · Fildişi');
+    expect(recipeLabel(en, book, ivory), 'Dictionary · Ivory');
+  });
+
   // Regression: the previews said "ENGLISH WORD" above a motivation line.
   test('the preview shows an item of the badge category', () {
     for (final c in ContentCatalog.categories) {
@@ -106,7 +123,7 @@ void main() {
         book,
         const UserSettings(styleSurprise: false, styleName: 'terminal_ocean'),
       ),
-      'Terminal 3',
+      'Terminal · Okyanus',
     );
   });
 }

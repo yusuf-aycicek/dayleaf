@@ -1,12 +1,16 @@
+import 'dart:typed_data';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../app/daily_wallpaper_service.dart';
 import '../../app/providers.dart';
 import '../../core/app_config.dart';
+import '../../core/clock.dart';
 import '../../data/content_models.dart';
 import '../../domain/user_settings.dart';
 import '../../l10n/gen/app_localizations.dart';
+import '../../rendering/wallpaper_renderer.dart';
 import '../design/components.dart';
 import '../design/palette.dart';
 import '../labels.dart';
@@ -315,7 +319,7 @@ class _WelcomePage extends StatelessWidget {
                     crossAxisAlignment: CrossAxisAlignment.stretch,
                     children: [
                       _TopBar(counter: counter, showBack: false),
-                      const SizedBox(height: 96),
+                      const SizedBox(height: 64),
                       MisprintTitle(l10n.welcomeTitle, size: 40),
                       const SizedBox(height: 16),
                       Text(
@@ -347,6 +351,9 @@ class _WelcomePage extends StatelessWidget {
                       ),
                       const Spacer(),
                       const SizedBox(height: 28),
+                      const _WelcomePhone(),
+                      const SizedBox(height: 28),
+                      const Spacer(),
                       GroupLabel(
                         l10n.welcomeLanguage,
                         padding: const EdgeInsets.only(bottom: 10),
@@ -404,6 +411,90 @@ class _WelcomePage extends StatelessWidget {
           ),
         ),
       ],
+    );
+  }
+}
+
+/// A sample wallpaper for the welcome page: the day's style (one of the
+/// families that suit words) with a word in the app language. Drawn on
+/// the device like every wallpaper; nothing is downloaded.
+final _welcomeSample = FutureProvider.autoDispose.family<Uint8List?, String>((
+  ref,
+  language,
+) async {
+  final book = await ref.watch(styleBookProvider.future);
+  final library = await ref.watch(contentLibraryProvider.future);
+  final service = ref.read(serviceProvider);
+  final day = dayIndexOf(service.clock.now());
+  final recipes = [
+    for (final r in book.recipes)
+      if (r.family.fits.contains('english_words')) r,
+  ];
+  if (recipes.isEmpty) return null;
+  final recipe = recipes[day % recipes.length];
+  final sample = previewSample(
+    library: library,
+    categoryId: 'english_words',
+    level: CefrLevel.b1,
+    l10n: lookupAppLocalizations(Locale(language)),
+    day: day,
+  );
+  final rendered = await WallpaperRenderer.render(
+    content: sample,
+    recipe: recipe,
+    width: 360,
+    height: 800,
+  );
+  try {
+    return await WallpaperRenderer.encodePng(rendered.image);
+  } finally {
+    rendered.dispose();
+  }
+});
+
+/// The sample wallpaper in a small, slightly tilted phone frame.
+class _WelcomePhone extends ConsumerWidget {
+  const _WelcomePhone();
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final p = DayleafPalette.of(context);
+    final lang = Localizations.localeOf(context).languageCode;
+    final bytes = ref.watch(_welcomeSample(lang)).value;
+    // Fixed size whatever the text scale: it is a picture, not text.
+    const width = 118.0;
+    return ExcludeSemantics(
+      child: Center(
+        child: Transform.rotate(
+          angle: 0.07,
+          child: Container(
+            width: width,
+            height: width * 800 / 360,
+            decoration: BoxDecoration(
+              color: p.card,
+              borderRadius: BorderRadius.circular(18),
+              border: Border.all(color: p.line, width: kInkBorder),
+              boxShadow: [
+                BoxShadow(
+                  color: p.buttonShadow,
+                  offset: kHardShadow,
+                  blurRadius: 0,
+                ),
+              ],
+            ),
+            child: ClipRRect(
+              borderRadius: BorderRadius.circular(18 - kInkBorder),
+              child: bytes == null
+                  ? const SizedBox.expand()
+                  : Image.memory(
+                      bytes,
+                      fit: BoxFit.cover,
+                      gaplessPlayback: true,
+                    ),
+            ),
+          ),
+        ),
+      ),
     );
   }
 }

@@ -7,6 +7,9 @@
 // docs/design/catalog/<recipe name>.png (540x1200, Turkish, 10 Nov 2026).
 // Category samples: one image per category in the recipe it is paired
 // with, saved as docs/design/catalog/categories/<category>.png.
+// Store wallpapers: a few recipes in both languages for the Google Play
+// graphics (tools/store/store_graphics.py), saved as
+// docs/store/wallpapers/<language>/<recipe>.png.
 @Tags(['golden'])
 library;
 
@@ -19,6 +22,17 @@ import '../helpers/samples.dart';
 import 'test_fonts.dart';
 
 const catalogDir = 'docs/design/catalog';
+const storeDir = 'docs/store/wallpapers';
+
+/// The recipes on the store graphics, each with the category it shows.
+const storeSamples = {
+  'riso_pink_blue': 'motivation',
+  'terminal_amber': 'software_tips',
+  'calendar_classic': 'english_words',
+  'bauhaus_classic': 'general_knowledge',
+  'notebook_lined': 'english_words',
+  'waves_sunset': 'english_idioms',
+};
 
 /// The recipe each category sample is shown in: commands in terminal and
 /// topographic, formulas in notebook and bauhaus, words in dictionary,
@@ -89,6 +103,29 @@ void main() {
       );
       image.dispose();
     });
+  }
+
+  for (final language in ['en', 'tr']) {
+    for (final MapEntry(key: name, value: category) in storeSamples.entries) {
+      testWidgets('store wallpaper $language $name', (tester) async {
+        final recipe = book.byName(name)!;
+        expect(recipe.family.fits, contains(category));
+        final image = await tester.runAsync(() async {
+          final r = await WallpaperRenderer.render(
+            content: sampleFor(category, language: language),
+            recipe: recipe,
+            width: 540,
+            height: 1200,
+          );
+          return r.image;
+        });
+        await expectLater(
+          image!,
+          matchesGoldenFile('../../$storeDir/$language/$name.png'),
+        );
+        image.dispose();
+      });
+    }
   }
 
   test('catalog index lists every recipe', () {

@@ -63,12 +63,18 @@ String? previewCategory(StyleFamily family, UserSettings settings) {
   return family.fits.firstOrNull ?? settings.categoryIds.firstOrNull;
 }
 
-/// "Sözlük 2": the name of a recipe in the picker.
+/// The end of a recipe name, after its family: "dictionary_ivory" → "ivory".
+String recipeVariant(StyleRecipe r) {
+  final prefix = '${r.family.id}_';
+  return r.name.startsWith(prefix) ? r.name.substring(prefix.length) : r.name;
+}
+
+/// "Sözlük · Fildişi": the name of a recipe, from its family and colour.
 String recipeLabel(AppLocalizations l10n, StyleBook book, StyleRecipe r) {
   final lang = l10n.localeName.split('_').first;
-  return l10n.styleNumbered(
+  return l10n.styleNamed(
     r.family.name(lang),
-    book.ofFamily(r.family.id).indexOf(r) + 1,
+    l10n.styleVariant(recipeVariant(r)),
   );
 }
 

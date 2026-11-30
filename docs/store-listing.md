@@ -17,7 +17,7 @@ Dayleaf: Daily Wallpaper
 **Short description:**
 
 <!-- short:en -->
-A new wallpaper every day: English words, tips and quotes. Offline, no ads.
+A new wallpaper every day: words, tips, facts in 50 styles. Offline, no ads.
 <!-- /short:en -->
 
 **Full description:**
@@ -25,27 +25,29 @@ A new wallpaper every day: English words, tips and quotes. Offline, no ads.
 <!-- long:en -->
 Dayleaf gives your phone a new wallpaper every day, made from the things you want to learn or remember.
 
-Pick your interests:
-• English words for your level (A1–C1), with meaning and an example sentence
-• Software tips
-• Motivation
-• General knowledge
+20 interests in four groups
+• Languages: English words and idioms, German, Spanish and French words, each for your level (A1–C1) with meaning and an example sentence
+• Software: tips, Git commands, Linux commands, SQL tips, keyboard shortcuts
+• Knowledge: general knowledge, science, space, geography, math formulas
+• Mind: motivation, Turkish proverbs, philosophy, psychology, word origins
 
-Every morning a fresh wallpaper is drawn on your phone and set on your lock screen, your home screen or both. You will see it dozens of times a day, so learning happens without any effort.
+50 styles in 10 families
+Dictionary, Terminal, Calendar page, Wall calendar, Risograph, Topographic, Halftone, Bauhaus, Waves and Notebook. Choose one style, or let "Surprise me every day" pick a different one from the families you like.
+
+Every morning a fresh wallpaper is drawn on your phone and set on your lock screen, your home screen or both. You see it dozens of times a day, so learning happens without any effort.
 
 Learns with you
-• Know a word? Tap "I know it" and it will not come back.
+• Know a word? Tap "I know this" and it will not come back.
 • Not sure yet? Tap "Show again" and it comes back after 2, 5 and 10 days.
 • Nothing repeats until a category has been fully shown.
 
 Made to be read
 • Text stays clear of the lock-screen clock and the home-screen icons.
 • Long text shrinks to fit, and the contrast is always high enough to read.
-• Three styles: minimal, card and bold type, with backgrounds that change every day.
 
 Private by design
 • Works completely offline. The app does not even have internet permission.
-• No account, no ads, no tracking.
+• No account, no ads, no tracking, no data collected.
 • Your history and favorites stay on your phone.
 
 Also: history and favorites, sharing a wallpaper as an image, Turkish and English, light and dark theme, and support for large system fonts.
@@ -55,7 +57,7 @@ Also: history and favorites, sharing a wallpaper as an image, Turkish and Englis
 words, motivation quotes, programming tips, general knowledge, lock screen, offline,
 no ads, spaced repetition
 
-**Category:** Education (alternative: Personalization)
+**Category:** Personalization (alternative: Education)
 
 **Closed test invitation:**
 
@@ -82,21 +84,24 @@ Dayleaf: Günlük Duvar Kağıdı
 **Kısa açıklama:**
 
 <!-- short:tr -->
-Her gün yeni duvar kâğıdı: İngilizce kelime, ipucu, söz. Çevrimdışı, reklamsız.
+Her gün yeni duvar kağıdı: kelime, ipucu, bilgi; 50 stil. Çevrimdışı, reklamsız.
 <!-- /short:tr -->
 
 **Uzun açıklama:**
 
 <!-- long:tr -->
-Dayleaf, öğrenmek ya da hatırlamak istediğin şeylerden telefonuna her gün yeni bir duvar kâğıdı hazırlar.
+Dayleaf, öğrenmek ya da hatırlamak istediğin şeylerden telefonuna her gün yeni bir duvar kağıdı hazırlar.
 
-İlgi alanlarını seç:
-• Seviyene uygun İngilizce kelimeler (A1–C1), anlamı ve örnek cümlesiyle
-• Yazılım ipuçları
-• Motivasyon
-• Genel kültür
+Dört grupta 20 ilgi alanı
+• Diller: İngilizce kelime ve deyimler, Almanca, İspanyolca ve Fransızca kelimeler; her biri seviyene uygun (A1–C1), anlamı ve örnek cümlesiyle
+• Yazılım: yazılım ipuçları, Git komutları, Linux komutları, SQL ipuçları, klavye kısayolları
+• Bilgi: genel kültür, bilim, uzay, coğrafya, matematik formülleri
+• Düşünce: motivasyon, atasözleri, felsefe, psikoloji, kelime kökenleri
 
-Her sabah telefonunda yeni bir duvar kâğıdı çizilir ve kilit ekranına, ana ekrana ya da ikisine birden konur. Gün içinde onlarca kez görürsün; öğrenmek için ayrıca çaba harcaman gerekmez.
+10 ailede 50 stil
+Sözlük, Terminal, Takvim yaprağı, Duvar takvimi, Risograf, Topografik, Raster, Bauhaus, Dalgalar ve Defter. Bir stil seç ya da "Her gün sürpriz" açıkken sevdiğin ailelerden her gün farklı biri gelsin.
+
+Her sabah telefonunda yeni bir duvar kağıdı çizilir ve kilit ekranına, ana ekrana ya da ikisine birden konur. Gün içinde onlarca kez görürsün; öğrenmek için ayrıca çaba harcaman gerekmez.
 
 Seninle öğrenir
 • Kelimeyi biliyor musun? "Biliyorum"a dokun, bir daha gelmesin.
@@ -106,21 +111,20 @@ Seninle öğrenir
 Okunmak için tasarlandı
 • Yazı, kilit ekranındaki saatin ve ana ekrandaki simgelerin üstüne gelmez.
 • Uzun yazı sığacak kadar küçülür, kontrast her zaman okunacak kadar yüksektir.
-• Üç stil: minimal, kart ve kalın yazı; arka plan her gün değişir.
 
 Gizliliğe saygılı
 • Tamamen çevrimdışı çalışır. Uygulamanın internet izni bile yoktur.
-• Hesap yok, reklam yok, takip yok.
+• Hesap yok, reklam yok, takip yok, hiçbir veri toplanmaz.
 • Geçmişin ve favorilerin telefonunda kalır.
 
-Ayrıca: geçmiş ve favoriler, duvar kâğıdını görüntü olarak paylaşma, Türkçe ve İngilizce, açık ve koyu tema, büyük sistem yazı boyutu desteği.
+Ayrıca: geçmiş ve favoriler, duvar kağıdını görüntü olarak paylaşma, Türkçe ve İngilizce, açık ve koyu tema, büyük sistem yazı boyutu desteği.
 <!-- /long:tr -->
 
 **Anahtar kelimeler / etiketler:** duvar kâğıdı, günlük duvar kâğıdı, İngilizce öğren,
 kelime ezberleme, İngilizce kelime, motivasyon sözleri, yazılım ipuçları, genel kültür,
 kilit ekranı, çevrimdışı, reklamsız, aralıklı tekrar
 
-**Kategori:** Eğitim (alternatif: Kişiselleştirme)
+**Kategori:** Kişiselleştirme (alternatif: Eğitim)
 
 **Kapalı test davet mesajı:**
 

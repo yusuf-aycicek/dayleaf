@@ -458,8 +458,58 @@ class AppLocalizationsEn extends AppLocalizations {
   String get styleSummaryAll => 'Surprise · all families';
 
   @override
-  String styleNumbered(String family, int n) {
-    return '$family $n';
+  String styleNamed(String family, String variant) {
+    return '$family · $variant';
+  }
+
+  @override
+  String styleVariant(String variant) {
+    String _temp0 = intl.Intl.selectLogic(variant, {
+      'amber': 'Amber',
+      'blue': 'Blue',
+      'blue_pink': 'Blue & pink',
+      'board': 'Chalkboard',
+      'charcoal': 'Charcoal',
+      'classic': 'Classic',
+      'cream': 'Cream',
+      'dark': 'Dark',
+      'desert': 'Desert',
+      'dracula': 'Midnight violet',
+      'earth': 'Earth',
+      'forest': 'Forest',
+      'green_red': 'Green & red',
+      'grid': 'Grid',
+      'grid_green': 'Green grid',
+      'ink': 'Ink',
+      'ivory': 'Ivory',
+      'lined': 'Lined',
+      'mint': 'Mint',
+      'mustard': 'Mustard',
+      'navy': 'Navy',
+      'night': 'Night',
+      'ocean': 'Ocean',
+      'olive': 'Olive',
+      'orange_teal': 'Orange & teal',
+      'paper': 'Paper',
+      'pastel': 'Pastel',
+      'phosphor': 'Phosphor',
+      'pink_blue': 'Pink & blue',
+      'plum': 'Plum',
+      'red': 'Red',
+      'rose': 'Rose',
+      'sage': 'Sage',
+      'sea': 'Sea',
+      'sepia': 'Sepia',
+      'slate': 'Slate',
+      'solar': 'Solar',
+      'sunset': 'Sunset',
+      'teal': 'Teal',
+      'walnut': 'Walnut',
+      'yellow': 'Yellow',
+      'yellow_violet': 'Yellow & violet',
+      'other': '$variant',
+    });
+    return '$_temp0';
   }
 
   @override
