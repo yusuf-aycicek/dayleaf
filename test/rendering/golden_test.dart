@@ -10,11 +10,14 @@
 // Store wallpapers: a few recipes in both languages for the Google Play
 // graphics (tools/store/store_graphics.py), saved as
 // docs/store/wallpapers/<language>/<recipe>.png.
+// Lock screen versions: a few recipes with the short content in the lock
+// band, saved as docs/design/catalog/lock/<recipe>.png.
 @Tags(['golden'])
 library;
 
 import 'dart:io';
 
+import 'package:dayleaf/rendering/layout.dart';
 import 'package:dayleaf/rendering/wallpaper_renderer.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -37,6 +40,17 @@ const storeSamples = {
 /// The recipe each category sample is shown in: commands in terminal and
 /// topographic, formulas in notebook and bauhaus, words in dictionary,
 /// proverbs and ideas in risograph and calendar.
+/// Lock screen samples, each with the category it shows.
+const lockSamples = {
+  'dictionary_ivory': 'english_words',
+  'terminal_amber': 'git_commands',
+  'calendar_classic': 'proverbs',
+  'wall_calendar_walnut': 'general_knowledge',
+  'topo_forest': 'geography',
+  'riso_pink_blue': 'motivation',
+  'notebook_lined': 'english_words',
+};
+
 const categorySamples = {
   'english_words': 'dictionary_ivory',
   'english_idioms': 'dictionary_sage',
@@ -79,6 +93,28 @@ void main() {
       await expectLater(
         image!,
         matchesGoldenFile('../../$catalogDir/${recipe.name}.png'),
+      );
+      image.dispose();
+    });
+  }
+
+  for (final MapEntry(key: name, value: category) in lockSamples.entries) {
+    testWidgets('lock screen $name', (tester) async {
+      final recipe = book.byName(name)!;
+      expect(recipe.family.fits, contains(category));
+      final image = await tester.runAsync(() async {
+        final r = await WallpaperRenderer.render(
+          content: sampleFor(category).forLock(),
+          recipe: recipe,
+          width: 540,
+          height: 1200,
+          screen: WallpaperScreen.lock,
+        );
+        return r.image;
+      });
+      await expectLater(
+        image!,
+        matchesGoldenFile('../../$catalogDir/lock/$name.png'),
       );
       image.dispose();
     });
@@ -157,6 +193,19 @@ void main() {
     for (final MapEntry(key: c, value: r) in categorySamples.entries) {
       index.writeln('| $c | $r | <img src="categories/$c.png" width="120"> |');
     }
+    index
+      ..writeln()
+      ..writeln('## Lock screen / Kilit ekranı')
+      ..writeln()
+      ..writeln(
+        'The short version (title and meaning) below the lock screen clock.',
+      )
+      ..writeln()
+      ..writeln('| ${lockSamples.keys.join(' | ')} |')
+      ..writeln('|${' --- |' * lockSamples.length}')
+      ..writeln(
+        '| ${[for (final r in lockSamples.keys) '<img src="lock/$r.png" width="120">'].join(' | ')} |',
+      );
     for (final f in book.families) {
       index
         ..writeln()

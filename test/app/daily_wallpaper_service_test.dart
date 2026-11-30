@@ -3,6 +3,8 @@ import 'package:dayleaf/core/clock.dart';
 import 'package:dayleaf/data/app_store.dart';
 import 'package:dayleaf/data/content_repository.dart';
 import 'package:dayleaf/domain/user_settings.dart';
+import 'package:dayleaf/rendering/layout.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences_platform_interface/in_memory_shared_preferences_async.dart';
@@ -72,6 +74,36 @@ void main() {
       expect(port.applied, hasLength(2));
       expect(await store.loadBackgroundLog(), hasLength(3));
     });
+  });
+
+  testWidgets('"both" draws the home and lock screens separately', (
+    tester,
+  ) async {
+    await tester.runAsync(() async {
+      final settings = await store.loadSettings();
+      await store.saveSettings(settings.copyWith(target: WallpaperTarget.both));
+      expect((await run(service())).outcome, ApplyOutcome.applied);
+      // Home first, so setting it does not overwrite the lock picture.
+      expect(
+        [for (final a in port.applied) a.$3],
+        [WallpaperTarget.home, WallpaperTarget.lock],
+      );
+      // The text sits in a different place on each.
+      expect(listEquals(port.images[0], port.images[1]), isFalse);
+    });
+  });
+
+  test('screens for each target', () {
+    expect(DailyWallpaperService.screensFor(WallpaperTarget.home), [
+      WallpaperScreen.home,
+    ]);
+    expect(DailyWallpaperService.screensFor(WallpaperTarget.lock), [
+      WallpaperScreen.lock,
+    ]);
+    expect(DailyWallpaperService.screensFor(WallpaperTarget.both), [
+      WallpaperScreen.home,
+      WallpaperScreen.lock,
+    ]);
   });
 
   testWidgets('a settings change re-renders the same content', (tester) async {

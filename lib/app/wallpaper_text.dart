@@ -95,6 +95,7 @@ WallpaperContent wallpaperContentFor(
       labels: labels,
       title: item.text.resolve(language),
       body: item.detail.resolve(language),
+      bodyIsDetail: true,
     ),
     TermItem() => WallpaperContent(
       language: language,

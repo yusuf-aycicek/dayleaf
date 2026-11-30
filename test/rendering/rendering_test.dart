@@ -16,9 +16,20 @@ import 'test_fonts.dart';
 /// Phone-ish physical resolutions, including a short 16:9 and a tall one.
 const sizes = [Size(720, 1600), Size(1080, 2400), Size(1080, 1920)];
 
-LayoutReport record(StyleRecipe r, Size size, WallpaperContent c) {
+LayoutReport record(
+  StyleRecipe r,
+  Size size,
+  WallpaperContent c, {
+  WallpaperScreen screen = .home,
+}) {
   final recorder = ui.PictureRecorder();
-  final report = WallpaperRenderer.paint(Canvas(recorder), size, c, r);
+  final report = WallpaperRenderer.paint(
+    Canvas(recorder),
+    size,
+    c,
+    r,
+    screen: screen,
+  );
   recorder.endRecording().dispose();
   return report;
 }
@@ -29,45 +40,91 @@ void main() {
   final contents = stressContents();
 
   for (final r in book.recipes) {
-    test('${r.name}: text fits the safe area and reads at WCAG AA', () {
-      for (final size in sizes) {
-        for (final c in contents) {
-          final report = record(r, size, c);
-          final where = '${r.name} ${size.width}x${size.height} "${c.title}"';
-          expect(report.overflowed, isFalse, reason: where);
-          expect(report.texts, isNotEmpty);
-          final box = WallpaperSafeArea.textBox(size).inflate(0.5);
-          expect(
-            box.contains(report.safeBox.topLeft) &&
-                box.contains(report.safeBox.bottomRight),
-            isTrue,
-          );
-          for (final t in report.texts) {
+    for (final screen in WallpaperScreen.values) {
+      test('${r.name} (${screen.name}): text fits the safe area and reads at '
+          'WCAG AA', () {
+        for (final size in sizes) {
+          for (final full in contents) {
+            final c = screen == .lock ? full.forLock() : full;
+            final report = record(r, size, c, screen: screen);
+            final where =
+                '${r.name} ${screen.name} ${size.width}x${size.height} '
+                '"${c.title}"';
+            expect(report.overflowed, isFalse, reason: where);
+            expect(report.texts, isNotEmpty);
+            final box = WallpaperSafeArea.textBox(
+              size,
+              screen: screen,
+            ).inflate(0.5);
             expect(
-              box.contains(t.rect.topLeft) && box.contains(t.rect.bottomRight),
+              box.contains(report.safeBox.topLeft) &&
+                  box.contains(report.safeBox.bottomRight),
               isTrue,
-              reason: '$where: ${t.rect} outside $box',
             );
-            for (final color in t.colors) {
-              final worst = minContrast(color, t.under);
+            for (final t in report.texts) {
               expect(
-                worst,
-                greaterThanOrEqualTo(minTextContrast),
-                reason: '$where: $color at ${worst.toStringAsFixed(2)}:1',
+                box.contains(t.rect.topLeft) &&
+                    box.contains(t.rect.bottomRight),
+                isTrue,
+                reason: '$where: ${t.rect} outside $box',
+              );
+              for (final color in t.colors) {
+                final worst = minContrast(color, t.under);
+                expect(
+                  worst,
+                  greaterThanOrEqualTo(minTextContrast),
+                  reason: '$where: $color at ${worst.toStringAsFixed(2)}:1',
+                );
+              }
+            }
+            if (report.panel != null) {
+              expect(
+                box.contains(report.panel!.topLeft) &&
+                    box.contains(report.panel!.bottomRight),
+                isTrue,
               );
             }
           }
-          if (report.panel != null) {
-            expect(
-              box.contains(report.panel!.topLeft) &&
-                  box.contains(report.panel!.bottomRight),
-              isTrue,
-            );
-          }
         }
-      }
-    });
+      });
+    }
   }
+
+  test('the lock screen text stays below the clock and above the shortcuts, '
+      'and is not shrunk to unreadable', () {
+    // The band measured on the emulator (see WallpaperSafeArea): the large
+    // clock and the date end at 72.3%, the lock icon starts at 84.1%.
+    const size = Size(1080, 2400);
+    final items = realItems();
+    for (final r in book.recipes) {
+      for (var i = 0; i < items.length; i += 23) {
+        final c = wallpaperContentFor(
+          items[i],
+          l10n: l10nFor('tr'),
+          day: sampleDay,
+        ).forLock();
+        final report = record(r, size, c, screen: .lock);
+        for (final t in report.texts) {
+          expect(t.rect.top, greaterThan(size.height * 0.723));
+          expect(t.rect.bottom, lessThan(size.height * 0.841));
+        }
+        // Half of the home screen size or more is readable on a phone;
+        // 0.35 is the floor for the longest real items.
+        expect(report.scale, greaterThanOrEqualTo(0.35), reason: r.name);
+      }
+    }
+  });
+
+  test('the lock version keeps the meaning, drops the example and dates', () {
+    final word = contents.firstWhere((c) => c.isWord && c.body != null);
+    final lock = word.forLock();
+    expect(lock.title, word.title);
+    expect(lock.subtitle, word.subtitle);
+    expect(lock.body, isNull);
+    expect(lock.footnote, isNull);
+    expect(lock.compact, isTrue);
+    expect(word.compact, isFalse);
+  });
 
   test('short text grows, long text shrinks', () {
     final r = book.byName('riso_pink_blue')!;

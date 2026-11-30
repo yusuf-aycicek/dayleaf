@@ -26,11 +26,12 @@ abstract final class WallpaperRenderer {
     required StyleRecipe recipe,
     required int width,
     required int height,
+    WallpaperScreen screen = .home,
   }) async {
     final size = Size(width.toDouble(), height.toDouble());
     final recorder = ui.PictureRecorder();
     final canvas = Canvas(recorder, Offset.zero & size);
-    final report = paint(canvas, size, content, recipe);
+    final report = paint(canvas, size, content, recipe, screen: screen);
     final picture = recorder.endRecording();
     try {
       return RenderedWallpaper(await picture.toImage(width, height), report);
@@ -41,11 +42,31 @@ abstract final class WallpaperRenderer {
 
   /// Background, then layout. The background is seeded by the day, the
   /// category and the recipe: the same day always gives the same picture.
+  /// [screen] picks the text area; the background keeps out of it.
   static LayoutReport paint(
     Canvas canvas,
     Size size,
     WallpaperContent content,
+    StyleRecipe recipe, {
+    WallpaperScreen screen = .home,
+  }) {
+    // The lock band is short: when the lock version still does not fit,
+    // the body goes too (a dry run decides, on a throwaway canvas).
+    if (screen == .lock && content.compact && content.body != null) {
+      final dry = ui.PictureRecorder();
+      final report = _paint(Canvas(dry), size, content, recipe, screen);
+      dry.endRecording().dispose();
+      if (report.overflowed) content = content.forLock(keepBody: false);
+    }
+    return _paint(canvas, size, content, recipe, screen);
+  }
+
+  static LayoutReport _paint(
+    Canvas canvas,
+    Size size,
+    WallpaperContent content,
     StyleRecipe recipe,
+    WallpaperScreen screen,
   ) {
     final bg = recipe.background.paint(
       canvas,
@@ -57,7 +78,7 @@ abstract final class WallpaperRenderer {
         content.categoryId,
         recipe.name,
       ]),
-      WallpaperSafeArea.textBox(size),
+      WallpaperSafeArea.textBox(size, screen: screen),
     );
     return recipe.layout.paint(
       canvas,

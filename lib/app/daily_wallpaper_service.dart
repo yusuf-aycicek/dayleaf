@@ -13,6 +13,7 @@ import '../domain/user_settings.dart';
 import '../l10n/gen/app_localizations.dart';
 import '../platform/wallpaper_port.dart';
 import '../domain/style_selector.dart';
+import '../rendering/layout.dart';
 import '../rendering/wallpaper_renderer.dart';
 import 'style_repository.dart';
 import 'wallpaper_text.dart';
@@ -156,17 +157,26 @@ class DailyWallpaperService {
       }
 
       final (width, height) = await _displaySize();
-      final rendered = await render(
-        pick,
-        settings,
-        width: width,
-        height: height,
-      );
-      try {
-        final rgba = await WallpaperRenderer.encodeRgba(rendered.image);
-        await port.apply(rgba, width, height, settings.target);
-      } finally {
-        rendered.dispose();
+      // The lock and home screens have their system UI in different
+      // places, so each gets its own picture. Home goes first: setting it
+      // alone would also change a lock screen that follows it.
+      for (final screen in screensFor(settings.target)) {
+        final rendered = await render(
+          pick,
+          settings,
+          width: width,
+          height: height,
+          screen: screen,
+        );
+        try {
+          final rgba = await WallpaperRenderer.encodeRgba(rendered.image);
+          await port.apply(rgba, width, height, switch (screen) {
+            .home => WallpaperTarget.home,
+            .lock => WallpaperTarget.lock,
+          });
+        } finally {
+          rendered.dispose();
+        }
       }
       await store.saveProgress(
         progress.copyWith(
@@ -227,6 +237,7 @@ class DailyWallpaperService {
     UserSettings settings, {
     required int width,
     required int height,
+    WallpaperScreen screen = .home,
   }) async {
     final language = languageFor(settings);
     final l10n = lookupAppLocalizations(ui.Locale(language));
@@ -241,11 +252,13 @@ class DailyWallpaperService {
             const ProgressState(),
           ),
         )!;
+    final content = wallpaperContentFor(pick.item, l10n: l10n, day: pick.day);
     return WallpaperRenderer.render(
-      content: wallpaperContentFor(pick.item, l10n: l10n, day: pick.day),
+      content: screen == .lock ? content.forLock() : content,
       recipe: recipe,
       width: width,
       height: height,
+      screen: screen,
     );
   }
 
@@ -288,7 +301,15 @@ class DailyWallpaperService {
     String? styleName,
     UserSettings s,
     String language,
-  ) => '$itemId|$styleName|${s.target.name}|$language|r2';
+  ) => '$itemId|$styleName|${s.target.name}|$language|r3';
+
+  /// The screens to draw for [target], home first.
+  static List<WallpaperScreen> screensFor(WallpaperTarget target) =>
+      switch (target) {
+        .home => const [.home],
+        .lock => const [.lock],
+        .both => const [.home, .lock],
+      };
 }
 
 String categoryLabel(AppLocalizations l10n, String categoryId) =>

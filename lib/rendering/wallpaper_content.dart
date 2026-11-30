@@ -66,6 +66,8 @@ class WallpaperContent {
     this.ipa,
     this.partOfSpeech,
     this.partOfSpeechName,
+    this.bodyIsDetail = false,
+    this.compact = false,
   }) : titleLanguage = titleLanguage ?? language;
 
   final String language;
@@ -96,7 +98,39 @@ class WallpaperContent {
   final String? partOfSpeech;
   final String? partOfSpeechName;
 
+  /// True when [body] only adds detail to [title] (texts), so the title
+  /// reads on its own. A term's body is what the term means and is kept.
+  final bool bodyIsDetail;
+
+  /// Lock screen version: layouts leave out their date lines and headers
+  /// (the lock screen shows the date itself) to fit the short band.
+  final bool compact;
+
   bool get isWord => level != null;
+
+  /// The short version for the lock screen, whose free band is small (see
+  /// `WallpaperSafeArea`): the title with the meaning of a word or the
+  /// explanation of a term. A word's example and its translation, its
+  /// dictionary details and the detail under a text stay on the home
+  /// screen.
+  ///
+  /// With [keepBody] false the term's explanation goes too: the renderer
+  /// asks for that when even the short version does not fit.
+  WallpaperContent forLock({bool keepBody = true}) => WallpaperContent(
+    language: language,
+    categoryId: categoryId,
+    categoryLabel: categoryLabel,
+    day: day,
+    labels: labels,
+    title: title,
+    titleLanguage: titleLanguage,
+    level: level,
+    subtitle: subtitle,
+    body: !keepBody || isWord || bodyIsDetail ? null : body,
+    partOfSpeech: partOfSpeech,
+    partOfSpeechName: partOfSpeechName,
+    compact: true,
+  );
 
   /// "B1 · İngilizce kelime" or the category label.
   String get badge => level == null ? categoryLabel : '$level · $categoryLabel';

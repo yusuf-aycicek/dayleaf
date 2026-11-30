@@ -131,12 +131,20 @@ Play App Signing açıkken asıl imzalama anahtarını Google saklar. Yükleme a
 kaybederseniz Play Console'dan sıfırlama istenebilir, ama bu günler sürer. Bu yüzden
 anahtarı iyi saklayın.
 
-1. Anahtarı **depo dışında** oluşturun (JDK, Android Studio'nun içindeki `keytool`):
+1. Anahtarı **depo dışında** oluşturun. En kolayı hazır betik: parolayı bu
+   bilgisayarda rastgele üretir, anahtarı ve `android/key.properties`'i oluşturur,
+   parolayı yalnızca terminalde bir kez gösterir:
+
+   ```powershell
+   powershell -ExecutionPolicy Bypass -File tools\release\make-upload-key.ps1
+   ```
+
+   Elle yapmak isterseniz (JDK, Android Studio'nun içindeki `keytool`):
 
    ```bash
    mkdir -p /c/dev/keys
    "/c/Program Files/Android/Android Studio/jbr/bin/keytool" -genkeypair -v \
-     -keystore /c/dev/keys/dailywall-upload.jks -storetype JKS \
+     -keystore /c/dev/keys/dayleaf-upload.jks -storetype JKS \
      -keyalg RSA -keysize 2048 -validity 10000 -alias upload
    ```
 
@@ -147,7 +155,7 @@ anahtarı iyi saklayın.
    edilmez**:
 
    ```properties
-   storeFile=C:/dev/keys/dailywall-upload.jks
+   storeFile=C:/dev/keys/dayleaf-upload.jks
    storePassword=...
    keyAlias=upload
    keyPassword=...

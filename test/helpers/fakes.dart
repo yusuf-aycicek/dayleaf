@@ -4,6 +4,7 @@ import 'package:flutter/services.dart';
 
 class FakePort implements WallpaperPort {
   final applied = <(int, int, WallpaperTarget, int)>[];
+  final images = <Uint8List>[];
   bool fail = false;
 
   @override
@@ -21,5 +22,6 @@ class FakePort implements WallpaperPort {
   ) async {
     if (fail) throw PlatformException(code: 'SET_FAILED');
     applied.add((width, height, target, rgba.length));
+    images.add(rgba);
   }
 }

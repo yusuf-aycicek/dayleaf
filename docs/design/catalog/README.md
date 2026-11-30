@@ -35,6 +35,14 @@ One real item of each category in the recipe it suits.
 | psychology_concepts | calendar_navy | <img src="categories/psychology_concepts.png" width="120"> |
 | etymology | notebook_cream | <img src="categories/etymology.png" width="120"> |
 
+## Lock screen / Kilit ekranı
+
+The short version (title and meaning) below the lock screen clock.
+
+| dictionary_ivory | terminal_amber | calendar_classic | wall_calendar_walnut | topo_forest | riso_pink_blue | notebook_lined |
+| --- | --- | --- | --- | --- | --- | --- |
+| <img src="lock/dictionary_ivory.png" width="120"> | <img src="lock/terminal_amber.png" width="120"> | <img src="lock/calendar_classic.png" width="120"> | <img src="lock/wall_calendar_walnut.png" width="120"> | <img src="lock/topo_forest.png" width="120"> | <img src="lock/riso_pink_blue.png" width="120"> | <img src="lock/notebook_lined.png" width="120"> |
+
 ## Dictionary / Sözlük
 
 Suits: english_words, english_idioms, german_words, spanish_words, french_words

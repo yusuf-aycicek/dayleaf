@@ -79,7 +79,11 @@ LayoutReport placeContent(
   double grow = 1.2,
 }) {
   final box = bg.contentBox;
-  final pad = card == null ? 0.0 : size.width * card.padding;
+  // On a short box (the lock screen band) the card's padding would take
+  // most of the height, so it is capped by the box's height.
+  final pad = card == null
+      ? 0.0
+      : math.min(size.width * card.padding, box.height * 0.12);
   final width = box.width - pad * 2;
   final (piece, scale, overflowed) = fitPieces(
     (s) => build(Unit(size.width, s), width),
@@ -231,32 +235,34 @@ class DictionaryLayout extends StyleLayout {
         : const <String>[];
     final number = body.copyWith(color: p.accent, weight: 700);
     return VBox([
-      HBox(
-        [
-          TextPiece.plain(
-            u,
-            guide,
-            small.copyWith(italic: true),
-            maxWidth: width * 0.4,
-          ),
-          TextPiece.plain(
-            u,
-            'No. ${c.labels.dayOfYear} · ${c.labels.longDate}',
-            small,
-            maxWidth: width * 0.58,
-          ),
-        ],
-        spread: width,
-        align: RowAlign.bottom,
-      ),
-      Rule(
-        width,
-        u.line(0.0022),
-        p.ink,
-        style: RuleStyle.double,
-        padding: u(0.01),
-      ),
-      Gap(u(0.03)),
+      if (!c.compact) ...[
+        HBox(
+          [
+            TextPiece.plain(
+              u,
+              guide,
+              small.copyWith(italic: true),
+              maxWidth: width * 0.4,
+            ),
+            TextPiece.plain(
+              u,
+              'No. ${c.labels.dayOfYear} · ${c.labels.longDate}',
+              small,
+              maxWidth: width * 0.58,
+            ),
+          ],
+          spread: width,
+          align: RowAlign.bottom,
+        ),
+        Rule(
+          width,
+          u.line(0.0022),
+          p.ink,
+          style: RuleStyle.double,
+          padding: u(0.01),
+        ),
+        Gap(u(0.03)),
+      ],
       if (c.isWord)
         TextPiece.plain(
           u,
@@ -418,13 +424,15 @@ class TerminalLayout extends StyleLayout {
           (text, style),
         ], maxWidth: width);
     return VBox([
-      line(
-        '\$ ',
-        p.accent,
-        'today --lang ${c.language}',
-        mono.copyWith(color: p.muted),
-      ),
-      Gap(u(0.03)),
+      if (!c.compact) ...[
+        line(
+          '\$ ',
+          p.accent,
+          'today --lang ${c.language}',
+          mono.copyWith(color: p.muted),
+        ),
+        Gap(u(0.03)),
+      ],
       _CursorTitle(
         TextPiece.plain(
           u,
@@ -451,13 +459,14 @@ class TerminalLayout extends StyleLayout {
           ),
           TextPiece.plain(u, v, mono, maxWidth: width - keyWidth),
         ], align: RowAlign.top),
-      Rule(
-        width,
-        u.line(0.0018),
-        p.muted,
-        style: RuleStyle.dashed,
-        padding: u(0.024),
-      ),
+      if (!c.compact || c.body != null)
+        Rule(
+          width,
+          u.line(0.0018),
+          p.muted,
+          style: RuleStyle.dashed,
+          padding: u(0.024),
+        ),
       if (c.body != null)
         line('> ', p.accent, c.body!, mono.copyWith(size: 0.044)),
       if (c.footnote != null) ...[
@@ -469,14 +478,19 @@ class TerminalLayout extends StyleLayout {
           mono.copyWith(size: 0.04, color: p.muted),
         ),
       ],
-      Gap(u(0.036)),
-      TextPiece(u, [
-        (
-          '[${c.labels.dayOfYear}/${c.labels.daysInYear}]',
-          mono.copyWith(size: 0.036, color: p.accent),
-        ),
-        ('  ${c.labels.longDate}', mono.copyWith(size: 0.036, color: p.muted)),
-      ], maxWidth: width),
+      if (!c.compact) ...[
+        Gap(u(0.036)),
+        TextPiece(u, [
+          (
+            '[${c.labels.dayOfYear}/${c.labels.daysInYear}]',
+            mono.copyWith(size: 0.036, color: p.accent),
+          ),
+          (
+            '  ${c.labels.longDate}',
+            mono.copyWith(size: 0.036, color: p.muted),
+          ),
+        ], maxWidth: width),
+      ],
     ]);
   });
 }
@@ -537,6 +551,54 @@ class CalendarLayout extends StyleLayout {
     final section = c.isWord
         ? '${c.labels.wordOfDay} · ${c.level}'
         : c.categoryLabel;
+    if (c.compact) {
+      // Lock screen: the day number with the text beside it, one row.
+      final titleStyle = display.copyWith(
+        size: c.isWord ? 0.1 : 0.064,
+        weight: 700,
+        height: 1.08,
+      );
+      return HBox(
+        [
+          number,
+          VBox([
+            TextPiece.plain(
+              u,
+              upperFor(section, c.language),
+              label.copyWith(size: 0.034, color: p.accent, weight: 800),
+              maxWidth: side,
+            ),
+            Gap(u(0.012)),
+            TextPiece.plain(
+              u,
+              c.title,
+              c.isWord ? fitOneLine(u, c.title, titleStyle, side) : titleStyle,
+              maxWidth: side,
+            ),
+            if (c.subtitle != null) ...[
+              Gap(u(0.01)),
+              TextPiece.plain(
+                u,
+                c.subtitle!,
+                body.copyWith(size: 0.044),
+                maxWidth: side,
+              ),
+            ],
+            if (c.body != null) ...[
+              Gap(u(0.01)),
+              TextPiece.plain(
+                u,
+                c.body!,
+                body.copyWith(size: 0.04),
+                maxWidth: side,
+              ),
+            ],
+          ]),
+        ],
+        gap: u(0.05),
+        align: RowAlign.center,
+      );
+    }
     return VBox([
       HBox([
         TextPiece.plain(
@@ -759,13 +821,15 @@ class PosterLayout extends StyleLayout {
           maxWidth: width,
         ),
       ],
-      Gap(u(0.05)),
-      TextPiece.plain(
-        u,
-        'No. ${c.labels.dayOfYear} · ${c.labels.longDate}',
-        body.copyWith(size: 0.03, color: p.muted, spacing: 0.06),
-        maxWidth: width,
-      ),
+      if (!c.compact) ...[
+        Gap(u(0.05)),
+        TextPiece.plain(
+          u,
+          'No. ${c.labels.dayOfYear} · ${c.labels.longDate}',
+          body.copyWith(size: 0.03, color: p.muted, spacing: 0.06),
+          maxWidth: width,
+        ),
+      ],
     ]);
   });
 }
@@ -871,8 +935,10 @@ class CardLayout extends StyleLayout {
             maxWidth: width,
           ),
         ],
-        Rule(width, u.line(0.0014), p.decor, padding: u(0.03)),
-        TextPiece.plain(u, c.labels.longDate, mono, maxWidth: width),
+        if (!c.compact) ...[
+          Rule(width, u.line(0.0014), p.decor, padding: u(0.03)),
+          TextPiece.plain(u, c.labels.longDate, mono, maxWidth: width),
+        ],
       ]);
     },
   );
@@ -920,13 +986,14 @@ class NoteLayout extends StyleLayout {
           fill: blend(p.accent2, p.paper, 0.32),
           radius: u(0.006),
         ),
-        TextPiece(u, [
-          (
-            'No. ${c.labels.dayOfYear}  ',
-            body.copyWith(size: 0.036, color: p.accent, weight: 700),
-          ),
-          (c.labels.longDate, body.copyWith(size: 0.036, color: p.muted)),
-        ], maxWidth: width * 0.43),
+        if (!c.compact)
+          TextPiece(u, [
+            (
+              'No. ${c.labels.dayOfYear}  ',
+              body.copyWith(size: 0.036, color: p.accent, weight: 700),
+            ),
+            (c.labels.longDate, body.copyWith(size: 0.036, color: p.muted)),
+          ], maxWidth: width * 0.43),
       ], spread: width),
       Gap(u(0.034)),
       () {
