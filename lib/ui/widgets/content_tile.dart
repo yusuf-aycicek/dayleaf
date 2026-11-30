@@ -6,6 +6,16 @@ import '../../data/content_models.dart';
 import '../../l10n/gen/app_localizations.dart';
 import '../labels.dart';
 
+/// The headline and the line under it, as the wallpaper shows them.
+(String, String?) contentLines(ContentItem item, String lang) => switch (item) {
+  WordItem(:final headword, :final meaning) => (
+    headword,
+    meaning.resolve(lang),
+  ),
+  TextItem(:final text) => (text.resolve(lang), null),
+  TermItem(:final term, :final text) => (term, text.resolve(lang)),
+};
+
 /// One item in the history or favorites list. Tapping shows everything.
 class ContentTile extends StatelessWidget {
   const ContentTile({
@@ -25,14 +35,7 @@ class ContentTile extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     final lang = Localizations.localeOf(context).languageCode;
-    final (title, subtitle) = switch (item) {
-      WordItem(:final headword, :final meaning) => (
-        headword,
-        meaning.resolve(lang),
-      ),
-      TextItem(:final text) => (text.resolve(lang), null),
-      TermItem(:final term, :final text) => (term, text.resolve(lang)),
-    };
+    final (title, subtitle) = contentLines(item, lang);
     final date = day == null
         ? null
         : DateFormat.yMMMMd(lang).format(dateOfDayIndex(day!));

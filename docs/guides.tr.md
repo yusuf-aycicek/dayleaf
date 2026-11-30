@@ -187,8 +187,10 @@ cd /c/dev/dailywall
 adb exec-out screencap -p > docs/screenshots/today.png
 ```
 
-Önerilen dört görüntü: `onboarding.png` (ilk sayfa), `today.png` (Bugün sekmesi),
-`lock.png` (kilit ekranı: güç tuşuyla kapatıp açın), `home.png` (ana ekran). Durum
+README'deki görüntüler: `onboarding.png` (hoş geldin), `interests.png` (ilgi alanları,
+bir kelime kategorisi seçili), `styles.png` (stiller, bir aile kapalı), `today.png`
+(Bugün sekmesi), `history.png`, `favorites.png`, `settings.png`, `lock.png` (kilit
+ekranı: güç tuşuyla kapatıp açın) ve `home.png` (ana ekran). Durum
 çubuğunu temizlemek için demo modunu kullanabilirsiniz:
 
 ```bash

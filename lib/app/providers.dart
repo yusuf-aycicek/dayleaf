@@ -131,6 +131,34 @@ final previewProvider = FutureProvider.autoDispose<Uint8List?>((ref) async {
   }
 });
 
+/// A small PNG of a past day's wallpaper (history and favorites), drawn
+/// again from its item, day and style: nothing is stored on disk.
+final thumbnailProvider = FutureProvider.autoDispose
+    .family<Uint8List?, ({String itemId, int day, String? styleName})>((
+      ref,
+      key,
+    ) async {
+      final library = await ref.watch(contentLibraryProvider.future);
+      final settings = await ref.watch(settingsProvider.future);
+      final item = library.findById(key.itemId);
+      if (item == null) return null;
+      final (w, h) = await ref.watch(displaySizeProvider.future);
+      const width = 270;
+      final rendered = await ref
+          .read(serviceProvider)
+          .render(
+            DailyPick(day: key.day, item: item, styleName: key.styleName),
+            settings,
+            width: width,
+            height: (width * h / w).round(),
+          );
+      try {
+        return await WallpaperRenderer.encodePng(rendered.image);
+      } finally {
+        rendered.dispose();
+      }
+    });
+
 final displaySizeProvider = FutureProvider<(int, int)>((ref) async {
   final service = ref.read(serviceProvider);
   try {

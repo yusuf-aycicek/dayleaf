@@ -3,8 +3,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../app/providers.dart';
 import '../../l10n/gen/app_localizations.dart';
-import '../widgets/content_tile.dart';
 import '../widgets/empty_state.dart';
+import '../widgets/leaf_grid.dart';
 
 class HistoryScreen extends ConsumerWidget {
   const HistoryScreen({super.key});
@@ -14,30 +14,16 @@ class HistoryScreen extends ConsumerWidget {
     final l10n = AppLocalizations.of(context);
     final progress = ref.watch(progressProvider).value;
     final library = ref.watch(contentLibraryProvider).value;
-    final entries = [
+    final leaves = <Leaf>[
       if (progress != null && library != null)
         for (final h in progress.history.reversed)
-          if (library.findById(h.itemId) case final item?) (h, item),
+          if (library.findById(h.itemId) case final item?)
+            (item: item, day: h.day, styleName: h.styleName),
     ];
-    return Scaffold(
-      appBar: AppBar(title: Text(l10n.historyTitle)),
-      body: entries.isEmpty
-          ? EmptyState(icon: Icons.history_rounded, text: l10n.historyEmpty)
-          : ListView.separated(
-              itemCount: entries.length,
-              separatorBuilder: (_, _) => const Divider(height: 1, indent: 72),
-              itemBuilder: (context, i) {
-                final (entry, item) = entries[i];
-                return ContentTile(
-                  item: item,
-                  day: entry.day,
-                  isFavorite: progress!.favorites.contains(item.id),
-                  onToggleFavorite: () => ref
-                      .read(progressProvider.notifier)
-                      .toggleFavorite(item.id),
-                );
-              },
-            ),
+    return LeafGrid(
+      title: l10n.historyTitle,
+      leaves: leaves,
+      empty: EmptyState(icon: Icons.history_rounded, text: l10n.historyEmpty),
     );
   }
 }

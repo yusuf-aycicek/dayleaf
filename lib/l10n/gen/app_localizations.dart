@@ -521,7 +521,7 @@ abstract class AppLocalizations {
   /// No description provided for @onboardingInterestsTitle.
   ///
   /// In en, this message translates to:
-  /// **'What would you like to see every day?'**
+  /// **'What would you like to learn?'**
   String get onboardingInterestsTitle;
 
   /// No description provided for @onboardingInterestsBody.
@@ -557,7 +557,7 @@ abstract class AppLocalizations {
   /// No description provided for @onboardingTemplateTitle.
   ///
   /// In en, this message translates to:
-  /// **'Pick a style'**
+  /// **'Which styles?'**
   String get onboardingTemplateTitle;
 
   /// No description provided for @onboardingTemplateBody.
@@ -919,6 +919,120 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{family} {n}'**
   String styleNumbered(String family, int n);
+
+  /// No description provided for @welcomeTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'A new leaf on your screen every day.'**
+  String get welcomeTitle;
+
+  /// No description provided for @welcomeBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Each morning Dayleaf turns a word, a tip or an idea into your wallpaper. Everything stays on your phone.'**
+  String get welcomeBody;
+
+  /// No description provided for @pillNoInternet.
+  ///
+  /// In en, this message translates to:
+  /// **'No internet'**
+  String get pillNoInternet;
+
+  /// No description provided for @pillNoTracking.
+  ///
+  /// In en, this message translates to:
+  /// **'No tracking'**
+  String get pillNoTracking;
+
+  /// No description provided for @pillNoAds.
+  ///
+  /// In en, this message translates to:
+  /// **'No ads'**
+  String get pillNoAds;
+
+  /// No description provided for @welcomeLanguage.
+  ///
+  /// In en, this message translates to:
+  /// **'Language'**
+  String get welcomeLanguage;
+
+  /// No description provided for @letsStart.
+  ///
+  /// In en, this message translates to:
+  /// **'Let\'s start'**
+  String get letsStart;
+
+  /// No description provided for @continueSelected.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue · {count} selected'**
+  String continueSelected(int count);
+
+  /// No description provided for @levelFor.
+  ///
+  /// In en, this message translates to:
+  /// **'{language} level'**
+  String levelFor(String language);
+
+  /// No description provided for @surpriseBadge.
+  ///
+  /// In en, this message translates to:
+  /// **'Surprise'**
+  String get surpriseBadge;
+
+  /// No description provided for @todayStyle.
+  ///
+  /// In en, this message translates to:
+  /// **'Style'**
+  String get todayStyle;
+
+  /// No description provided for @todayScreen.
+  ///
+  /// In en, this message translates to:
+  /// **'Screen'**
+  String get todayScreen;
+
+  /// No description provided for @todayTomorrow.
+  ///
+  /// In en, this message translates to:
+  /// **'Tomorrow'**
+  String get todayTomorrow;
+
+  /// No description provided for @tomorrowNewLeaf.
+  ///
+  /// In en, this message translates to:
+  /// **'A new leaf'**
+  String get tomorrowNewLeaf;
+
+  /// No description provided for @tomorrowOff.
+  ///
+  /// In en, this message translates to:
+  /// **'Daily change is off'**
+  String get tomorrowOff;
+
+  /// No description provided for @settingsGroupContent.
+  ///
+  /// In en, this message translates to:
+  /// **'Content'**
+  String get settingsGroupContent;
+
+  /// No description provided for @settingsGroupLook.
+  ///
+  /// In en, this message translates to:
+  /// **'Appearance'**
+  String get settingsGroupLook;
+
+  /// No description provided for @settingsGroupScreen.
+  ///
+  /// In en, this message translates to:
+  /// **'Screen'**
+  String get settingsGroupScreen;
+
+  /// No description provided for @stepOf.
+  ///
+  /// In en, this message translates to:
+  /// **'{current} / {total}'**
+  String stepOf(int current, int total);
 }
 
 class _AppLocalizationsDelegate

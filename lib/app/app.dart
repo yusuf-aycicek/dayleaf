@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 
 import '../l10n/gen/app_localizations.dart';
+import '../ui/design/paper_grain.dart';
 import '../ui/theme.dart';
 
 /// Root widget. [locale] is null until the user picks a language, in which
@@ -28,6 +29,7 @@ class DayleafApp extends StatelessWidget {
         GlobalWidgetsLocalizations.delegate,
         GlobalCupertinoLocalizations.delegate,
       ],
+      builder: (context, child) => PaperGrain(child: child!),
       home: home,
     );
   }

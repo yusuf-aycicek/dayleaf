@@ -103,3 +103,29 @@ String languageName(String code) {
     return code;
   }
 }
+
+/// A short, language-neutral code for each category, shown in mono on the
+/// interest cards and the Today label.
+String categoryCode(String id) => switch (id) {
+  'english_words' => 'EN',
+  'english_idioms' => 'EN·IDIOM',
+  'german_words' => 'DE',
+  'spanish_words' => 'ES',
+  'french_words' => 'FR',
+  'software_tips' => 'DEV',
+  'git_commands' => 'GIT',
+  'linux_commands' => 'SHELL',
+  'sql_tips' => 'SQL',
+  'keyboard_shortcuts' => 'KEYS',
+  'general_knowledge' => 'GK',
+  'science' => 'SCI',
+  'space' => 'SPACE',
+  'geography' => 'GEO',
+  'math_formulas' => 'MATH',
+  'motivation' => 'MOTIV',
+  'proverbs' => 'TR·SÖZ',
+  'philosophy_concepts' => 'PHIL',
+  'psychology_concepts' => 'PSY',
+  'etymology' => 'ETYM',
+  _ => id.toUpperCase(),
+};

@@ -12,7 +12,11 @@ import '../../domain/user_settings.dart';
 import '../../l10n/gen/app_localizations.dart';
 import '../../rendering/style/style_book.dart';
 import '../../rendering/wallpaper_content.dart';
+import '../../rendering/layout.dart';
 import '../../rendering/wallpaper_renderer.dart';
+import '../design/components.dart';
+import '../design/palette.dart';
+import '../theme.dart';
 
 /// What the style previews show: a real item of [categoryId] (at the
 /// user's English level for words), so the badge and the text always
@@ -100,9 +104,9 @@ List<String>? toggleFamily(
   return ordered.length == all.length ? const [] : ordered;
 }
 
-/// The "Surprise me" switch and the style families, each with small live
-/// previews of its recipes. With the surprise on, families are toggled;
-/// with it off, one recipe is chosen.
+/// The "Surprise me" card and the style families as a three-column grid
+/// of live previews. With the surprise on, a tap toggles the whole family;
+/// with it off, it chooses one recipe.
 class StylePicker extends ConsumerWidget {
   const StylePicker({
     super.key,
@@ -116,7 +120,7 @@ class StylePicker extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context);
-    final theme = Theme.of(context);
+    final p = DayleafPalette.of(context);
     final book = ref.watch(styleBookProvider).value;
     final library = ref.watch(contentLibraryProvider).value;
     final lang = Localizations.localeOf(context).languageCode;
@@ -142,36 +146,72 @@ class StylePicker extends ConsumerWidget {
       onChanged((s) => s.copyWith(styleFamilies: next));
     }
 
+    void setSurprise(bool v) => onChanged(
+      (s) => s.copyWith(
+        styleSurprise: v,
+        styleName: s.styleName ?? book.recipes.first.name,
+      ),
+    );
+
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        Card.filled(
-          margin: EdgeInsets.zero,
-          child: SwitchListTile(
-            secondary: const Icon(Icons.shuffle_rounded),
-            title: Text(l10n.styleSurprise),
-            subtitle: Text(l10n.styleSurpriseSubtitle),
-            value: surprise,
-            onChanged: (v) => onChanged(
-              (s) => s.copyWith(
-                styleSurprise: v,
-                styleName: s.styleName ?? book.recipes.first.name,
+        InkBox(
+          color: DayleafPalette.yellow,
+          child: Material(
+            type: MaterialType.transparency,
+            child: InkWell(
+              borderRadius: BorderRadius.circular(14),
+              onTap: () => setSurprise(!surprise),
+              child: Padding(
+                padding: const EdgeInsets.fromLTRB(14, 12, 10, 12),
+                child: Row(
+                  children: [
+                    const Icon(
+                      Icons.shuffle_rounded,
+                      color: DayleafPalette.onAccent,
+                    ),
+                    const SizedBox(width: 12),
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            l10n.styleSurprise,
+                            style: AppType.sansStyle(
+                              16,
+                              FontWeight.w800,
+                            ).copyWith(color: DayleafPalette.onAccent),
+                          ),
+                          const SizedBox(height: 2),
+                          Text(
+                            l10n.styleSurpriseSubtitle,
+                            style: AppType.sansStyle(
+                              13,
+                              FontWeight.w500,
+                            ).copyWith(color: DayleafPalette.onAccent),
+                          ),
+                        ],
+                      ),
+                    ),
+                    const SizedBox(width: 8),
+                    InkSwitch(value: surprise, onChanged: setSurprise),
+                  ],
+                ),
               ),
             ),
           ),
         ),
-        const SizedBox(height: 16),
-        Text(l10n.styleFamilies, style: theme.textTheme.titleMedium),
-        const SizedBox(height: 4),
+        const SizedBox(height: 14),
         Text(
           surprise ? l10n.styleFamiliesHint : l10n.styleChooseHint,
-          style: theme.textTheme.bodyMedium?.copyWith(
-            color: theme.colorScheme.onSurfaceVariant,
-          ),
+          style: AppType.sansStyle(
+            14,
+            FontWeight.w400,
+          ).copyWith(color: p.inkSoft),
         ),
-        const SizedBox(height: 8),
         for (final family in book.families)
-          _FamilyRow(
+          _FamilyGrid(
             family: family,
             recipes: book.ofFamily(family.id),
             language: lang,
@@ -199,8 +239,8 @@ class StylePicker extends ConsumerWidget {
   }
 }
 
-class _FamilyRow extends StatelessWidget {
-  const _FamilyRow({
+class _FamilyGrid extends StatelessWidget {
+  const _FamilyGrid({
     required this.family,
     required this.recipes,
     required this.language,
@@ -226,92 +266,223 @@ class _FamilyRow extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final scheme = Theme.of(context).colorScheme;
-    final dimmed = surprise && !familySelected;
-    return Padding(
-      padding: const EdgeInsets.only(top: 12),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          if (surprise)
-            CheckboxListTile(
-              contentPadding: EdgeInsets.zero,
-              dense: true,
-              value: familySelected,
-              title: Text(family.name(language)),
-              onChanged: (_) => onFamilyTap(),
-            )
-          else
-            Padding(
-              padding: const EdgeInsets.symmetric(vertical: 8),
-              child: Text(
-                family.name(language),
-                style: Theme.of(context).textTheme.titleSmall,
-              ),
-            ),
-          SizedBox(
-            height: 168,
-            child: Opacity(
-              opacity: dimmed ? 0.45 : 1,
-              child: ListView.separated(
-                scrollDirection: Axis.horizontal,
-                itemCount: recipes.length,
-                separatorBuilder: (_, _) => const SizedBox(width: 10),
-                itemBuilder: (context, i) {
-                  final r = recipes[i];
-                  final selected = r.name == chosen;
-                  return Semantics(
-                    button: true,
-                    selected: surprise ? familySelected : selected,
-                    label: labelOf(r),
-                    child: GestureDetector(
-                      onTap: () => onRecipeTap(r),
-                      child: AnimatedContainer(
-                        duration: const Duration(milliseconds: 150),
-                        padding: const EdgeInsets.all(3),
-                        decoration: BoxDecoration(
-                          borderRadius: BorderRadius.circular(14),
-                          border: Border.all(
-                            color: selected
-                                ? scheme.primary
-                                : Colors.transparent,
-                            width: 3,
-                          ),
-                        ),
-                        child: ClipRRect(
-                          borderRadius: BorderRadius.circular(10),
-                          child: SizedBox(
-                            width: 72,
-                            height: 156,
-                            child: StylePreview(recipe: r, content: sample),
-                          ),
-                        ),
-                      ),
+    final p = DayleafPalette.of(context);
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        // In surprise mode the heading toggles the family too.
+        Semantics(
+          button: surprise,
+          checked: surprise ? familySelected : null,
+          child: InkWell(
+            onTap: surprise ? onFamilyTap : null,
+            child: Padding(
+              padding: const EdgeInsets.fromLTRB(2, 20, 2, 10),
+              child: Row(
+                children: [
+                  Expanded(
+                    child: Text(
+                      family.name(language).toUpperCase(),
+                      style: AppType.monoStyle(
+                        12.5,
+                        weight: FontWeight.w700,
+                      ).copyWith(color: p.ink),
                     ),
-                  );
-                },
+                  ),
+                  if (surprise)
+                    Icon(
+                      familySelected
+                          ? Icons.check_circle_rounded
+                          : Icons.radio_button_unchecked_rounded,
+                      size: 22,
+                      color: p.ink,
+                    ),
+                ],
               ),
             ),
           ),
-        ],
+        ),
+        LayoutBuilder(
+          builder: (context, constraints) {
+            const gap = 12.0;
+            final w = (constraints.maxWidth - 2 * gap - 4) / 3;
+            return Wrap(
+              spacing: gap,
+              runSpacing: gap + 4,
+              children: [
+                for (final r in recipes)
+                  SizedBox(
+                    width: w,
+                    child: _StyleTile(
+                      recipe: r,
+                      sample: sample,
+                      label: labelOf(r),
+                      selected: surprise ? familySelected : r.name == chosen,
+                      onTap: () => onRecipeTap(r),
+                    ),
+                  ),
+              ],
+            );
+          },
+        ),
+      ],
+    );
+  }
+}
+
+class _StyleTile extends StatelessWidget {
+  const _StyleTile({
+    required this.recipe,
+    required this.sample,
+    required this.label,
+    required this.selected,
+    required this.onTap,
+  });
+
+  final StyleRecipe recipe;
+  final WallpaperContent sample;
+  final String label;
+  final bool selected;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final p = DayleafPalette.of(context);
+    final preview = ClipRRect(
+      borderRadius: BorderRadius.circular(10.5),
+      child: AspectRatio(
+        aspectRatio: StylePreview.aspectRatio,
+        child: StylePreview(recipe: recipe, content: sample),
+      ),
+    );
+    return Semantics(
+      button: true,
+      selected: selected,
+      label: label,
+      child: GestureDetector(
+        onTap: onTap,
+        behavior: HitTestBehavior.opaque,
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Stack(
+              clipBehavior: Clip.none,
+              children: [
+                if (selected)
+                  Container(
+                    decoration: BoxDecoration(
+                      borderRadius: BorderRadius.circular(12),
+                      border: Border.all(color: p.ink, width: 2),
+                      boxShadow: const [
+                        BoxShadow(
+                          color: DayleafPalette.pink,
+                          offset: kHardShadow,
+                          blurRadius: 0,
+                        ),
+                      ],
+                    ),
+                    child: preview,
+                  )
+                else
+                  Opacity(
+                    opacity: 0.5,
+                    child: CustomPaint(
+                      foregroundPainter: _DashedBorder(color: p.ink),
+                      child: Padding(
+                        padding: const EdgeInsets.all(2),
+                        child: preview,
+                      ),
+                    ),
+                  ),
+                if (selected)
+                  const Positioned(
+                    top: -7,
+                    right: -7,
+                    child: CheckBadge(size: 20),
+                  ),
+              ],
+            ),
+            const SizedBox(height: 6),
+            ExcludeSemantics(
+              child: Text(
+                label,
+                maxLines: 2,
+                overflow: TextOverflow.ellipsis,
+                style: AppType.monoStyle(
+                  10.5,
+                  weight: FontWeight.w600,
+                ).copyWith(color: selected ? p.ink : p.inkSoft),
+              ),
+            ),
+          ],
+        ),
       ),
     );
   }
 }
 
-/// A small live render of [recipe] with [content].
+class _DashedBorder extends CustomPainter {
+  _DashedBorder({required this.color});
+
+  final Color color;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final paint = Paint()
+      ..color = color
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = kInkBorder;
+    final path = Path()
+      ..addRRect(
+        RRect.fromRectAndRadius(
+          (Offset.zero & size).deflate(kInkBorder / 2),
+          const Radius.circular(12),
+        ),
+      );
+    for (final metric in path.computeMetrics()) {
+      for (var d = 0.0; d < metric.length; d += 9) {
+        canvas.drawPath(metric.extractPath(d, d + 5), paint);
+      }
+    }
+  }
+
+  @override
+  bool shouldRepaint(_DashedBorder old) => old.color != color;
+}
+
+/// The safe-area part of a real render of [recipe] with [content]: the
+/// region where the text sits, which is what tells styles apart.
 class StylePreview extends StatefulWidget {
   const StylePreview({super.key, required this.recipe, required this.content});
 
   final StyleRecipe recipe;
   final WallpaperContent content;
 
+  /// Render size of the whole wallpaper before cropping.
+  static const Size renderSize = Size(300, 650);
+
+  /// The crop: the text safe area with a little margin.
+  static Rect get crop =>
+      WallpaperSafeArea.textBox(renderSize).inflate(renderSize.width * 0.04);
+
+  static double get aspectRatio => crop.width / crop.height;
+
   @override
   State<StylePreview> createState() => _StylePreviewState();
 }
 
+/// Cropped previews, shared between screens. Holds one handle per image;
+/// widgets get their own clones, so eviction never frees an image that is
+/// on screen.
+final _cache = <String, ui.Image>{};
+const _cacheLimit = 64;
+
 class _StylePreviewState extends State<StylePreview> {
   ui.Image? _image;
+
+  String get _key =>
+      '${widget.recipe.name}|${widget.content.language}|'
+      '${widget.content.categoryId}|${widget.content.title}';
 
   @override
   void initState() {
@@ -330,19 +501,39 @@ class _StylePreviewState extends State<StylePreview> {
   }
 
   Future<void> _render() async {
-    final r = await WallpaperRenderer.render(
-      content: widget.content,
-      recipe: widget.recipe,
-      width: 216,
-      height: 468,
-    );
-    if (!mounted) {
+    final key = _key;
+    var cached = _cache.remove(key);
+    if (cached == null) {
+      const size = StylePreview.renderSize;
+      final r = await WallpaperRenderer.render(
+        content: widget.content,
+        recipe: widget.recipe,
+        width: size.width.round(),
+        height: size.height.round(),
+      );
+      final crop = StylePreview.crop;
+      final recorder = ui.PictureRecorder();
+      Canvas(recorder).drawImageRect(
+        r.image,
+        crop,
+        Offset.zero & crop.size,
+        Paint()..filterQuality = FilterQuality.medium,
+      );
+      final picture = recorder.endRecording();
+      cached = await picture.toImage(crop.width.round(), crop.height.round());
+      picture.dispose();
       r.dispose();
-      return;
+      // Another preview may have rendered the same key meanwhile.
+      _cache.remove(key)?.dispose();
     }
+    _cache[key] = cached;
+    while (_cache.length > _cacheLimit) {
+      _cache.remove(_cache.keys.first)!.dispose();
+    }
+    if (!mounted || key != _key) return;
     final old = _image;
-    setState(() => _image = r.image);
-    // Free the previous image only after the frame that replaced it.
+    setState(() => _image = cached!.clone());
+    // Free the previous handle only after the frame that replaced it.
     WidgetsBinding.instance.addPostFrameCallback((_) => old?.dispose());
   }
 

@@ -4,6 +4,9 @@ import 'package:url_launcher/url_launcher.dart';
 
 import '../../core/app_config.dart';
 import '../../l10n/gen/app_localizations.dart';
+import '../design/components.dart';
+import '../design/palette.dart';
+import '../theme.dart';
 import '../widgets/ya_logo.dart';
 
 class AboutScreen extends StatelessWidget {
@@ -15,71 +18,92 @@ class AboutScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
-    final theme = Theme.of(context);
+    final p = DayleafPalette.of(context);
     return Scaffold(
-      appBar: AppBar(title: Text(l10n.settingsAbout)),
+      appBar: AppBar(),
       body: ListView(
-        padding: const EdgeInsets.symmetric(vertical: 16),
+        padding: const EdgeInsets.fromLTRB(20, 0, 20, 32),
         children: [
-          Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 24),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
+          const ScreenTitle(AppConfig.appName, size: 44),
+          const SizedBox(height: 6),
+          FutureBuilder<PackageInfo>(
+            future: PackageInfo.fromPlatform(),
+            builder: (context, snap) => MonoText(
+              l10n.aboutVersion(
+                snap.data == null
+                    ? '…'
+                    : '${snap.data!.version} (${snap.data!.buildNumber})',
+              ),
+              size: 12,
+              weight: FontWeight.w600,
+              color: p.inkSoft,
+            ),
+          ),
+          const SizedBox(height: 14),
+          Text(
+            l10n.aboutDescription,
+            style: AppType.sansStyle(
+              16,
+              FontWeight.w400,
+              height: 1.4,
+            ).copyWith(color: p.ink),
+          ),
+          const SizedBox(height: 24),
+          InkBox(
+            color: p.ink,
+            radius: 16,
+            padding: const EdgeInsets.all(16),
+            child: Row(
               children: [
-                Text(
-                  AppConfig.appName,
-                  style: theme.textTheme.headlineMedium?.copyWith(
-                    fontWeight: FontWeight.w800,
+                const YaLogo(size: 44),
+                const SizedBox(width: 14),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        AppConfig.developerName,
+                        style: AppType.sansStyle(
+                          17,
+                          FontWeight.w800,
+                        ).copyWith(color: p.onInk),
+                      ),
+                      const SizedBox(height: 2),
+                      MonoText(l10n.aboutDeveloper, size: 11.5, color: p.onInk),
+                    ],
                   ),
                 ),
-                FutureBuilder<PackageInfo>(
-                  future: PackageInfo.fromPlatform(),
-                  builder: (context, snap) => Text(
-                    l10n.aboutVersion(
-                      snap.data == null
-                          ? '…'
-                          : '${snap.data!.version} (${snap.data!.buildNumber})',
-                    ),
-                    style: theme.textTheme.bodyMedium?.copyWith(
-                      color: theme.colorScheme.onSurfaceVariant,
-                    ),
-                  ),
-                ),
-                const SizedBox(height: 12),
-                Text(l10n.aboutDescription, style: theme.textTheme.bodyLarge),
               ],
             ),
           ),
-          const SizedBox(height: 16),
-          ListTile(
-            leading: const YaLogo(size: 40),
-            title: const Text(AppConfig.developerName),
-            subtitle: Text(l10n.aboutDeveloper),
-          ),
-          ListTile(
-            leading: const Icon(Icons.code_rounded),
-            title: Text(l10n.aboutSourceCode),
-            subtitle: const Text('github.com/${AppConfig.githubUser}'),
-            trailing: const Icon(Icons.open_in_new_rounded),
-            onTap: () => _open(AppConfig.repositoryUrl),
-          ),
-          ListTile(
-            leading: const Icon(Icons.privacy_tip_outlined),
-            title: Text(l10n.aboutPrivacy),
-            trailing: const Icon(Icons.open_in_new_rounded),
-            onTap: () => _open(AppConfig.privacyPolicyUrl),
-          ),
-          ListTile(
-            leading: const Icon(Icons.description_outlined),
-            title: Text(l10n.aboutLicenses),
-            onTap: () => showLicensePage(
-              context: context,
-              applicationName: AppConfig.appName,
-              applicationIcon: const Padding(
-                padding: EdgeInsets.all(8),
-                child: YaLogo(size: 40),
+          const SizedBox(height: 18),
+          GroupCard(
+            children: [
+              SettingRow(
+                icon: Icons.code_rounded,
+                title: l10n.aboutSourceCode,
+                trailing: Icon(Icons.open_in_new_rounded, color: p.ink),
+                onTap: () => _open(AppConfig.repositoryUrl),
               ),
-            ),
+              SettingRow(
+                icon: Icons.privacy_tip_outlined,
+                title: l10n.aboutPrivacy,
+                trailing: Icon(Icons.open_in_new_rounded, color: p.ink),
+                onTap: () => _open(AppConfig.privacyPolicyUrl),
+              ),
+              SettingRow(
+                icon: Icons.description_outlined,
+                title: l10n.aboutLicenses,
+                onTap: () => showLicensePage(
+                  context: context,
+                  applicationName: AppConfig.appName,
+                  applicationIcon: const Padding(
+                    padding: EdgeInsets.all(8),
+                    child: YaLogo(size: 40),
+                  ),
+                ),
+              ),
+            ],
           ),
         ],
       ),

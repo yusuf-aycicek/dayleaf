@@ -237,7 +237,7 @@ class AppLocalizationsTr extends AppLocalizations {
       'Uygulama ve günlük içeriklerin bu dilde olacak.';
 
   @override
-  String get onboardingInterestsTitle => 'Her gün ne görmek istersin?';
+  String get onboardingInterestsTitle => 'Neyi öğrenmek istersin?';
 
   @override
   String get onboardingInterestsBody =>
@@ -258,7 +258,7 @@ class AppLocalizationsTr extends AppLocalizations {
       'Bunu daha sonra Ayarlar\'dan değiştirebilirsin.';
 
   @override
-  String get onboardingTemplateTitle => 'Bir stil seç';
+  String get onboardingTemplateTitle => 'Hangi stiller?';
 
   @override
   String get onboardingTemplateBody =>
@@ -460,5 +460,69 @@ class AppLocalizationsTr extends AppLocalizations {
   @override
   String styleNumbered(String family, int n) {
     return '$family $n';
+  }
+
+  @override
+  String get welcomeTitle => 'Her gün ekranında yeni bir yaprak.';
+
+  @override
+  String get welcomeBody =>
+      'Dayleaf her sabah bir kelimeyi, bir ipucunu ya da bir fikri duvar kağıdına dönüştürür. Her şey telefonunda kalır.';
+
+  @override
+  String get pillNoInternet => 'İnternet yok';
+
+  @override
+  String get pillNoTracking => 'Takip yok';
+
+  @override
+  String get pillNoAds => 'Reklam yok';
+
+  @override
+  String get welcomeLanguage => 'Dil';
+
+  @override
+  String get letsStart => 'Başlayalım';
+
+  @override
+  String continueSelected(int count) {
+    return 'Devam · $count seçili';
+  }
+
+  @override
+  String levelFor(String language) {
+    return '$language seviyen';
+  }
+
+  @override
+  String get surpriseBadge => 'Sürpriz';
+
+  @override
+  String get todayStyle => 'Stil';
+
+  @override
+  String get todayScreen => 'Ekran';
+
+  @override
+  String get todayTomorrow => 'Yarın';
+
+  @override
+  String get tomorrowNewLeaf => 'Yeni yaprak';
+
+  @override
+  String get tomorrowOff => 'Günlük değişim kapalı';
+
+  @override
+  String get settingsGroupContent => 'İçerik';
+
+  @override
+  String get settingsGroupLook => 'Görünüm';
+
+  @override
+  String get settingsGroupScreen => 'Ekran';
+
+  @override
+  String stepOf(int current, int total) {
+    return '$current / $total';
   }
 }

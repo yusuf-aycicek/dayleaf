@@ -1,5 +1,9 @@
 import 'package:flutter/material.dart';
 
+import '../design/components.dart';
+import '../design/palette.dart';
+import '../theme.dart';
+
 class EmptyState extends StatelessWidget {
   const EmptyState({super.key, required this.icon, required this.text});
 
@@ -8,20 +12,29 @@ class EmptyState extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final scheme = Theme.of(context).colorScheme;
+    final p = DayleafPalette.of(context);
     return Center(
       child: SingleChildScrollView(
         padding: const EdgeInsets.all(32),
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Icon(icon, size: 48, color: scheme.outline),
-            const SizedBox(height: 12),
+            InkBox(
+              color: DayleafPalette.yellow,
+              shadow: p.hardShadow,
+              radius: 16,
+              padding: const EdgeInsets.all(16),
+              child: Icon(icon, size: 36, color: DayleafPalette.onAccent),
+            ),
+            const SizedBox(height: 18),
             Text(
               text,
               textAlign: TextAlign.center,
-              style: Theme.of(context).textTheme.bodyLarge
-                  ?.copyWith(color: scheme.onSurfaceVariant),
+              style: AppType.sansStyle(
+                16,
+                FontWeight.w500,
+                height: 1.4,
+              ).copyWith(color: p.inkSoft),
             ),
           ],
         ),

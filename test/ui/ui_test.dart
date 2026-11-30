@@ -7,6 +7,9 @@ import 'package:dayleaf/core/clock.dart';
 import 'package:dayleaf/data/app_store.dart';
 import 'package:dayleaf/data/content_repository.dart';
 import 'package:dayleaf/domain/user_settings.dart';
+import 'package:dayleaf/data/content_models.dart';
+import 'package:dayleaf/ui/design/components.dart';
+import 'package:dayleaf/ui/home/home_shell.dart';
 import 'package:dayleaf/ui/onboarding/onboarding_screen.dart';
 import 'package:dayleaf/ui/settings/about_screen.dart';
 import 'package:dayleaf/ui/settings/settings_screen.dart';
@@ -26,10 +29,15 @@ void main() {
   // Loaded once outside the fake-async test zone; a bundle load started
   // inside one test can never finish in the next.
   final styles = StyleRepository(languages: const ['en', 'tr']);
+  final content = ContentRepository(
+    bundle: rootBundle,
+    languages: const ['en', 'tr'],
+  );
 
   setUpAll(() async {
     TestWidgetsFlutterBinding.ensureInitialized();
     await styles.load();
+    await content.load();
   });
 
   setUp(() {
@@ -57,10 +65,7 @@ void main() {
   Future<void> show(WidgetTester tester, Widget home) async {
     final service = DailyWallpaperService(
       store: store,
-      content: ContentRepository(
-        bundle: rootBundle,
-        languages: const ['en', 'tr'],
-      ),
+      content: content,
       port: FakePort(),
       clock: FixedClock(DateTime(2026, 11, 6, 9)),
       systemLanguage: 'en',
@@ -83,104 +88,190 @@ void main() {
   ) async {
     phone(tester);
     await show(tester, const OnboardingScreen());
+    expect(find.text('1 / 5'), findsOneWidget);
     expect(find.byType(YaLogo), findsOneWidget);
     expect(find.text(AppConfig.developerName), findsOneWidget);
+    expect(find.text('No ads'), findsOneWidget);
 
-    await tester.tap(find.text('Next'));
+    await tester.ensureVisible(find.byType(PrimaryButton));
     await settle(tester);
+    await tester.tap(find.byType(PrimaryButton));
+    await settle(tester);
+    expect(find.text('2 / 5'), findsOneWidget);
     expect(find.byType(YaLogo), findsNothing);
     expect(find.text(AppConfig.developerName), findsNothing);
   });
 
-  testWidgets('settings has no logo, About has it with version and links', (
+  testWidgets('settings ends with the About card; About has the details', (
     tester,
   ) async {
     phone(tester);
     await store.saveSettings(const UserSettings(onboardingComplete: true));
     await show(tester, const SettingsScreen());
-    expect(find.byType(YaLogo), findsNothing);
+    expect(find.text('CONTENT'), findsOneWidget);
+    await tester.drag(find.byType(ListView), const Offset(0, -2000));
+    await settle(tester);
+    expect(find.byType(YaLogo), findsOneWidget);
+    expect(
+      find.text('${AppConfig.appName} 1.0 · ${AppConfig.developerName}'),
+      findsOneWidget,
+    );
 
     await show(tester, const AboutScreen());
     expect(find.byType(YaLogo), findsOneWidget);
     expect(find.text(AppConfig.developerName), findsOneWidget);
     expect(find.textContaining('1.0.0'), findsOneWidget);
-    expect(find.text('github.com/${AppConfig.githubUser}'), findsOneWidget);
+    expect(find.text('Source code on GitHub'), findsOneWidget);
   });
 
   // Overflow ("RenderFlex overflowed") is reported as a test failure, so
-  // these only need to visit the screens at a large system font size.
-  for (final scale in [1.0, 2.0]) {
-    testWidgets('onboarding steps lay out at text scale $scale', (
-      tester,
-    ) async {
-      phone(tester, textScale: scale);
-      await show(tester, const OnboardingScreen());
-      // language → interests (pick English) → level → target. The template step renders real images and is covered by
-      // the rendering tests.
-      Future<void> next() async {
-        await tester.tap(find.byType(FilledButton));
-        await settle(tester);
+  // these only need to visit the screens at a large system font size, at
+  // 360 dp and in both themes.
+  for (final dark in [false, true]) {
+    for (final scale in [1.0, 2.0]) {
+      final name = 'at text scale $scale${dark ? ', dark' : ''}';
+
+      void setUpPhone(WidgetTester tester) {
+        phone(tester, textScale: scale);
+        if (dark) {
+          tester.platformDispatcher.platformBrightnessTestValue =
+              Brightness.dark;
+          addTearDown(
+            tester.platformDispatcher.clearPlatformBrightnessTestValue,
+          );
+        }
       }
 
-      await next();
-      // At 2x the list is longer than the screen.
-      await tester.scrollUntilVisible(find.text('English word'), 100);
-      await tester.ensureVisible(find.text('English word'));
-      await settle(tester);
-      await tester.tap(find.text('English word'));
-      await settle(tester);
-      expect(find.text('Next'), findsOneWidget);
-      await settle(tester);
-      await next();
-      await next();
-      await tester.scrollUntilVisible(find.text('Lock screen'), 100);
-      expect(find.text('Lock screen'), findsOneWidget);
-    });
+      testWidgets('onboarding steps lay out $name', (tester) async {
+        setUpPhone(tester);
+        await show(tester, const OnboardingScreen());
+        await tester.drag(
+          find.byType(SingleChildScrollView),
+          const Offset(0, -2000),
+        );
+        await settle(tester);
+        await tester.tap(find.byType(PrimaryButton));
+        await settle(tester);
 
-    testWidgets('the style page lays out and saves choices at $scale', (
-      tester,
-    ) async {
-      phone(tester, textScale: scale);
-      await store.saveSettings(
-        const UserSettings(
-          onboardingComplete: true,
-          categoryIds: ['english_words'],
-        ),
-      );
-      await show(tester, const SettingsScreen());
-      expect(find.text('Surprise · all families'), findsOneWidget);
-      await tester.tap(find.text('Style'));
-      await settle(tester);
-      expect(find.text('Surprise me every day'), findsOneWidget);
-      expect(find.byType(CheckboxListTile), findsWidgets);
+        // Interests: picking a word category shows its level picker.
+        await reveal(tester, find.text('English word'));
+        await tester.tap(find.text('English word'));
+        await settle(tester);
+        expect(find.text('C1'), findsOneWidget);
+        await reveal(tester, find.text('B2'));
+        await tester.tap(find.text('B2'));
+        await settle(tester);
+        expect((await store.loadSettings()).levelFor('en'), CefrLevel.b2);
+        expect(find.text('Continue · 1 selected'), findsOneWidget);
 
-      await tester.tap(find.byType(CheckboxListTile).first);
-      await settle(tester);
-      expect(
-        (await store.loadSettings()).styleFamilies,
-        isNot(contains('dictionary')),
-      );
+        Future<void> next() async {
+          await tester.tap(find.byType(PrimaryButton));
+          await settle(tester);
+        }
 
-      await tester.tap(find.byType(Switch));
-      await settle(tester);
-      expect((await store.loadSettings()).styleSurprise, isFalse);
-      expect(find.byType(CheckboxListTile), findsNothing);
-      await tester.drag(find.byType(ListView).first, const Offset(0, -3000));
-      await settle(tester);
-    });
+        await next();
+        expect(find.text('3 / 5'), findsOneWidget);
+        expect(find.text('Which styles?'), findsOneWidget);
+        await next();
+        await reveal(tester, find.text('Lock screen'));
+        await tester.tap(find.text('Lock screen'));
+        await settle(tester);
+        await next();
+        expect(find.text('5 / 5'), findsOneWidget);
+      });
 
-    testWidgets('settings and About lay out at text scale $scale', (
-      tester,
-    ) async {
-      phone(tester, textScale: scale);
-      await store.saveSettings(const UserSettings(onboardingComplete: true));
-      await show(tester, const SettingsScreen());
-      await tester.drag(find.byType(ListView), const Offset(0, -2000));
-      await settle(tester);
-      await show(tester, const AboutScreen());
-      await tester.drag(find.byType(ListView), const Offset(0, -2000));
-      await settle(tester);
-    });
+      testWidgets('the style page lays out and saves choices $name', (
+        tester,
+      ) async {
+        setUpPhone(tester);
+        await store.saveSettings(
+          const UserSettings(
+            onboardingComplete: true,
+            categoryIds: ['english_words'],
+          ),
+        );
+        await show(tester, const SettingsScreen());
+        await tester.scrollUntilVisible(find.text('Style'), 100);
+        await settle(tester);
+        expect(find.text('Surprise · all families'), findsOneWidget);
+        await tester.tap(find.text('Style'));
+        await settle(tester);
+        expect(find.text('Surprise me every day'), findsOneWidget);
+        final familyOn = find.byIcon(Icons.check_circle_rounded);
+        expect(familyOn, findsWidgets);
+
+        // In surprise mode the family heading toggles the family.
+        await Scrollable.ensureVisible(
+          tester.element(familyOn.first),
+          alignment: 0.3,
+        );
+        await settle(tester);
+        await tester.tap(familyOn.first);
+        await settle(tester);
+        expect(
+          (await store.loadSettings()).styleFamilies,
+          isNot(contains('dictionary')),
+        );
+
+        await Scrollable.ensureVisible(
+          tester.element(find.byType(InkSwitch)),
+          alignment: 0.3,
+        );
+        await settle(tester);
+        await tester.tap(find.byType(InkSwitch));
+        await settle(tester);
+        expect((await store.loadSettings()).styleSurprise, isFalse);
+        expect(find.byIcon(Icons.check_circle_rounded), findsNothing);
+        await tester.drag(find.byType(ListView).first, const Offset(0, -3000));
+        await settle(tester);
+      });
+
+      testWidgets('settings and About lay out $name', (tester) async {
+        setUpPhone(tester);
+        await store.saveSettings(
+          const UserSettings(
+            onboardingComplete: true,
+            categoryIds: ['english_words', 'german_words'],
+          ),
+        );
+        await show(tester, const SettingsScreen());
+        await tester.drag(find.byType(ListView), const Offset(0, -2000));
+        await settle(tester);
+        await show(tester, const AboutScreen());
+        await tester.drag(find.byType(ListView), const Offset(0, -2000));
+        await settle(tester);
+      });
+
+      testWidgets('today, history and favorites lay out $name', (tester) async {
+        setUpPhone(tester);
+        await store.saveSettings(
+          const UserSettings(
+            onboardingComplete: true,
+            categoryIds: ['english_words'],
+          ),
+        );
+        await show(tester, const HomeShell());
+        expect(find.text('Today'), findsWidgets);
+        expect(find.text('Surprise'), findsOneWidget);
+        await reveal(tester, find.text('I know this'));
+        await tester.tap(find.text('I know this'));
+        await settle(tester);
+        expect((await store.loadProgress()).known, isNotEmpty);
+        await reveal(tester, find.text('Favorite'));
+        await tester.tap(find.text('Favorite'));
+        await settle(tester);
+        await tester.drag(find.byType(ListView), const Offset(0, -2000));
+        await settle(tester);
+
+        await tester.tap(find.text('History'));
+        await settle(tester);
+        expect(find.textContaining('2026'), findsOneWidget);
+        await tester.tap(find.text('Favorites'));
+        await settle(tester);
+        expect(find.byIcon(Icons.favorite_rounded), findsWidgets);
+        expect(find.textContaining('2026'), findsOneWidget);
+      });
+    }
   }
 }
 
@@ -191,4 +282,16 @@ Future<void> settle(WidgetTester tester) async {
     await tester.runAsync(() => Future<void>.delayed(Duration.zero));
     await tester.pump(const Duration(milliseconds: 100));
   }
+}
+
+/// Scrolls [finder] into the upper part of its list, clear of any fixed
+/// bar at the bottom.
+Future<void> reveal(WidgetTester tester, Finder finder) async {
+  await tester.scrollUntilVisible(
+    finder,
+    100,
+    scrollable: find.byType(Scrollable).first,
+  );
+  await Scrollable.ensureVisible(tester.element(finder), alignment: 0.3);
+  await settle(tester);
 }

@@ -4,14 +4,19 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../app/daily_wallpaper_service.dart';
 import '../../app/providers.dart';
+import '../../core/app_config.dart';
 import '../../data/content_models.dart';
 import '../../domain/user_settings.dart';
 import '../../l10n/gen/app_localizations.dart';
 import '../../platform/background_tasks.dart';
+import '../design/components.dart';
+import '../design/palette.dart';
 import '../labels.dart';
 import '../onboarding/onboarding_screen.dart' show toggleCategory;
 import '../widgets/choice_tiles.dart';
+import '../theme.dart';
 import '../widgets/style_picker.dart';
+import '../widgets/ya_logo.dart';
 import 'about_screen.dart';
 
 class SettingsScreen extends ConsumerWidget {
@@ -29,105 +34,140 @@ class SettingsScreen extends ConsumerWidget {
     final language =
         settings.languageCode ?? Localizations.localeOf(context).languageCode;
 
+    final p = DayleafPalette.of(context);
+    final book = ref.watch(styleBookProvider).value;
+
     return Scaffold(
-      appBar: AppBar(title: Text(l10n.settingsTitle)),
-      body: ListView(
-        children: [
-          ListTile(
-            leading: const Icon(Icons.language_rounded),
-            title: Text(l10n.settingsLanguage),
-            subtitle: Text(languageName(language)),
-            onTap: () => _pick<String>(
-              context,
-              title: l10n.settingsLanguage,
-              options: appLanguages,
-              label: (c) => languageName(c),
-              selected: language,
-              onSelected: (c) => update((s) => s.copyWith(languageCode: c)),
-            ),
-          ),
-          ListTile(
-            leading: const Icon(Icons.interests_outlined),
-            title: Text(l10n.settingsInterests),
-            subtitle: Text(settings.categoryIds.map(l10n.category).join(', ')),
-            onTap: () => showModalBottomSheet<void>(
-              context: context,
-              showDragHandle: true,
-              isScrollControlled: true,
-              builder: (_) => const _InterestsSheet(),
-            ),
-          ),
-          for (final lang in settings.wordLanguages)
-            ListTile(
-              leading: const Icon(Icons.school_outlined),
-              title: Text(l10n.settingsLevel(l10n.wordLanguage(lang))),
-              subtitle: Text(
-                '${settings.levelFor(lang).code} · ${l10n.level(settings.levelFor(lang))}',
-              ),
-              onTap: () => _pick<CefrLevel>(
-                context,
-                title: l10n.settingsLevel(l10n.wordLanguage(lang)),
-                options: CefrLevel.values,
-                label: (l) => '${l.code} · ${l10n.level(l)}',
-                selected: settings.levelFor(lang),
-                onSelected: (l) => update((s) => s.withLevel(lang, l)),
-              ),
-            ),
-          ListTile(
-            leading: Icon(targetIcon(settings.target)),
-            title: Text(l10n.settingsTarget),
-            subtitle: Text(l10n.target(settings.target)),
-            onTap: () => _pick<WallpaperTarget>(
-              context,
-              title: l10n.settingsTarget,
-              options: WallpaperTarget.values,
-              label: l10n.target,
-              selected: settings.target,
-              onSelected: (t) => update((s) => s.copyWith(target: t)),
-            ),
-          ),
-          ListTile(
-            leading: const Icon(Icons.style_outlined),
-            title: Text(l10n.settingsTemplate),
-            subtitle: Text(
-              styleSummary(l10n, ref.watch(styleBookProvider).value, settings),
-            ),
-            onTap: () => Navigator.push(
-              context,
-              MaterialPageRoute<void>(
-                builder: (_) => Scaffold(
-                  appBar: AppBar(title: Text(l10n.settingsTemplate)),
-                  body: Consumer(
-                    builder: (context, ref, _) {
-                      final s = ref.watch(settingsProvider).value ?? settings;
-                      return ListView(
-                        padding: const EdgeInsets.fromLTRB(16, 8, 16, 32),
-                        children: [StylePicker(settings: s, onChanged: update)],
-                      );
-                    },
+      body: SafeArea(
+        bottom: false,
+        child: ListView(
+          padding: const EdgeInsets.fromLTRB(20, 12, 20, 32),
+          children: [
+            const SizedBox(height: 16),
+            ScreenTitle(l10n.settingsTitle, size: 44),
+            GroupLabel(l10n.settingsGroupContent),
+            GroupCard(
+              children: [
+                SettingRow(
+                  icon: Icons.interests_outlined,
+                  title: l10n.settingsInterests,
+                  value: '${settings.categoryIds.length}',
+                  onTap: () => showModalBottomSheet<void>(
+                    context: context,
+                    showDragHandle: true,
+                    isScrollControlled: true,
+                    builder: (_) => const _InterestsSheet(),
                   ),
                 ),
+                for (final lang in settings.wordLanguages)
+                  SettingRow(
+                    icon: Icons.school_outlined,
+                    title: l10n.settingsLevel(l10n.wordLanguage(lang)),
+                    value: settings.levelFor(lang).code,
+                    onTap: () => _pick<CefrLevel>(
+                      context,
+                      title: l10n.settingsLevel(l10n.wordLanguage(lang)),
+                      options: CefrLevel.values,
+                      label: (l) => '${l.code} · ${l10n.level(l)}',
+                      selected: settings.levelFor(lang),
+                      onSelected: (l) => update((s) => s.withLevel(lang, l)),
+                    ),
+                  ),
+              ],
+            ),
+            GroupLabel(l10n.settingsGroupLook),
+            GroupCard(
+              children: [
+                SettingRow(
+                  icon: Icons.style_outlined,
+                  title: l10n.settingsTemplate,
+                  value: styleSummary(l10n, book, settings),
+                  onTap: () => Navigator.push(
+                    context,
+                    MaterialPageRoute<void>(
+                      builder: (_) => Scaffold(
+                        appBar: AppBar(title: Text(l10n.settingsTemplate)),
+                        body: Consumer(
+                          builder: (context, ref, _) {
+                            final s =
+                                ref.watch(settingsProvider).value ?? settings;
+                            return ListView(
+                              padding: const EdgeInsets.fromLTRB(20, 8, 20, 32),
+                              children: [
+                                StylePicker(settings: s, onChanged: update),
+                              ],
+                            );
+                          },
+                        ),
+                      ),
+                    ),
+                  ),
+                ),
+                SettingRow(
+                  icon: Icons.language_rounded,
+                  title: l10n.settingsLanguage,
+                  value: languageName(language),
+                  onTap: () => _pick<String>(
+                    context,
+                    title: l10n.settingsLanguage,
+                    options: appLanguages,
+                    label: (c) => languageName(c),
+                    selected: language,
+                    onSelected: (c) =>
+                        update((s) => s.copyWith(languageCode: c)),
+                  ),
+                ),
+              ],
+            ),
+            GroupLabel(l10n.settingsGroupScreen),
+            GroupCard(
+              children: [
+                SettingRow(
+                  icon: targetIcon(settings.target),
+                  title: l10n.settingsTarget,
+                  value: l10n.target(settings.target),
+                  onTap: () => _pick<WallpaperTarget>(
+                    context,
+                    title: l10n.settingsTarget,
+                    options: WallpaperTarget.values,
+                    label: l10n.target,
+                    selected: settings.target,
+                    onSelected: (t) => update((s) => s.copyWith(target: t)),
+                  ),
+                ),
+                Semantics(
+                  toggled: settings.dailyChangeEnabled,
+                  child: SettingRow(
+                    icon: Icons.autorenew_rounded,
+                    title: l10n.settingsDailyChange,
+                    onTap: () => update(
+                      (s) =>
+                          s.copyWith(dailyChangeEnabled: !s.dailyChangeEnabled),
+                    ),
+                    trailing: InkSwitch(
+                      value: settings.dailyChangeEnabled,
+                      onChanged: (v) =>
+                          update((s) => s.copyWith(dailyChangeEnabled: v)),
+                    ),
+                  ),
+                ),
+              ],
+            ),
+            Padding(
+              padding: const EdgeInsets.fromLTRB(4, 8, 4, 0),
+              child: Text(
+                l10n.settingsDailyChangeSubtitle,
+                style: AppType.sansStyle(
+                  12.5,
+                  FontWeight.w400,
+                ).copyWith(color: p.inkSoft),
               ),
             ),
-          ),
-          SwitchListTile(
-            secondary: const Icon(Icons.autorenew_rounded),
-            title: Text(l10n.settingsDailyChange),
-            subtitle: Text(l10n.settingsDailyChangeSubtitle),
-            value: settings.dailyChangeEnabled,
-            onChanged: (v) => update((s) => s.copyWith(dailyChangeEnabled: v)),
-          ),
-          const Divider(),
-          ListTile(
-            leading: const Icon(Icons.info_outline_rounded),
-            title: Text(l10n.settingsAbout),
-            onTap: () => Navigator.push(
-              context,
-              MaterialPageRoute<void>(builder: (_) => const AboutScreen()),
-            ),
-          ),
-          if (kDebugMode) const _DebugSection(),
-        ],
+            const SizedBox(height: 28),
+            const _AboutCard(),
+            if (kDebugMode) const _DebugSection(),
+          ],
+        ),
       ),
     );
   }
@@ -145,13 +185,13 @@ class SettingsScreen extends ConsumerWidget {
     isScrollControlled: true,
     builder: (sheet) => SafeArea(
       child: SingleChildScrollView(
-        padding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
+        padding: const EdgeInsets.fromLTRB(20, 0, 20, 16),
         child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
+          crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             Padding(
-              padding: const EdgeInsets.only(bottom: 12),
-              child: Text(title, style: Theme.of(sheet).textTheme.titleLarge),
+              padding: const EdgeInsets.only(bottom: 16),
+              child: ScreenTitle(title, size: 26),
             ),
             for (final o in options)
               ChoiceTile(
@@ -169,6 +209,65 @@ class SettingsScreen extends ConsumerWidget {
   );
 }
 
+/// The black card at the bottom: logo, name and version; opens About.
+class _AboutCard extends StatelessWidget {
+  const _AboutCard();
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    final p = DayleafPalette.of(context);
+    return Semantics(
+      button: true,
+      label: l10n.settingsAbout,
+      child: Material(
+        color: p.ink,
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(16),
+          side: BorderSide(color: p.line, width: kInkBorder),
+        ),
+        clipBehavior: Clip.antiAlias,
+        child: InkWell(
+          onTap: () => Navigator.push(
+            context,
+            MaterialPageRoute<void>(builder: (_) => const AboutScreen()),
+          ),
+          child: Padding(
+            padding: const EdgeInsets.all(16),
+            child: Row(
+              children: [
+                const YaLogo(size: 40),
+                const SizedBox(width: 14),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        l10n.settingsAbout,
+                        style: AppType.sansStyle(
+                          17,
+                          FontWeight.w800,
+                        ).copyWith(color: p.onInk),
+                      ),
+                      const SizedBox(height: 2),
+                      MonoText(
+                        '${AppConfig.appName} 1.0 · ${AppConfig.developerName}',
+                        size: 11.5,
+                        color: p.onInk,
+                      ),
+                    ],
+                  ),
+                ),
+                Icon(Icons.arrow_forward_rounded, color: p.onInk),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
 class _InterestsSheet extends ConsumerWidget {
   const _InterestsSheet();
 
@@ -178,19 +277,13 @@ class _InterestsSheet extends ConsumerWidget {
     final s = ref.watch(settingsProvider).value ?? const UserSettings();
     return SafeArea(
       child: SingleChildScrollView(
-        padding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
+        padding: const EdgeInsets.fromLTRB(20, 0, 20, 16),
         child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
+          crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            Padding(
-              padding: const EdgeInsets.only(bottom: 12),
-              child: Text(
-                l10n.settingsInterests,
-                style: Theme.of(context).textTheme.titleLarge,
-              ),
-            ),
+            ScreenTitle(l10n.settingsInterests, size: 26),
             for (final g in CategoryGroup.values) ...[
-              GroupHeader(l10n.group(g)),
+              GroupLabel(l10n.group(g)),
               for (final c in ContentCatalog.categories)
                 if (c.group == g)
                   ChoiceTile(
@@ -198,6 +291,7 @@ class _InterestsSheet extends ConsumerWidget {
                     subtitle: l10n.categoryDescription(c.id),
                     icon: categoryIcon(c.id),
                     multi: true,
+                    color: DayleafPalette.groupColor(g),
                     selected: s.categoryIds.contains(c.id),
                     onTap: () {
                       final next = toggleCategory(s.categoryIds, c.id);
@@ -209,12 +303,10 @@ class _InterestsSheet extends ConsumerWidget {
                     },
                   ),
             ],
-            Align(
-              alignment: Alignment.centerRight,
-              child: FilledButton(
-                onPressed: () => Navigator.pop(context),
-                child: Text(l10n.done),
-              ),
+            const SizedBox(height: 12),
+            PrimaryButton(
+              label: l10n.done,
+              onPressed: () => Navigator.pop(context),
             ),
           ],
         ),

@@ -7,16 +7,19 @@ import '../../core/app_config.dart';
 import '../../data/content_models.dart';
 import '../../domain/user_settings.dart';
 import '../../l10n/gen/app_localizations.dart';
+import '../design/components.dart';
+import '../design/palette.dart';
 import '../labels.dart';
-import '../widgets/choice_tiles.dart';
+import '../theme.dart';
 import '../widgets/style_picker.dart';
 import '../widgets/ya_logo.dart';
 
-enum _Step { language, interests, level, target, template, apply }
+enum _Step { welcome, interests, styles, target, apply }
 
-/// First run: language → interests → (word levels) → where → style →
-/// apply. Choices are saved as they are made, so the language switches
-/// immediately and nothing is lost if the app is closed midway.
+/// First run, five steps: welcome (with the language) → interests (with
+/// the word levels) → styles → where → apply. Choices are saved as they
+/// are made, so the language switches immediately and nothing is lost if
+/// the app is closed midway.
 class OnboardingScreen extends ConsumerStatefulWidget {
   const OnboardingScreen({super.key});
 
@@ -28,17 +31,10 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
   int _index = 0;
   bool _applying = false;
 
-  List<_Step> _steps(UserSettings s) => [
-    _Step.language,
-    _Step.interests,
-    if (s.wordLanguages.isNotEmpty) _Step.level,
-    _Step.target,
-    _Step.template,
-    _Step.apply,
-  ];
-
   void _update(UserSettings Function(UserSettings) change) =>
       ref.read(settingsProvider.notifier).change(change);
+
+  void _go(int index) => setState(() => _index = index);
 
   Future<void> _finish() async {
     setState(() => _applying = true);
@@ -55,8 +51,6 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
       force: true,
     );
     container.invalidate(progressProvider);
-    // The root swaps this screen for the home screen once onboarding is
-    // complete, so this widget may be gone; the messenger is not.
     if (mounted) setState(() => _applying = false);
     messenger.showSnackBar(
       SnackBar(
@@ -73,167 +67,100 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     final settings = ref.watch(settingsProvider).value ?? const UserSettings();
-    final steps = _steps(settings);
+    const steps = _Step.values;
     final index = _index.clamp(0, steps.length - 1);
     final step = steps[index];
-    final canContinue =
-        step != _Step.interests || settings.categoryIds.isNotEmpty;
+    final counter = l10n.stepOf(index + 1, steps.length);
 
-    return Scaffold(
-      body: SafeArea(
-        child: Column(
-          children: [
-            LinearProgressIndicator(value: (index + 1) / steps.length),
-            Expanded(
-              child: AnimatedSwitcher(
-                duration: const Duration(milliseconds: 220),
-                child: KeyedSubtree(
-                  key: ValueKey(step),
-                  child: _buildStep(context, step, settings),
-                ),
-              ),
-            ),
-            Padding(
-              padding: const EdgeInsets.fromLTRB(16, 8, 16, 16),
-              child: Row(
-                children: [
-                  if (index > 0)
-                    TextButton(
-                      onPressed: _applying
-                          ? null
-                          : () => setState(() => _index = index - 1),
-                      child: Text(l10n.back),
-                    ),
-                  const SizedBox(width: 8),
-                  // Takes the remaining width, so a long label wraps
-                  // instead of overflowing at a large font size.
-                  Expanded(
-                    child: Align(
-                      alignment: Alignment.centerRight,
-                      child: step == _Step.apply
-                          ? FilledButton.icon(
-                              onPressed: _applying ? null : _finish,
-                              icon: _applying
-                                  ? const SizedBox.square(
-                                      dimension: 18,
-                                      child: CircularProgressIndicator(
-                                        strokeWidth: 2,
-                                      ),
-                                    )
-                                  : const Icon(Icons.wallpaper_rounded),
-                              label: Text(l10n.onboardingApplyButton),
-                            )
-                          : FilledButton(
-                              onPressed: canContinue
-                                  ? () => setState(() => _index = index + 1)
-                                  : null,
-                              child: Text(
-                                canContinue ? l10n.next : l10n.selectAtLeastOne,
-                                textAlign: TextAlign.center,
-                              ),
-                            ),
-                    ),
-                  ),
-                ],
-              ),
-            ),
-          ],
-        ),
+    final Widget page = switch (step) {
+      _Step.welcome => _WelcomePage(
+        counter: counter,
+        settings: settings,
+        onLanguage: (c) => _update((x) => x.copyWith(languageCode: c)),
+        onStart: () => _go(1),
       ),
-    );
-  }
-
-  Widget _buildStep(BuildContext context, _Step step, UserSettings s) {
-    final l10n = AppLocalizations.of(context);
-    final language =
-        s.languageCode ?? Localizations.localeOf(context).languageCode;
-    switch (step) {
-      case _Step.language:
-        return _StepPage(
-          title: l10n.onboardingLanguageTitle,
-          body: l10n.onboardingLanguageBody,
-          footer: const _Signature(),
-          children: [
-            for (final code in appLanguages)
-              ChoiceTile(
-                title: languageName(code),
-                selected: language == code,
-                onTap: () => _update((x) => x.copyWith(languageCode: code)),
-              ),
-          ],
-        );
-      case _Step.interests:
-        return _StepPage(
-          title: l10n.onboardingInterestsTitle,
-          body: l10n.onboardingInterestsBody,
-          children: [
-            for (final g in CategoryGroup.values) ...[
-              GroupHeader(l10n.group(g)),
-              for (final c in ContentCatalog.categories)
-                if (c.group == g)
-                  ChoiceTile(
-                    title: l10n.category(c.id),
-                    subtitle: l10n.categoryDescription(c.id),
-                    icon: categoryIcon(c.id),
-                    multi: true,
-                    selected: s.categoryIds.contains(c.id),
-                    onTap: () => _update(
-                      (x) => x.copyWith(
-                        categoryIds: toggleCategory(x.categoryIds, c.id),
+      _Step.interests => _StepPage(
+        counter: counter,
+        title: l10n.onboardingInterestsTitle,
+        body: l10n.onboardingInterestsBody,
+        onBack: () => _go(index - 1),
+        action: PrimaryButton(
+          label: settings.categoryIds.isEmpty
+              ? l10n.selectAtLeastOne
+              : l10n.continueSelected(settings.categoryIds.length),
+          trailingIcon: Icons.arrow_forward_rounded,
+          onPressed: settings.categoryIds.isEmpty ? null : () => _go(2),
+        ),
+        children: [_Interests(settings: settings, onChanged: _update)],
+      ),
+      _Step.styles => _StepPage(
+        counter: counter,
+        title: l10n.onboardingTemplateTitle,
+        body: l10n.onboardingTemplateBody,
+        onBack: () => _go(index - 1),
+        action: PrimaryButton(
+          label: l10n.next,
+          trailingIcon: Icons.arrow_forward_rounded,
+          onPressed: () => _go(3),
+        ),
+        children: [StylePicker(settings: settings, onChanged: _update)],
+      ),
+      _Step.target => _StepPage(
+        counter: counter,
+        title: l10n.onboardingTargetTitle,
+        body: l10n.onboardingTargetBody,
+        onBack: () => _go(index - 1),
+        action: PrimaryButton(
+          label: l10n.next,
+          trailingIcon: Icons.arrow_forward_rounded,
+          onPressed: () => _go(4),
+        ),
+        children: [
+          for (final t in WallpaperTarget.values)
+            Padding(
+              padding: const EdgeInsets.only(bottom: 14, right: 4),
+              child: SelectableCard(
+                multi: false,
+                selected: settings.target == t,
+                color: DayleafPalette.yellow,
+                onTap: () => _update((x) => x.copyWith(target: t)),
+                child: Row(
+                  children: [
+                    Icon(targetIcon(t)),
+                    const SizedBox(width: 14),
+                    Expanded(
+                      child: Text(
+                        l10n.target(t),
+                        style: AppType.sansStyle(16, FontWeight.w700),
                       ),
                     ),
-                  ),
-            ],
-          ],
-        );
-      case _Step.level:
-        return _StepPage(
-          title: l10n.onboardingLevelTitle,
-          body: l10n.onboardingLevelBody,
-          children: [
-            for (final lang in s.wordLanguages) ...[
-              GroupHeader(l10n.wordLanguage(lang)),
-              for (final level in CefrLevel.values)
-                ChoiceTile(
-                  title: '${level.code} · ${l10n.level(level)}',
-                  selected: s.levelFor(lang) == level,
-                  onTap: () => _update((x) => x.withLevel(lang, level)),
+                  ],
                 ),
-            ],
-          ],
-        );
-      case _Step.target:
-        return _StepPage(
-          title: l10n.onboardingTargetTitle,
-          body: l10n.onboardingTargetBody,
-          children: [
-            for (final t in WallpaperTarget.values)
-              ChoiceTile(
-                title: l10n.target(t),
-                icon: targetIcon(t),
-                selected: s.target == t,
-                onTap: () => _update((x) => x.copyWith(target: t)),
               ),
-          ],
-        );
-      case _Step.template:
-        return _StepPage(
-          title: l10n.onboardingTemplateTitle,
-          body: l10n.onboardingTemplateBody,
-          children: [StylePicker(settings: s, onChanged: _update)],
-        );
-      case _Step.apply:
-        return _StepPage(
-          title: l10n.onboardingApplyTitle,
-          body: l10n.onboardingApplyBody,
-          children: const [
-            Padding(
-              padding: EdgeInsets.only(top: 24),
-              child: Icon(Icons.offline_bolt_outlined, size: 56),
             ),
-          ],
-        );
-    }
+        ],
+      ),
+      _Step.apply => _StepPage(
+        counter: counter,
+        title: l10n.onboardingApplyTitle,
+        body: l10n.onboardingApplyBody,
+        onBack: _applying ? null : () => _go(index - 1),
+        action: PrimaryButton(
+          label: l10n.onboardingApplyButton,
+          icon: Icons.wallpaper_rounded,
+          busy: _applying,
+          onPressed: _finish,
+        ),
+        children: const [_ApplyArt()],
+      ),
+    };
+
+    return Scaffold(
+      body: AnimatedSwitcher(
+        duration: const Duration(milliseconds: 200),
+        child: KeyedSubtree(key: ValueKey(step), child: page),
+      ),
+    );
   }
 }
 
@@ -247,78 +174,474 @@ List<String> toggleCategory(List<String> ids, String id) {
   ];
 }
 
-class _StepPage extends StatelessWidget {
-  const _StepPage({
-    required this.title,
-    required this.body,
-    required this.children,
-    this.footer,
-  });
+/// The step counter ("2 / 5") with a back arrow from the second step on.
+class _TopBar extends StatelessWidget {
+  const _TopBar({required this.counter, this.onBack, this.showBack = true});
 
-  final String title;
-  final String body;
-  final List<Widget> children;
-  final Widget? footer;
+  final String counter;
+  final VoidCallback? onBack;
+  final bool showBack;
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    return CustomScrollView(
-      slivers: [
-        SliverPadding(
-          padding: const EdgeInsets.fromLTRB(20, 28, 20, 8),
-          sliver: SliverList.list(
-            children: [
-              Text(
-                title,
-                style: theme.textTheme.headlineSmall?.copyWith(
-                  fontWeight: FontWeight.w700,
+    final l10n = AppLocalizations.of(context);
+    final p = DayleafPalette.of(context);
+    return SizedBox(
+      height: 48,
+      child: Row(
+        children: [
+          if (showBack)
+            IconButton(
+              tooltip: l10n.back,
+              onPressed: onBack,
+              icon: Icon(Icons.arrow_back_rounded, color: p.ink),
+            )
+          else
+            const SizedBox(width: 4),
+          MonoText(counter, size: 13, weight: FontWeight.w700, color: p.ink),
+        ],
+      ),
+    );
+  }
+}
+
+/// A step with a scrolling body and a fixed primary action at the bottom.
+class _StepPage extends StatelessWidget {
+  const _StepPage({
+    required this.counter,
+    required this.title,
+    required this.body,
+    required this.children,
+    required this.action,
+    required this.onBack,
+  });
+
+  final String counter;
+  final String title;
+  final String body;
+  final List<Widget> children;
+  final Widget action;
+  final VoidCallback? onBack;
+
+  @override
+  Widget build(BuildContext context) {
+    final p = DayleafPalette.of(context);
+    return SafeArea(
+      child: Column(
+        children: [
+          Padding(
+            padding: const EdgeInsets.fromLTRB(8, 4, 16, 0),
+            child: _TopBar(counter: counter, onBack: onBack),
+          ),
+          Expanded(
+            child: ListView(
+              padding: const EdgeInsets.fromLTRB(20, 8, 20, 24),
+              children: [
+                ScreenTitle(title, size: 34),
+                const SizedBox(height: 10),
+                Text(
+                  body,
+                  style: AppType.sansStyle(
+                    15,
+                    FontWeight.w400,
+                    height: 1.4,
+                  ).copyWith(color: p.inkSoft),
                 ),
+                const SizedBox(height: 20),
+                ...children,
+              ],
+            ),
+          ),
+          DecoratedBox(
+            decoration: BoxDecoration(
+              border: Border(
+                top: BorderSide(color: p.line, width: kInkBorder),
               ),
-              const SizedBox(height: 8),
-              Text(
-                body,
-                style: theme.textTheme.bodyLarge?.copyWith(
-                  color: theme.colorScheme.onSurfaceVariant,
-                ),
-              ),
-              const SizedBox(height: 20),
-              ...children,
-            ],
+            ),
+            child: Padding(
+              padding: const EdgeInsets.fromLTRB(20, 14, 24, 18),
+              child: action,
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _WelcomePage extends StatelessWidget {
+  const _WelcomePage({
+    required this.counter,
+    required this.settings,
+    required this.onLanguage,
+    required this.onStart,
+  });
+
+  final String counter;
+  final UserSettings settings;
+  final ValueChanged<String> onLanguage;
+  final VoidCallback onStart;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    final p = DayleafPalette.of(context);
+    final language =
+        settings.languageCode ?? Localizations.localeOf(context).languageCode;
+    return Stack(
+      children: [
+        // Two print-ink circles running off the top right corner.
+        const Positioned(
+          top: -70,
+          right: -90,
+          child: ExcludeSemantics(
+            child: SizedBox(
+              width: 300,
+              height: 260,
+              child: CustomPaint(painter: _CirclesPainter()),
+            ),
           ),
         ),
-        if (footer != null)
-          SliverFillRemaining(
-            hasScrollBody: false,
-            child: Align(alignment: Alignment.bottomCenter, child: footer),
+        SafeArea(
+          child: LayoutBuilder(
+            builder: (context, constraints) => SingleChildScrollView(
+              padding: const EdgeInsets.fromLTRB(20, 4, 24, 16),
+              child: ConstrainedBox(
+                constraints: BoxConstraints(
+                  minHeight: constraints.maxHeight - 20,
+                ),
+                child: IntrinsicHeight(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      _TopBar(counter: counter, showBack: false),
+                      const SizedBox(height: 96),
+                      MisprintTitle(l10n.welcomeTitle, size: 40),
+                      const SizedBox(height: 16),
+                      Text(
+                        l10n.welcomeBody,
+                        style: AppType.sansStyle(
+                          16,
+                          FontWeight.w400,
+                          height: 1.4,
+                        ).copyWith(color: p.inkSoft),
+                      ),
+                      const SizedBox(height: 18),
+                      Wrap(
+                        spacing: 8,
+                        runSpacing: 8,
+                        children: [
+                          Pill(
+                            label: l10n.pillNoInternet,
+                            icon: Icons.wifi_off_rounded,
+                          ),
+                          Pill(
+                            label: l10n.pillNoTracking,
+                            icon: Icons.visibility_off_outlined,
+                          ),
+                          Pill(
+                            label: l10n.pillNoAds,
+                            icon: Icons.block_rounded,
+                          ),
+                        ],
+                      ),
+                      const Spacer(),
+                      const SizedBox(height: 28),
+                      GroupLabel(
+                        l10n.welcomeLanguage,
+                        padding: const EdgeInsets.only(bottom: 10),
+                      ),
+                      Row(
+                        children: [
+                          for (final code in appLanguages) ...[
+                            if (code != appLanguages.first)
+                              const SizedBox(width: 14),
+                            Expanded(
+                              child: SelectableCard(
+                                multi: false,
+                                selected: language == code,
+                                color: DayleafPalette.lightBlue,
+                                onTap: () => onLanguage(code),
+                                child: Column(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  children: [
+                                    MonoText(
+                                      code.toUpperCase(),
+                                      size: 11,
+                                      weight: FontWeight.w700,
+                                      color: language == code
+                                          ? DayleafPalette.onAccent
+                                          : p.inkSoft,
+                                    ),
+                                    const SizedBox(height: 2),
+                                    Text(
+                                      languageName(code),
+                                      style: AppType.sansStyle(
+                                        17,
+                                        FontWeight.w800,
+                                      ),
+                                    ),
+                                  ],
+                                ),
+                              ),
+                            ),
+                          ],
+                        ],
+                      ),
+                      const SizedBox(height: 22),
+                      PrimaryButton(
+                        label: l10n.letsStart,
+                        trailingIcon: Icons.arrow_forward_rounded,
+                        onPressed: onStart,
+                      ),
+                      const SizedBox(height: 24),
+                      const _Signature(),
+                    ],
+                  ),
+                ),
+              ),
+            ),
           ),
+        ),
       ],
     );
   }
 }
 
-/// The small personal signature on the first onboarding page.
+class _CirclesPainter extends CustomPainter {
+  const _CirclesPainter();
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final r = size.height * 0.42;
+    canvas
+      ..drawCircle(
+        Offset(size.width - r * 1.05, r * 1.1),
+        r,
+        Paint()..color = DayleafPalette.pink,
+      )
+      ..drawCircle(
+        Offset(size.width - r * 0.35, r * 1.45),
+        r * 0.9,
+        Paint()
+          ..color = DayleafPalette.blue
+          ..blendMode = BlendMode.multiply,
+      );
+  }
+
+  @override
+  bool shouldRepaint(_CirclesPainter old) => false;
+}
+
+/// The interests, grouped, each with its mono code, name and a real
+/// example; a selected word category shows its level picker below it.
+class _Interests extends ConsumerWidget {
+  const _Interests({required this.settings, required this.onChanged});
+
+  final UserSettings settings;
+  final void Function(UserSettings Function(UserSettings)) onChanged;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = AppLocalizations.of(context);
+    final library = ref.watch(contentLibraryProvider).value;
+    final lang = Localizations.localeOf(context).languageCode;
+    // One level picker per language, under its first selected category.
+    final levelShownFor = <String>{};
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        for (final g in CategoryGroup.values) ...[
+          GroupLabel(l10n.group(g)),
+          for (final c in ContentCatalog.categories)
+            if (c.group == g) ...[
+              _InterestCard(
+                category: c,
+                example: _example(library, c.id, lang),
+                selected: settings.categoryIds.contains(c.id),
+                onTap: () => onChanged(
+                  (x) => x.copyWith(
+                    categoryIds: toggleCategory(x.categoryIds, c.id),
+                  ),
+                ),
+              ),
+              if (c.kind == ContentKind.word &&
+                  c.language != null &&
+                  settings.categoryIds.contains(c.id) &&
+                  levelShownFor.add(c.language!))
+                Padding(
+                  padding: const EdgeInsets.fromLTRB(6, 2, 6, 14),
+                  child: _LevelPicker(
+                    language: c.language!,
+                    level: settings.levelFor(c.language!),
+                    onSelected: (l) =>
+                        onChanged((x) => x.withLevel(c.language!, l)),
+                  ),
+                ),
+            ],
+        ],
+      ],
+    );
+  }
+
+  static String? _example(ContentLibrary? library, String id, String lang) {
+    final item = library?.itemsOf(id).firstOrNull;
+    return switch (item) {
+      WordItem(:final headword, :final meaning) =>
+        '$headword — ${meaning.resolve(lang)}',
+      TermItem(:final term) => term,
+      TextItem(:final text) => text.resolve(lang),
+      _ => null,
+    };
+  }
+}
+
+class _InterestCard extends StatelessWidget {
+  const _InterestCard({
+    required this.category,
+    required this.example,
+    required this.selected,
+    required this.onTap,
+  });
+
+  final ContentCategory category;
+  final String? example;
+  final bool selected;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    final p = DayleafPalette.of(context);
+    final soft = selected ? DayleafPalette.onAccent : p.inkSoft;
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 12, right: 4),
+      child: SelectableCard(
+        selected: selected,
+        color: DayleafPalette.groupColor(category.group),
+        onTap: onTap,
+        child: Row(
+          children: [
+            Icon(categoryIcon(category.id), size: 22),
+            const SizedBox(width: 12),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  MonoText(
+                    categoryCode(category.id),
+                    size: 10.5,
+                    weight: FontWeight.w700,
+                    color: soft,
+                  ),
+                  const SizedBox(height: 2),
+                  Text(
+                    l10n.category(category.id),
+                    style: AppType.sansStyle(16, FontWeight.w800),
+                  ),
+                  if (example != null) ...[
+                    const SizedBox(height: 3),
+                    Text(
+                      example!,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: AppType.sansStyle(
+                        13,
+                        FontWeight.w400,
+                      ).copyWith(color: soft),
+                    ),
+                  ],
+                ],
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+class _LevelPicker extends StatelessWidget {
+  const _LevelPicker({
+    required this.language,
+    required this.level,
+    required this.onSelected,
+  });
+
+  final String language;
+  final CefrLevel level;
+  final ValueChanged<CefrLevel> onSelected;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    final p = DayleafPalette.of(context);
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Text(
+          '${l10n.levelFor(l10n.wordLanguage(language))} · ${l10n.level(level)}',
+          style: AppType.sansStyle(13, FontWeight.w600).copyWith(color: p.ink),
+        ),
+        const SizedBox(height: 6),
+        SegmentedChoice<CefrLevel>(
+          values: CefrLevel.values,
+          selected: level,
+          label: (l) => l.code,
+          semanticLabel: (l) => '${l.code} · ${l10n.level(l)}',
+          onSelected: onSelected,
+        ),
+      ],
+    );
+  }
+}
+
+class _ApplyArt extends StatelessWidget {
+  const _ApplyArt();
+
+  @override
+  Widget build(BuildContext context) {
+    final p = DayleafPalette.of(context);
+    return Padding(
+      padding: const EdgeInsets.only(top: 12),
+      child: Center(
+        child: InkBox(
+          color: DayleafPalette.yellow,
+          radius: 22,
+          shadow: p.buttonShadow,
+          padding: const EdgeInsets.all(22),
+          child: const Icon(
+            Icons.offline_bolt_outlined,
+            size: 56,
+            color: DayleafPalette.onAccent,
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+/// The small personal signature at the bottom of the welcome page.
 class _Signature extends StatelessWidget {
   const _Signature();
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    return Padding(
-      padding: const EdgeInsets.only(bottom: 12, top: 24),
-      child: Row(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          const YaLogo(size: 28),
-          const SizedBox(width: 10),
-          Text(
+    final p = DayleafPalette.of(context);
+    return Row(
+      mainAxisAlignment: MainAxisAlignment.center,
+      children: [
+        const YaLogo(size: 26),
+        const SizedBox(width: 10),
+        Flexible(
+          child: MonoText(
             AppConfig.developerName,
-            style: theme.textTheme.labelLarge?.copyWith(
-              color: theme.colorScheme.onSurfaceVariant,
-            ),
+            size: 12,
+            weight: FontWeight.w600,
+            color: p.inkSoft,
           ),
-        ],
-      ),
+        ),
+      ],
     );
   }
 }

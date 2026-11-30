@@ -24,16 +24,27 @@ no internet permission, no account, no ads and no analytics.
   Pick families and let it surprise you every day, or pin one style. Backgrounds are
   drawn in code from the date and the category, so the same day always looks the
   same. See every style in the [catalog](docs/design/catalog/README.md).
-- **Turkish and English**, Material 3, light and dark theme, large system fonts.
+- **Turkish and English**, light and dark theme, large system fonts (tested at 2x and 360 dp).
 
 ## Screenshots
 
 Screenshots go in [`docs/screenshots/`](docs/screenshots/). To take them, see
 [docs/guides.tr.md](docs/guides.tr.md#5-readme-ekran-görüntüleri).
 
-| Onboarding | Today | Lock screen | Home screen |
+| Welcome | Interests | Styles | Today |
 |---|---|---|---|
-| ![](docs/screenshots/onboarding.png) | ![](docs/screenshots/today.png) | ![](docs/screenshots/lock.png) | ![](docs/screenshots/home.png) |
+| ![](docs/screenshots/onboarding.png) | ![](docs/screenshots/interests.png) | ![](docs/screenshots/styles.png) | ![](docs/screenshots/today.png) |
+
+| History | Favorites | Settings | Lock screen |
+|---|---|---|---|
+| ![](docs/screenshots/history.png) | ![](docs/screenshots/favorites.png) | ![](docs/screenshots/settings.png) | ![](docs/screenshots/lock.png) |
+
+The app screens use a "cream paper and print ink" look: paper `#F2EDE4`
+with a light print grain, ink `#1A1A1A`, pink `#FF5C8A`, blue `#3D7DD8` and
+yellow `#FFD23F` accents, 1.5 px ink borders and hard offset shadows,
+Bricolage Grotesque for text and JetBrains Mono for small labels. The dark
+theme swaps the paper for `#161513`. Every text colour reaches 4.5:1
+contrast (`test/ui/palette_test.dart`).
 
 ## Architecture
 

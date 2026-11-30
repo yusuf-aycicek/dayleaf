@@ -238,8 +238,7 @@ class AppLocalizationsEn extends AppLocalizations {
       'The app and your daily content will use this language.';
 
   @override
-  String get onboardingInterestsTitle =>
-      'What would you like to see every day?';
+  String get onboardingInterestsTitle => 'What would you like to learn?';
 
   @override
   String get onboardingInterestsBody =>
@@ -259,7 +258,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get onboardingTargetBody => 'You can change this later in Settings.';
 
   @override
-  String get onboardingTemplateTitle => 'Pick a style';
+  String get onboardingTemplateTitle => 'Which styles?';
 
   @override
   String get onboardingTemplateBody =>
@@ -461,5 +460,69 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String styleNumbered(String family, int n) {
     return '$family $n';
+  }
+
+  @override
+  String get welcomeTitle => 'A new leaf on your screen every day.';
+
+  @override
+  String get welcomeBody =>
+      'Each morning Dayleaf turns a word, a tip or an idea into your wallpaper. Everything stays on your phone.';
+
+  @override
+  String get pillNoInternet => 'No internet';
+
+  @override
+  String get pillNoTracking => 'No tracking';
+
+  @override
+  String get pillNoAds => 'No ads';
+
+  @override
+  String get welcomeLanguage => 'Language';
+
+  @override
+  String get letsStart => 'Let\'s start';
+
+  @override
+  String continueSelected(int count) {
+    return 'Continue · $count selected';
+  }
+
+  @override
+  String levelFor(String language) {
+    return '$language level';
+  }
+
+  @override
+  String get surpriseBadge => 'Surprise';
+
+  @override
+  String get todayStyle => 'Style';
+
+  @override
+  String get todayScreen => 'Screen';
+
+  @override
+  String get todayTomorrow => 'Tomorrow';
+
+  @override
+  String get tomorrowNewLeaf => 'A new leaf';
+
+  @override
+  String get tomorrowOff => 'Daily change is off';
+
+  @override
+  String get settingsGroupContent => 'Content';
+
+  @override
+  String get settingsGroupLook => 'Appearance';
+
+  @override
+  String get settingsGroupScreen => 'Screen';
+
+  @override
+  String stepOf(int current, int total) {
+    return '$current / $total';
   }
 }
