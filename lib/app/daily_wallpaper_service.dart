@@ -294,9 +294,25 @@ class DailyWallpaperService {
 String categoryLabel(AppLocalizations l10n, String categoryId) =>
     switch (categoryId) {
       'english_words' => l10n.categoryEnglishWords,
+      'english_idioms' => l10n.categoryEnglishIdioms,
+      'german_words' => l10n.categoryGermanWords,
+      'spanish_words' => l10n.categorySpanishWords,
+      'french_words' => l10n.categoryFrenchWords,
       'software_tips' => l10n.categorySoftwareTips,
-      'motivation' => l10n.categoryMotivation,
+      'git_commands' => l10n.categoryGitCommands,
+      'linux_commands' => l10n.categoryLinuxCommands,
+      'sql_tips' => l10n.categorySqlTips,
+      'keyboard_shortcuts' => l10n.categoryKeyboardShortcuts,
       'general_knowledge' => l10n.categoryGeneralKnowledge,
+      'science' => l10n.categoryScience,
+      'space' => l10n.categorySpace,
+      'geography' => l10n.categoryGeography,
+      'math_formulas' => l10n.categoryMathFormulas,
+      'motivation' => l10n.categoryMotivation,
+      'proverbs' => l10n.categoryProverbs,
+      'philosophy_concepts' => l10n.categoryPhilosophyConcepts,
+      'psychology_concepts' => l10n.categoryPsychologyConcepts,
+      'etymology' => l10n.categoryEtymology,
       _ => categoryId,
     };
 

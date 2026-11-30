@@ -5,12 +5,45 @@ import 'content_models.dart';
 
 /// Upper bounds that keep every item readable on a phone wallpaper.
 abstract final class ContentLimits {
+  /// The word with its article ("der Apfel").
   static const int word = 24;
+  static const int article = 4;
+  static const int term = 48;
   static const int meaning = 100;
   static const int example = 160;
   static const int ipa = 40;
   static const int text = 120;
   static const int detail = 220;
+}
+
+/// Characters every wallpaper style can draw.
+///
+/// Display fonts miss many symbols (π, √, IPA), so the renderer falls back
+/// to Gentium Book Plus. Printable ASCII plus [extra] are the characters
+/// that font was checked to cover; anything else would show as an empty
+/// box, so the schema rejects it. To allow a new character, check that
+/// Gentium Book Plus has a glyph for it first, then add it here.
+abstract final class ContentGlyphs {
+  static const String extra =
+      '¡£«°±²³·»¼½¾¿ÀÁÂÄÆÇÈÉÊËÌÍÎÏÑÒÓÔÖ×ÙÚÛÜßàáâäæçèéêëìíîïðñòóôö÷ùúûüÿāČēĞğİıŋŒœŞşŸɑɔəɜɝɡɪʃʊʌʒˈˌːΔΣαβγθλμπφ–—‘’“”…€→√∞∫≈≤≥';
+
+  static final Set<int> _extra = extra.runes.toSet();
+
+  static bool supports(int rune) =>
+      (rune >= 0x20 && rune <= 0x7E) || _extra.contains(rune);
+
+  /// The unsupported characters in every string inside [json].
+  static Set<String> unsupportedIn(Object? json) => switch (json) {
+    final String s => {
+      for (final r in s.runes)
+        if (!supports(r)) String.fromCharCode(r),
+    },
+    final Map<String, Object?> m => {
+      for (final v in m.values) ...unsupportedIn(v),
+    },
+    final List<Object?> l => {for (final v in l) ...unsupportedIn(v)},
+    _ => const {},
+  };
 }
 
 enum IssueSeverity { error, warning }
@@ -71,6 +104,14 @@ CategoryValidation validateCategory(
   if (json['kind'] != category.kind.name) {
     fileError('"kind" must be "${category.kind.name}", found ${json['kind']}');
   }
+  final filePremium = json['isPremium'];
+  if (filePremium is! bool) {
+    fileError('"isPremium" must be true or false');
+  } else if (filePremium != category.isPremium) {
+    fileError(
+      '"isPremium" is $filePremium, the catalog says ${category.isPremium}',
+    );
+  }
   final items = json['items'];
   if (items is! List<Object?>) {
     fileError('"items" must be a list');
@@ -122,9 +163,12 @@ CategoryValidation validateCategory(
         'syllables',
         'ipa',
         'pos',
+        'article',
+        'gender',
         'isPremium',
       },
       ContentKind.text => {'id', 'text', 'detail', 'isPremium'},
+      ContentKind.term => {'id', 'term', 'text', 'detail', 'isPremium'},
     };
     for (final key in raw.keys) {
       if (!allowedKeys.contains(key)) {
@@ -171,10 +215,33 @@ CategoryValidation validateCategory(
       case ContentKind.word:
         final word = raw['word'];
         final level = CefrLevel.tryParse(raw['level']);
+        final wordLanguage = category.language ?? 'en';
+        final article = raw['article'];
+        final gender = raw['gender'];
+        if (article != null &&
+            (article is! String ||
+                article.trim().isEmpty ||
+                article.length > ContentLimits.article)) {
+          error(
+            '"article" must be a short string such as "der", "la" or "l\'"',
+          );
+        }
+        if (gender != null && GrammaticalGender.tryParse(gender) == null) {
+          error('"gender" must be one of m, f, n');
+        }
+        if (wordLanguage != 'en' &&
+            raw['pos'] == 'noun' &&
+            (article == null || gender == null)) {
+          error('nouns in "$wordLanguage" need "article" and "gender"');
+        }
         if (word is! String || word.trim().isEmpty) {
           error('"word" is required');
-        } else if (word.trim().length > ContentLimits.word) {
-          error('"word" is longer than ${ContentLimits.word} characters');
+        } else if (word.trim().length +
+                (article is String ? article.length + 1 : 0) >
+            ContentLimits.word) {
+          error(
+            '"word" with its article is longer than ${ContentLimits.word} characters',
+          );
         }
         if (level == null) {
           error(
@@ -182,11 +249,12 @@ CategoryValidation validateCategory(
           );
         }
         final meaning = localized('meaning', ContentLimits.meaning);
-        // The example sentence is English; the other languages translate it.
+        // The example sentence is in the word's language; the interface
+        // languages translate it.
         final example = localized(
           'example',
           ContentLimits.example,
-          required: {'en', ...languages}.toList(),
+          required: {wordLanguage, ...languages}.toList(),
         );
         final syllables = raw['syllables'];
         if (syllables != null &&
@@ -221,9 +289,12 @@ CategoryValidation validateCategory(
             level: level!,
             meaning: meaning!,
             example: example!,
+            language: wordLanguage,
             syllables: syllables as String?,
             ipa: (ipa as String?)?.trim(),
             partOfSpeech: PartOfSpeech.tryParse(pos),
+            article: (article as String?)?.trim(),
+            gender: GrammaticalGender.tryParse(gender),
           );
         }
       case ContentKind.text:
@@ -241,6 +312,37 @@ CategoryValidation validateCategory(
             detail: detail!,
           );
         }
+      case ContentKind.term:
+        final term = raw['term'];
+        if (term is! String || term.trim().isEmpty) {
+          error('"term" is required');
+        } else if (term.trim().length > ContentLimits.term) {
+          error(
+            '"term" is ${term.trim().length} characters, limit is ${ContentLimits.term}',
+          );
+        }
+        final text = localized('text', ContentLimits.text);
+        final detail = localized('detail', ContentLimits.detail);
+        if (term is String) duplicateKey = term.trim().toLowerCase();
+        if (itemIssues.every((i) => !i.isError)) {
+          item = TermItem(
+            id: id as String,
+            categoryId: category.id,
+            isPremium: premium == true,
+            term: (term as String).trim(),
+            text: text!,
+            detail: detail!,
+          );
+        }
+    }
+
+    final unsupported = ContentGlyphs.unsupportedIn(raw);
+    if (unsupported.isNotEmpty) {
+      error(
+        'no font can draw ${unsupported.map((c) => '"$c"').join(' ')}'
+        ' (see ContentGlyphs)',
+      );
+      item = null;
     }
 
     if (duplicateKey != null) {

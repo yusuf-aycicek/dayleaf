@@ -116,9 +116,17 @@ class ContentSelector {
       }
     }
 
+    final items = library.itemsOf(category.id);
+    // Words of the user's level; a category with none at that level (few
+    // idioms are A1) offers all of its words.
+    final level = category.language == null
+        ? null
+        : settings.levelFor(category.language!);
+    final hasLevel =
+        level != null && items.any((i) => i is WordItem && i.level == level);
     final pool = [
-      for (final item in library.itemsOf(category.id))
-        if (_eligibleNew(item, settings, state)) item.id,
+      for (final item in items)
+        if (_eligibleNew(item, hasLevel ? level : null, state)) item.id,
     ]..sort();
     if (pool.isEmpty) return null;
 
@@ -163,14 +171,10 @@ class ContentSelector {
 
   bool _allowedItem(ContentItem item) => premiumUnlocked || !item.isPremium;
 
-  bool _eligibleNew(
-    ContentItem item,
-    UserSettings settings,
-    ProgressState state,
-  ) {
+  bool _eligibleNew(ContentItem item, CefrLevel? level, ProgressState state) {
     if (!_allowedItem(item)) return false;
     if (item is WordItem) {
-      if (item.level != settings.englishLevel) return false;
+      if (level != null && item.level != level) return false;
       if (state.known.contains(item.id)) return false;
       // Scheduled words come back through the review path, not as new.
       if (state.reviews.containsKey(item.id)) return false;

@@ -182,6 +182,264 @@ abstract class AppLocalizations {
   /// **'A surprising, checked fact'**
   String get categoryGeneralKnowledgeDescription;
 
+  /// No description provided for @categoryEnglishIdioms.
+  ///
+  /// In en, this message translates to:
+  /// **'English idiom'**
+  String get categoryEnglishIdioms;
+
+  /// No description provided for @categoryGermanWords.
+  ///
+  /// In en, this message translates to:
+  /// **'German word'**
+  String get categoryGermanWords;
+
+  /// No description provided for @categorySpanishWords.
+  ///
+  /// In en, this message translates to:
+  /// **'Spanish word'**
+  String get categorySpanishWords;
+
+  /// No description provided for @categoryFrenchWords.
+  ///
+  /// In en, this message translates to:
+  /// **'French word'**
+  String get categoryFrenchWords;
+
+  /// No description provided for @categoryGitCommands.
+  ///
+  /// In en, this message translates to:
+  /// **'Git command'**
+  String get categoryGitCommands;
+
+  /// No description provided for @categoryLinuxCommands.
+  ///
+  /// In en, this message translates to:
+  /// **'Linux command'**
+  String get categoryLinuxCommands;
+
+  /// No description provided for @categorySqlTips.
+  ///
+  /// In en, this message translates to:
+  /// **'SQL tip'**
+  String get categorySqlTips;
+
+  /// No description provided for @categoryKeyboardShortcuts.
+  ///
+  /// In en, this message translates to:
+  /// **'Keyboard shortcut'**
+  String get categoryKeyboardShortcuts;
+
+  /// No description provided for @categoryScience.
+  ///
+  /// In en, this message translates to:
+  /// **'Science'**
+  String get categoryScience;
+
+  /// No description provided for @categorySpace.
+  ///
+  /// In en, this message translates to:
+  /// **'Space'**
+  String get categorySpace;
+
+  /// No description provided for @categoryGeography.
+  ///
+  /// In en, this message translates to:
+  /// **'Geography'**
+  String get categoryGeography;
+
+  /// No description provided for @categoryMathFormulas.
+  ///
+  /// In en, this message translates to:
+  /// **'Math formula'**
+  String get categoryMathFormulas;
+
+  /// No description provided for @categoryProverbs.
+  ///
+  /// In en, this message translates to:
+  /// **'Turkish proverb'**
+  String get categoryProverbs;
+
+  /// No description provided for @categoryPhilosophyConcepts.
+  ///
+  /// In en, this message translates to:
+  /// **'Philosophy'**
+  String get categoryPhilosophyConcepts;
+
+  /// No description provided for @categoryPsychologyConcepts.
+  ///
+  /// In en, this message translates to:
+  /// **'Psychology'**
+  String get categoryPsychologyConcepts;
+
+  /// No description provided for @categoryEtymology.
+  ///
+  /// In en, this message translates to:
+  /// **'Word origins'**
+  String get categoryEtymology;
+
+  /// No description provided for @categoryEnglishIdiomsDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'An everyday idiom, its meaning and an example'**
+  String get categoryEnglishIdiomsDescription;
+
+  /// No description provided for @categoryGermanWordsDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'A German word with its article and an example'**
+  String get categoryGermanWordsDescription;
+
+  /// No description provided for @categorySpanishWordsDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'A Spanish word with its article and an example'**
+  String get categorySpanishWordsDescription;
+
+  /// No description provided for @categoryFrenchWordsDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'A French word with its article and an example'**
+  String get categoryFrenchWordsDescription;
+
+  /// No description provided for @categoryGitCommandsDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'One Git command and what it does'**
+  String get categoryGitCommandsDescription;
+
+  /// No description provided for @categoryLinuxCommandsDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'A Linux terminal command'**
+  String get categoryLinuxCommandsDescription;
+
+  /// No description provided for @categorySqlTipsDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'A query pattern that works in most databases'**
+  String get categorySqlTipsDescription;
+
+  /// No description provided for @categoryKeyboardShortcutsDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'A shortcut that saves you time'**
+  String get categoryKeyboardShortcutsDescription;
+
+  /// No description provided for @categoryScienceDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'A checked fact from physics, chemistry or biology'**
+  String get categoryScienceDescription;
+
+  /// No description provided for @categorySpaceDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Planets, stars and space exploration'**
+  String get categorySpaceDescription;
+
+  /// No description provided for @categoryGeographyDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'A country, its capital and a short fact'**
+  String get categoryGeographyDescription;
+
+  /// No description provided for @categoryMathFormulasDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'A formula and what it tells you'**
+  String get categoryMathFormulasDescription;
+
+  /// No description provided for @categoryProverbsDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'A Turkish proverb and its meaning'**
+  String get categoryProverbsDescription;
+
+  /// No description provided for @categoryPhilosophyConceptsDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'A philosophical idea in plain words'**
+  String get categoryPhilosophyConceptsDescription;
+
+  /// No description provided for @categoryPsychologyConceptsDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'A concept about how we think and behave'**
+  String get categoryPsychologyConceptsDescription;
+
+  /// No description provided for @categoryEtymologyDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Where an everyday word comes from'**
+  String get categoryEtymologyDescription;
+
+  /// No description provided for @groupLanguages.
+  ///
+  /// In en, this message translates to:
+  /// **'Learn a language'**
+  String get groupLanguages;
+
+  /// No description provided for @groupSoftware.
+  ///
+  /// In en, this message translates to:
+  /// **'Software'**
+  String get groupSoftware;
+
+  /// No description provided for @groupKnowledge.
+  ///
+  /// In en, this message translates to:
+  /// **'Knowledge'**
+  String get groupKnowledge;
+
+  /// No description provided for @groupMind.
+  ///
+  /// In en, this message translates to:
+  /// **'Thinking'**
+  String get groupMind;
+
+  /// No description provided for @genderMasculine.
+  ///
+  /// In en, this message translates to:
+  /// **'masculine'**
+  String get genderMasculine;
+
+  /// No description provided for @genderFeminine.
+  ///
+  /// In en, this message translates to:
+  /// **'feminine'**
+  String get genderFeminine;
+
+  /// No description provided for @genderNeuter.
+  ///
+  /// In en, this message translates to:
+  /// **'neuter'**
+  String get genderNeuter;
+
+  /// No description provided for @wordLanguageEn.
+  ///
+  /// In en, this message translates to:
+  /// **'English'**
+  String get wordLanguageEn;
+
+  /// No description provided for @wordLanguageDe.
+  ///
+  /// In en, this message translates to:
+  /// **'German'**
+  String get wordLanguageDe;
+
+  /// No description provided for @wordLanguageEs.
+  ///
+  /// In en, this message translates to:
+  /// **'Spanish'**
+  String get wordLanguageEs;
+
+  /// No description provided for @wordLanguageFr.
+  ///
+  /// In en, this message translates to:
+  /// **'French'**
+  String get wordLanguageFr;
+
   /// No description provided for @levelA1.
   ///
   /// In en, this message translates to:
@@ -275,13 +533,13 @@ abstract class AppLocalizations {
   /// No description provided for @onboardingLevelTitle.
   ///
   /// In en, this message translates to:
-  /// **'Your English level'**
+  /// **'Your language level'**
   String get onboardingLevelTitle;
 
   /// No description provided for @onboardingLevelBody.
   ///
   /// In en, this message translates to:
-  /// **'Words are chosen for this level. You can change it later.'**
+  /// **'Words are chosen for your level in each language. You can change it later.'**
   String get onboardingLevelBody;
 
   /// No description provided for @onboardingTargetTitle.
@@ -431,8 +689,8 @@ abstract class AppLocalizations {
   /// No description provided for @settingsLevel.
   ///
   /// In en, this message translates to:
-  /// **'English level'**
-  String get settingsLevel;
+  /// **'{language} level'**
+  String settingsLevel(String language);
 
   /// No description provided for @settingsTarget.
   ///

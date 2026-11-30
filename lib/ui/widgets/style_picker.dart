@@ -178,7 +178,11 @@ class StylePicker extends ConsumerWidget {
             sample: previewSample(
               library: library,
               categoryId: previewCategory(family, settings),
-              level: settings.englishLevel,
+              level: settings.levelFor(
+                ContentCatalog.byId(previewCategory(family, settings) ?? '')
+                        ?.language ??
+                    'en',
+              ),
               l10n: l10n,
             ),
             surprise: surprise,

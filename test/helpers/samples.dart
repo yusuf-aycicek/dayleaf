@@ -50,6 +50,7 @@ List<WallpaperContent> stressContents() {
           i.meaning.resolve('tr').length +
           i.example.values.values.join().length,
     TextItem() => i.text.resolve('tr').length + i.detail.resolve('tr').length,
+    TermItem() => i.term.length + i.text.resolve('tr').length,
   };
   items.sort((a, b) => len(b).compareTo(len(a)));
   String words(int n) =>
@@ -75,6 +76,31 @@ List<WallpaperContent> stressContents() {
       ipa: 'ɪ' * ContentLimits.ipa,
       partOfSpeech: 'adj.',
       partOfSpeechName: 'sıfat',
+      subtitle: words(ContentLimits.meaning),
+      body: words(ContentLimits.example),
+      footnote: words(ContentLimits.example),
+    ),
+    WallpaperContent(
+      language: 'en',
+      categoryId: 'proverbs',
+      categoryLabel: 'Turkish proverb',
+      day: sampleDay,
+      labels: labels,
+      title: words(ContentLimits.term),
+      titleLanguage: 'tr',
+      body: words(ContentLimits.text),
+    ),
+    WallpaperContent(
+      language: 'en',
+      categoryId: 'german_words',
+      categoryLabel: 'German word',
+      day: sampleDay,
+      labels: labels,
+      level: 'C1',
+      title: 'w' * ContentLimits.word,
+      titleLanguage: 'de',
+      partOfSpeech: 'n. f.',
+      partOfSpeechName: 'noun, feminine',
       subtitle: words(ContentLimits.meaning),
       body: words(ContentLimits.example),
       footnote: words(ContentLimits.example),

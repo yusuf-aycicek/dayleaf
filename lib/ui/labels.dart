@@ -11,10 +11,43 @@ extension Labels on AppLocalizations {
 
   String categoryDescription(String id) => switch (id) {
     'english_words' => categoryEnglishWordsDescription,
+    'english_idioms' => categoryEnglishIdiomsDescription,
+    'german_words' => categoryGermanWordsDescription,
+    'spanish_words' => categorySpanishWordsDescription,
+    'french_words' => categoryFrenchWordsDescription,
     'software_tips' => categorySoftwareTipsDescription,
-    'motivation' => categoryMotivationDescription,
+    'git_commands' => categoryGitCommandsDescription,
+    'linux_commands' => categoryLinuxCommandsDescription,
+    'sql_tips' => categorySqlTipsDescription,
+    'keyboard_shortcuts' => categoryKeyboardShortcutsDescription,
     'general_knowledge' => categoryGeneralKnowledgeDescription,
+    'science' => categoryScienceDescription,
+    'space' => categorySpaceDescription,
+    'geography' => categoryGeographyDescription,
+    'math_formulas' => categoryMathFormulasDescription,
+    'motivation' => categoryMotivationDescription,
+    'proverbs' => categoryProverbsDescription,
+    'philosophy_concepts' => categoryPhilosophyConceptsDescription,
+    'psychology_concepts' => categoryPsychologyConceptsDescription,
+    'etymology' => categoryEtymologyDescription,
     _ => '',
+  };
+
+  String group(CategoryGroup g) => switch (g) {
+    CategoryGroup.languages => groupLanguages,
+    CategoryGroup.software => groupSoftware,
+    CategoryGroup.knowledge => groupKnowledge,
+    CategoryGroup.mind => groupMind,
+  };
+
+  /// "German" / "Almanca": the name of a word language in the interface
+  /// language.
+  String wordLanguage(String code) => switch (code) {
+    'en' => wordLanguageEn,
+    'de' => wordLanguageDe,
+    'es' => wordLanguageEs,
+    'fr' => wordLanguageFr,
+    _ => code,
   };
 
   String level(CefrLevel level) => switch (level) {
@@ -34,9 +67,23 @@ extension Labels on AppLocalizations {
 
 IconData categoryIcon(String id) => switch (id) {
   'english_words' => Icons.translate_rounded,
+  'english_idioms' => Icons.format_quote_rounded,
+  'german_words' || 'spanish_words' || 'french_words' => Icons.language_rounded,
   'software_tips' => Icons.code_rounded,
-  'motivation' => Icons.wb_sunny_outlined,
+  'git_commands' => Icons.merge_type_rounded,
+  'linux_commands' => Icons.terminal_rounded,
+  'sql_tips' => Icons.storage_rounded,
+  'keyboard_shortcuts' => Icons.keyboard_outlined,
   'general_knowledge' => Icons.lightbulb_outline_rounded,
+  'science' => Icons.science_outlined,
+  'space' => Icons.rocket_launch_outlined,
+  'geography' => Icons.public_rounded,
+  'math_formulas' => Icons.functions_rounded,
+  'motivation' => Icons.wb_sunny_outlined,
+  'proverbs' => Icons.auto_stories_outlined,
+  'philosophy_concepts' => Icons.psychology_alt_outlined,
+  'psychology_concepts' => Icons.psychology_outlined,
+  'etymology' => Icons.history_edu_outlined,
   _ => Icons.category_outlined,
 };
 

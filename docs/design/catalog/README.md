@@ -8,9 +8,36 @@ One recipe per family (`tools/design/overview.py`):
 
 <img src="overview.png" width="780">
 
+## Categories / Kategoriler
+
+One real item of each category in the recipe it suits.
+
+| Category | Recipe | Sample |
+| --- | --- | --- |
+| english_words | dictionary_ivory | <img src="categories/english_words.png" width="120"> |
+| english_idioms | dictionary_sage | <img src="categories/english_idioms.png" width="120"> |
+| german_words | dictionary_sepia | <img src="categories/german_words.png" width="120"> |
+| spanish_words | dictionary_rose | <img src="categories/spanish_words.png" width="120"> |
+| french_words | dictionary_night | <img src="categories/french_words.png" width="120"> |
+| software_tips | terminal_amber | <img src="categories/software_tips.png" width="120"> |
+| git_commands | terminal_phosphor | <img src="categories/git_commands.png" width="120"> |
+| linux_commands | terminal_dracula | <img src="categories/linux_commands.png" width="120"> |
+| sql_tips | topo_ocean | <img src="categories/sql_tips.png" width="120"> |
+| keyboard_shortcuts | topo_charcoal | <img src="categories/keyboard_shortcuts.png" width="120"> |
+| general_knowledge | wall_calendar_walnut | <img src="categories/general_knowledge.png" width="120"> |
+| science | halftone_teal | <img src="categories/science.png" width="120"> |
+| space | wall_calendar_navy | <img src="categories/space.png" width="120"> |
+| geography | topo_forest | <img src="categories/geography.png" width="120"> |
+| math_formulas | notebook_grid | <img src="categories/math_formulas.png" width="120"> |
+| motivation | riso_pink_blue | <img src="categories/motivation.png" width="120"> |
+| proverbs | calendar_classic | <img src="categories/proverbs.png" width="120"> |
+| philosophy_concepts | riso_yellow_violet | <img src="categories/philosophy_concepts.png" width="120"> |
+| psychology_concepts | calendar_navy | <img src="categories/psychology_concepts.png" width="120"> |
+| etymology | notebook_cream | <img src="categories/etymology.png" width="120"> |
+
 ## Dictionary / Sözlük
 
-Suits: english_words
+Suits: english_words, english_idioms, german_words, spanish_words, french_words
 
 | dictionary_ivory | dictionary_sepia | dictionary_night | dictionary_sage | dictionary_rose | dictionary_slate |
 | --- | --- | --- | --- | --- | --- |
@@ -18,7 +45,7 @@ Suits: english_words
 
 ## Terminal / Terminal
 
-Suits: software_tips, english_words
+Suits: software_tips, git_commands, linux_commands, sql_tips, keyboard_shortcuts, english_words
 
 | terminal_amber | terminal_phosphor | terminal_ocean | terminal_dracula | terminal_paper | terminal_solar |
 | --- | --- | --- | --- | --- | --- |
@@ -26,7 +53,7 @@ Suits: software_tips, english_words
 
 ## Calendar page / Takvim yaprağı
 
-Suits: motivation, general_knowledge, english_words
+Suits: motivation, general_knowledge, english_words, proverbs, philosophy_concepts, psychology_concepts, etymology
 
 | calendar_classic | calendar_navy | calendar_forest | calendar_ink | calendar_mustard | calendar_night |
 | --- | --- | --- | --- | --- | --- |
@@ -34,7 +61,7 @@ Suits: motivation, general_knowledge, english_words
 
 ## Wall calendar / Duvar takvimi
 
-Suits: motivation, general_knowledge, english_words
+Suits: motivation, general_knowledge, english_words, geography, space, etymology
 
 | wall_calendar_walnut | wall_calendar_slate | wall_calendar_olive | wall_calendar_navy | wall_calendar_plum |
 | --- | --- | --- | --- | --- |
@@ -42,7 +69,7 @@ Suits: motivation, general_knowledge, english_words
 
 ## Risograph / Risograf
 
-Suits: motivation, general_knowledge
+Suits: motivation, general_knowledge, proverbs, philosophy_concepts, psychology_concepts
 
 | riso_pink_blue | riso_orange_teal | riso_yellow_violet | riso_green_red | riso_blue_pink |
 | --- | --- | --- | --- | --- |
@@ -50,7 +77,7 @@ Suits: motivation, general_knowledge
 
 ## Topographic / Topografik
 
-Suits: software_tips, general_knowledge
+Suits: software_tips, git_commands, linux_commands, sql_tips, keyboard_shortcuts, general_knowledge, geography, space
 
 | topo_forest | topo_ocean | topo_desert | topo_plum | topo_charcoal |
 | --- | --- | --- | --- | --- |
@@ -58,7 +85,7 @@ Suits: software_tips, general_knowledge
 
 ## Halftone / Raster
 
-Suits: motivation, general_knowledge
+Suits: motivation, general_knowledge, science, space
 
 | halftone_red | halftone_blue | halftone_yellow | halftone_teal |
 | --- | --- | --- | --- |
@@ -66,7 +93,7 @@ Suits: motivation, general_knowledge
 
 ## Bauhaus / Bauhaus
 
-Suits: motivation, general_knowledge, software_tips
+Suits: motivation, general_knowledge, software_tips, math_formulas, science
 
 | bauhaus_classic | bauhaus_dark | bauhaus_pastel | bauhaus_earth |
 | --- | --- | --- | --- |
@@ -74,7 +101,7 @@ Suits: motivation, general_knowledge, software_tips
 
 ## Waves / Dalgalar
 
-Suits: motivation, english_words
+Suits: motivation, english_words, english_idioms, philosophy_concepts
 
 | waves_sea | waves_sunset | waves_night | waves_mint |
 | --- | --- | --- | --- |
@@ -82,7 +109,7 @@ Suits: motivation, english_words
 
 ## Notebook / Defter
 
-Suits: english_words, general_knowledge, software_tips
+Suits: english_words, general_knowledge, software_tips, math_formulas, science, etymology
 
 | notebook_lined | notebook_cream | notebook_grid | notebook_grid_green | notebook_board |
 | --- | --- | --- | --- | --- |

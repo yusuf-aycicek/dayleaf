@@ -57,20 +57,20 @@ class SettingsScreen extends ConsumerWidget {
               builder: (_) => const _InterestsSheet(),
             ),
           ),
-          if (settings.wantsEnglish)
+          for (final lang in settings.wordLanguages)
             ListTile(
               leading: const Icon(Icons.school_outlined),
-              title: Text(l10n.settingsLevel),
+              title: Text(l10n.settingsLevel(l10n.wordLanguage(lang))),
               subtitle: Text(
-                '${settings.englishLevel.code} · ${l10n.level(settings.englishLevel)}',
+                '${settings.levelFor(lang).code} · ${l10n.level(settings.levelFor(lang))}',
               ),
               onTap: () => _pick<CefrLevel>(
                 context,
-                title: l10n.settingsLevel,
+                title: l10n.settingsLevel(l10n.wordLanguage(lang)),
                 options: CefrLevel.values,
                 label: (l) => '${l.code} · ${l10n.level(l)}',
-                selected: settings.englishLevel,
-                onSelected: (l) => update((s) => s.copyWith(englishLevel: l)),
+                selected: settings.levelFor(lang),
+                onSelected: (l) => update((s) => s.withLevel(lang, l)),
               ),
             ),
           ListTile(
@@ -189,22 +189,26 @@ class _InterestsSheet extends ConsumerWidget {
                 style: Theme.of(context).textTheme.titleLarge,
               ),
             ),
-            for (final c in ContentCatalog.categories)
-              ChoiceTile(
-                title: l10n.category(c.id),
-                subtitle: l10n.categoryDescription(c.id),
-                icon: categoryIcon(c.id),
-                multi: true,
-                selected: s.categoryIds.contains(c.id),
-                onTap: () {
-                  final next = toggleCategory(s.categoryIds, c.id);
-                  // At least one interest must stay selected.
-                  if (next.isEmpty) return;
-                  ref
-                      .read(settingsProvider.notifier)
-                      .change((x) => x.copyWith(categoryIds: next));
-                },
-              ),
+            for (final g in CategoryGroup.values) ...[
+              GroupHeader(l10n.group(g)),
+              for (final c in ContentCatalog.categories)
+                if (c.group == g)
+                  ChoiceTile(
+                    title: l10n.category(c.id),
+                    subtitle: l10n.categoryDescription(c.id),
+                    icon: categoryIcon(c.id),
+                    multi: true,
+                    selected: s.categoryIds.contains(c.id),
+                    onTap: () {
+                      final next = toggleCategory(s.categoryIds, c.id);
+                      // At least one interest must stay selected.
+                      if (next.isEmpty) return;
+                      ref
+                          .read(settingsProvider.notifier)
+                          .change((x) => x.copyWith(categoryIds: next));
+                    },
+                  ),
+            ],
             Align(
               alignment: Alignment.centerRight,
               child: FilledButton(

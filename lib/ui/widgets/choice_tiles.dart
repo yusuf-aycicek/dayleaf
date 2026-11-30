@@ -88,3 +88,25 @@ class ChoiceTile extends StatelessWidget {
     );
   }
 }
+
+/// A small heading above a group of [ChoiceTile]s.
+class GroupHeader extends StatelessWidget {
+  const GroupHeader(this.text, {super.key});
+
+  final String text;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(4, 12, 4, 8),
+      child: Text(
+        text,
+        style: theme.textTheme.titleSmall?.copyWith(
+          color: theme.colorScheme.primary,
+          fontWeight: FontWeight.w700,
+        ),
+      ),
+    );
+  }
+}

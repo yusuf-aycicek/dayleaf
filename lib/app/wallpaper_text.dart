@@ -42,6 +42,12 @@ String partOfSpeechName(AppLocalizations l10n, PartOfSpeech p) => switch (p) {
   PartOfSpeech.phrase => l10n.posPhrase,
 };
 
+String genderName(AppLocalizations l10n, GrammaticalGender g) => switch (g) {
+  GrammaticalGender.masculine => l10n.genderMasculine,
+  GrammaticalGender.feminine => l10n.genderFeminine,
+  GrammaticalGender.neuter => l10n.genderNeuter,
+};
+
 /// The wallpaper text of [item] on [day] in the language of [l10n].
 WallpaperContent wallpaperContentFor(
   ContentItem item, {
@@ -59,17 +65,27 @@ WallpaperContent wallpaperContentFor(
       day: day,
       labels: labels,
       level: item.level.code,
-      title: item.word,
-      titleLanguage: 'en',
+      title: item.headword,
+      titleLanguage: item.language,
       subtitle: item.meaning.resolve(language),
-      body: item.example.values['en'] ?? item.example.resolve(language),
-      footnote: language == 'en' ? null : item.example.values[language],
+      body:
+          item.example.values[item.language] ?? item.example.resolve(language),
+      footnote: language == item.language
+          ? null
+          : item.example.values[language],
       syllables: item.syllables,
       ipa: item.ipa,
-      partOfSpeech: item.partOfSpeech?.abbreviation,
-      partOfSpeechName: item.partOfSpeech == null
-          ? null
-          : partOfSpeechName(l10n, item.partOfSpeech!),
+      partOfSpeech: switch ((item.partOfSpeech, item.gender)) {
+        (null, _) => null,
+        (final p?, null) => p.abbreviation,
+        (final p?, final g?) => '${p.abbreviation} ${g.code}.',
+      },
+      partOfSpeechName: switch ((item.partOfSpeech, item.gender)) {
+        (null, _) => null,
+        (final p?, null) => partOfSpeechName(l10n, p),
+        (final p?, final g?) =>
+          '${partOfSpeechName(l10n, p)}, ${genderName(l10n, g)}',
+      },
     ),
     TextItem() => WallpaperContent(
       language: language,
@@ -79,6 +95,16 @@ WallpaperContent wallpaperContentFor(
       labels: labels,
       title: item.text.resolve(language),
       body: item.detail.resolve(language),
+    ),
+    TermItem() => WallpaperContent(
+      language: language,
+      categoryId: item.categoryId,
+      categoryLabel: label,
+      day: day,
+      labels: labels,
+      title: item.term,
+      titleLanguage: ContentCatalog.byId(item.categoryId)?.language ?? 'en',
+      body: item.text.resolve(language),
     ),
   };
 }

@@ -4,7 +4,8 @@
 //
 // Checks every category file with the same rules the app uses at startup
 // and prints item counts per category and level, missing translations,
-// duplicate ids/content and too-long texts. Exits with code 1 on errors.
+// duplicate ids/content, too-long texts and characters no bundled font can
+// draw. Exits with code 1 on errors.
 //
 // The interface languages are read from lib/l10n/app_<lang>.arb, so adding
 // a language only needs a new ARB file; this script then reports every
@@ -45,8 +46,12 @@ void main(List<String> args) {
   stdout.writeln('Items per category');
   for (final r in results) {
     final premium = r.items.where((i) => i.isPremium).length;
+    final c = r.category;
     stdout.writeln(
-      '  ${r.category.id.padRight(20)} ${r.items.length.toString().padLeft(4)} valid'
+      '  ${c.id.padRight(20)} ${c.group.name.padRight(9)} '
+      '${c.kind.name.padRight(4)} ${(c.language ?? '-').padRight(2)} '
+      '${c.isPremium ? 'premium' : 'free   '} '
+      '${r.items.length.toString().padLeft(4)} valid'
       '${r.rejectedIds.isEmpty ? '' : ', ${r.rejectedIds.length} rejected'}'
       '${premium == 0 ? '' : ', $premium premium'}',
     );

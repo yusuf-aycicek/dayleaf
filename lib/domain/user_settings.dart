@@ -15,7 +15,7 @@ class UserSettings {
   const UserSettings({
     this.languageCode,
     this.categoryIds = const [],
-    this.englishLevel = CefrLevel.b1,
+    this.levels = const {},
     this.target = WallpaperTarget.both,
     this.styleSurprise = true,
     this.styleFamilies = const [],
@@ -29,7 +29,10 @@ class UserSettings {
 
   /// Selected categories. Rotation follows [ContentCatalog.categories] order.
   final List<String> categoryIds;
-  final CefrLevel englishLevel;
+
+  /// CEFR level per word language (`en`, `de`, ...). A language that is
+  /// not in the map uses [defaultLevel].
+  final Map<String, CefrLevel> levels;
   final WallpaperTarget target;
 
   /// "Surprise me every day": a different recipe each day from
@@ -42,12 +45,31 @@ class UserSettings {
   final bool dailyChangeEnabled;
   final bool onboardingComplete;
 
-  bool get wantsEnglish => categoryIds.contains(ContentCatalog.englishWords.id);
+  /// Level of a language that has no saved level yet.
+  static CefrLevel defaultLevel(String language) =>
+      language == 'en' ? CefrLevel.b1 : CefrLevel.a1;
+
+  CefrLevel levelFor(String language) =>
+      levels[language] ?? defaultLevel(language);
+
+  /// Word languages of the selected categories, in catalog order.
+  List<String> get wordLanguages => [
+    ...{
+      for (final c in ContentCatalog.categories)
+        if (c.kind == ContentKind.word &&
+            c.language != null &&
+            categoryIds.contains(c.id))
+          c.language!,
+    },
+  ];
+
+  UserSettings withLevel(String language, CefrLevel level) =>
+      copyWith(levels: {...levels, language: level});
 
   UserSettings copyWith({
     String? languageCode,
     List<String>? categoryIds,
-    CefrLevel? englishLevel,
+    Map<String, CefrLevel>? levels,
     WallpaperTarget? target,
     bool? styleSurprise,
     List<String>? styleFamilies,
@@ -57,7 +79,7 @@ class UserSettings {
   }) => UserSettings(
     languageCode: languageCode ?? this.languageCode,
     categoryIds: categoryIds ?? this.categoryIds,
-    englishLevel: englishLevel ?? this.englishLevel,
+    levels: levels ?? this.levels,
     target: target ?? this.target,
     styleSurprise: styleSurprise ?? this.styleSurprise,
     styleFamilies: styleFamilies ?? this.styleFamilies,
@@ -69,7 +91,7 @@ class UserSettings {
   Map<String, Object?> toJson() => {
     'languageCode': languageCode,
     'categoryIds': categoryIds,
-    'englishLevel': englishLevel.code,
+    'levels': {for (final e in levels.entries) e.key: e.value.code},
     'target': target.name,
     'styleSurprise': styleSurprise,
     'styleFamilies': styleFamilies,
@@ -84,7 +106,12 @@ class UserSettings {
       for (final id in (json['categoryIds'] as List<Object?>? ?? const []))
         if (id is String && ContentCatalog.byId(id) != null) id,
     ],
-    englishLevel: CefrLevel.tryParse(json['englishLevel']) ?? CefrLevel.b1,
+    levels: {
+      // Older versions stored one "englishLevel".
+      'en': ?CefrLevel.tryParse(json['englishLevel']),
+      if (json['levels'] case final Map<String, Object?> saved)
+        for (final e in saved.entries) e.key: ?CefrLevel.tryParse(e.value),
+    },
     target: WallpaperTarget.parse(json['target']),
     // Older versions stored a "templateId"; the new styles replace it.
     styleSurprise: json['styleSurprise'] as bool? ?? true,

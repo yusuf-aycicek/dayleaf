@@ -32,8 +32,9 @@ void main() {
       test('has no validation issues', () {
         expect(r.issues, isEmpty, reason: r.issues.join('\n'));
       });
-      test('has at least 30 items', () {
-        expect(r.items.length, greaterThanOrEqualTo(30));
+      final minimum = _original.contains(r.category.id) ? 100 : 60;
+      test('has at least $minimum items', () {
+        expect(r.items.length, greaterThanOrEqualTo(minimum));
       });
     });
   }
@@ -42,17 +43,17 @@ void main() {
     expect(validateAcrossCategories(results), isEmpty);
   });
 
-  test('every CEFR level has English words', () {
-    final words = results
-        .firstWhere((r) => r.category == ContentCatalog.englishWords)
-        .items
-        .whereType<WordItem>();
-    for (final level in CefrLevel.values) {
-      expect(
-        words.where((w) => w.level == level),
-        isNotEmpty,
-        reason: level.code,
-      );
+  test('every CEFR level has words in each language', () {
+    for (final r in results) {
+      if (r.category.kind != ContentKind.word) continue;
+      final words = r.items.whereType<WordItem>();
+      final levels = {for (final w in words) w.level};
+      // Idioms start at A2; the word lists cover every level.
+      final wanted = r.category == ContentCatalog.englishIdioms
+          ? CefrLevel.values.skip(1)
+          : CefrLevel.values;
+      expect(levels.containsAll(wanted), isTrue, reason: r.category.id);
+      expect(words.every((w) => w.language == r.category.language), isTrue);
     }
   });
 
@@ -67,7 +68,7 @@ void main() {
     for (final c in ContentCatalog.categories) {
       expect(
         library.itemsOf(c.id),
-        hasLength(greaterThanOrEqualTo(30)),
+        hasLength(greaterThanOrEqualTo(60)),
         reason: c.id,
       );
     }
@@ -75,3 +76,11 @@ void main() {
     expect(library.findById('en_0013'), isA<WordItem>());
   });
 }
+
+/// The four categories of the first version, grown to 100 items each.
+const _original = {
+  'english_words',
+  'software_tips',
+  'general_knowledge',
+  'motivation',
+};

@@ -56,6 +56,147 @@ class AppLocalizationsTr extends AppLocalizations {
       'Şaşırtıcı ve doğrulanmış bir bilgi';
 
   @override
+  String get categoryEnglishIdioms => 'İngilizce deyim';
+
+  @override
+  String get categoryGermanWords => 'Almanca kelime';
+
+  @override
+  String get categorySpanishWords => 'İspanyolca kelime';
+
+  @override
+  String get categoryFrenchWords => 'Fransızca kelime';
+
+  @override
+  String get categoryGitCommands => 'Git komutu';
+
+  @override
+  String get categoryLinuxCommands => 'Linux komutu';
+
+  @override
+  String get categorySqlTips => 'SQL ipucu';
+
+  @override
+  String get categoryKeyboardShortcuts => 'Klavye kısayolu';
+
+  @override
+  String get categoryScience => 'Bilim';
+
+  @override
+  String get categorySpace => 'Uzay';
+
+  @override
+  String get categoryGeography => 'Coğrafya';
+
+  @override
+  String get categoryMathFormulas => 'Matematik formülü';
+
+  @override
+  String get categoryProverbs => 'Atasözü';
+
+  @override
+  String get categoryPhilosophyConcepts => 'Felsefe';
+
+  @override
+  String get categoryPsychologyConcepts => 'Psikoloji';
+
+  @override
+  String get categoryEtymology => 'Kelime kökeni';
+
+  @override
+  String get categoryEnglishIdiomsDescription =>
+      'Günlük bir deyim, anlamı ve örnek cümlesi';
+
+  @override
+  String get categoryGermanWordsDescription =>
+      'Artikeli ve örnek cümlesiyle bir Almanca kelime';
+
+  @override
+  String get categorySpanishWordsDescription =>
+      'Artikeli ve örnek cümlesiyle bir İspanyolca kelime';
+
+  @override
+  String get categoryFrenchWordsDescription =>
+      'Artikeli ve örnek cümlesiyle bir Fransızca kelime';
+
+  @override
+  String get categoryGitCommandsDescription =>
+      'Bir Git komutu ve ne işe yaradığı';
+
+  @override
+  String get categoryLinuxCommandsDescription => 'Bir Linux terminal komutu';
+
+  @override
+  String get categorySqlTipsDescription =>
+      'Çoğu veritabanında çalışan bir sorgu kalıbı';
+
+  @override
+  String get categoryKeyboardShortcutsDescription =>
+      'Zaman kazandıran bir kısayol';
+
+  @override
+  String get categoryScienceDescription =>
+      'Fizik, kimya ya da biyolojiden doğrulanmış bir bilgi';
+
+  @override
+  String get categorySpaceDescription => 'Gezegenler, yıldızlar ve uzay keşfi';
+
+  @override
+  String get categoryGeographyDescription =>
+      'Bir ülke, başkenti ve kısa bir bilgi';
+
+  @override
+  String get categoryMathFormulasDescription => 'Bir formül ve ne anlattığı';
+
+  @override
+  String get categoryProverbsDescription => 'Bir Türk atasözü ve anlamı';
+
+  @override
+  String get categoryPhilosophyConceptsDescription =>
+      'Sade bir dille felsefi bir kavram';
+
+  @override
+  String get categoryPsychologyConceptsDescription =>
+      'Nasıl düşündüğümüze ve davrandığımıza dair bir kavram';
+
+  @override
+  String get categoryEtymologyDescription =>
+      'Gündelik bir kelimenin nereden geldiği';
+
+  @override
+  String get groupLanguages => 'Dil öğren';
+
+  @override
+  String get groupSoftware => 'Yazılım';
+
+  @override
+  String get groupKnowledge => 'Bilgi';
+
+  @override
+  String get groupMind => 'Düşünce';
+
+  @override
+  String get genderMasculine => 'eril';
+
+  @override
+  String get genderFeminine => 'dişil';
+
+  @override
+  String get genderNeuter => 'nötr';
+
+  @override
+  String get wordLanguageEn => 'İngilizce';
+
+  @override
+  String get wordLanguageDe => 'Almanca';
+
+  @override
+  String get wordLanguageEs => 'İspanyolca';
+
+  @override
+  String get wordLanguageFr => 'Fransızca';
+
+  @override
   String get levelA1 => 'Başlangıç';
 
   @override
@@ -103,11 +244,11 @@ class AppLocalizationsTr extends AppLocalizations {
       'Bir ya da birkaç tane seç. Günler arasında sırayla gelirler.';
 
   @override
-  String get onboardingLevelTitle => 'İngilizce seviyen';
+  String get onboardingLevelTitle => 'Dil seviyen';
 
   @override
   String get onboardingLevelBody =>
-      'Kelimeler bu seviyeye göre seçilir. Sonra değiştirebilirsin.';
+      'Kelimeler her dilde seviyene göre seçilir. Sonra değiştirebilirsin.';
 
   @override
   String get onboardingTargetTitle => 'Nerede görünsün?';
@@ -185,7 +326,9 @@ class AppLocalizationsTr extends AppLocalizations {
   String get settingsInterests => 'İlgi alanları';
 
   @override
-  String get settingsLevel => 'İngilizce seviyesi';
+  String settingsLevel(String language) {
+    return '$language seviyesi';
+  }
 
   @override
   String get settingsTarget => 'Uygulanacak yer';

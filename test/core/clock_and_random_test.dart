@@ -79,7 +79,7 @@ void main() {
     const s = UserSettings(
       languageCode: 'tr',
       categoryIds: ['english_words', 'motivation'],
-      englishLevel: CefrLevel.c1,
+      levels: {'en': CefrLevel.c1, 'de': CefrLevel.a2},
       target: WallpaperTarget.lock,
       styleSurprise: false,
       styleFamilies: ['terminal', 'riso'],
@@ -91,5 +91,19 @@ void main() {
       ..['categoryIds'] = ['english_words', 'motivation', 'removed_category'];
     final r = UserSettings.fromJson(json);
     expect(r.toJson(), s.toJson());
+  });
+
+  test('the old single English level moves into the per-language map', () {
+    final r = UserSettings.fromJson({
+      'categoryIds': ['english_words', 'german_words'],
+      'englishLevel': 'C1',
+    });
+    expect(r.levelFor('en'), CefrLevel.c1);
+    expect(r.levelFor('de'), CefrLevel.a1);
+    expect(r.wordLanguages, ['en', 'de']);
+    expect(r.toJson().containsKey('englishLevel'), isFalse);
+    final changed = r.withLevel('de', CefrLevel.b2);
+    expect(changed.levelFor('de'), CefrLevel.b2);
+    expect(changed.levelFor('en'), CefrLevel.c1);
   });
 }

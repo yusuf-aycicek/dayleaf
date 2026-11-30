@@ -38,7 +38,11 @@ void main() {
           .firstWhere(
             (i) =>
                 sample.title ==
-                (i is WordItem ? i.word : (i as TextItem).text.resolve('en')),
+                switch (i) {
+                  WordItem() => i.headword,
+                  TextItem() => i.text.resolve('en'),
+                  TermItem() => i.term,
+                },
           );
       if (item is WordItem) expect(item.level, CefrLevel.b2);
     }

@@ -5,6 +5,8 @@
 // The style catalog: every recipe in assets/styles/recipes.json, rendered
 // with a sample of the first category its family suits, saved as
 // docs/design/catalog/<recipe name>.png (540x1200, Turkish, 10 Nov 2026).
+// Category samples: one image per category in the recipe it is paired
+// with, saved as docs/design/catalog/categories/<category>.png.
 @Tags(['golden'])
 library;
 
@@ -17,6 +19,32 @@ import '../helpers/samples.dart';
 import 'test_fonts.dart';
 
 const catalogDir = 'docs/design/catalog';
+
+/// The recipe each category sample is shown in: commands in terminal and
+/// topographic, formulas in notebook and bauhaus, words in dictionary,
+/// proverbs and ideas in risograph and calendar.
+const categorySamples = {
+  'english_words': 'dictionary_ivory',
+  'english_idioms': 'dictionary_sage',
+  'german_words': 'dictionary_sepia',
+  'spanish_words': 'dictionary_rose',
+  'french_words': 'dictionary_night',
+  'software_tips': 'terminal_amber',
+  'git_commands': 'terminal_phosphor',
+  'linux_commands': 'terminal_dracula',
+  'sql_tips': 'topo_ocean',
+  'keyboard_shortcuts': 'topo_charcoal',
+  'general_knowledge': 'wall_calendar_walnut',
+  'science': 'halftone_teal',
+  'space': 'wall_calendar_navy',
+  'geography': 'topo_forest',
+  'math_formulas': 'notebook_grid',
+  'motivation': 'riso_pink_blue',
+  'proverbs': 'calendar_classic',
+  'philosophy_concepts': 'riso_yellow_violet',
+  'psychology_concepts': 'calendar_navy',
+  'etymology': 'notebook_cream',
+};
 
 void main() {
   setUpAll(loadAppFonts);
@@ -42,6 +70,27 @@ void main() {
     });
   }
 
+  for (final MapEntry(key: category, value: name) in categorySamples.entries) {
+    testWidgets('category sample $category', (tester) async {
+      final recipe = book.byName(name)!;
+      expect(recipe.family.fits, contains(category));
+      final image = await tester.runAsync(() async {
+        final r = await WallpaperRenderer.render(
+          content: sampleFor(category),
+          recipe: recipe,
+          width: 540,
+          height: 1200,
+        );
+        return r.image;
+      });
+      await expectLater(
+        image!,
+        matchesGoldenFile('../../$catalogDir/categories/$category.png'),
+      );
+      image.dispose();
+    });
+  }
+
   test('catalog index lists every recipe', () {
     final index = StringBuffer()
       ..writeln('# Style catalog')
@@ -60,6 +109,17 @@ void main() {
       ..writeln('One recipe per family (`tools/design/overview.py`):')
       ..writeln()
       ..writeln('<img src="overview.png" width="780">');
+    index
+      ..writeln()
+      ..writeln('## Categories / Kategoriler')
+      ..writeln()
+      ..writeln('One real item of each category in the recipe it suits.')
+      ..writeln()
+      ..writeln('| Category | Recipe | Sample |')
+      ..writeln('| --- | --- | --- |');
+    for (final MapEntry(key: c, value: r) in categorySamples.entries) {
+      index.writeln('| $c | $r | <img src="categories/$c.png" width="120"> |');
+    }
     for (final f in book.families) {
       index
         ..writeln()

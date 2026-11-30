@@ -135,11 +135,11 @@ void main() {
   test('only words of the selected level are shown', () {
     const b1 = UserSettings(
       categoryIds: ['english_words'],
-      englishLevel: CefrLevel.b1,
+      levels: {'en': CefrLevel.b1},
     );
     const a1 = UserSettings(
       categoryIds: ['english_words'],
-      englishLevel: CefrLevel.a1,
+      levels: {'en': CefrLevel.a1},
     );
     final (b1Picks, _) = run(b1, days: 10);
     final (a1Picks, _) = run(a1, days: 10);

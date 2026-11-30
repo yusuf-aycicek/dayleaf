@@ -1,7 +1,7 @@
 // Pure Dart: no Flutter imports, so `tools/validate_content.dart` can use it
 // with `dart run`.
 
-/// CEFR levels used by the English words category.
+/// CEFR levels of the language-word categories.
 enum CefrLevel {
   a1('A1'),
   a2('A2'),
@@ -27,6 +27,30 @@ enum ContentKind {
 
   /// `text{}`, `detail{}`.
   text,
+
+  /// `term` (the same in every language: a command, a formula, a Turkish
+  /// proverb), `text{}` (what it means) and `detail{}`.
+  term,
+}
+
+/// How the interests list is grouped.
+enum CategoryGroup { languages, software, knowledge, mind }
+
+/// Grammatical gender of a noun in German, Spanish or French.
+enum GrammaticalGender {
+  masculine('m'),
+  feminine('f'),
+  neuter('n');
+
+  const GrammaticalGender(this.code);
+  final String code;
+
+  static GrammaticalGender? tryParse(Object? code) {
+    for (final g in values) {
+      if (g.code == code) return g;
+    }
+    return null;
+  }
 }
 
 /// A string in several languages, keyed by language code (`tr`, `en`, ...).
@@ -66,19 +90,26 @@ final class WordItem extends ContentItem {
     required this.level,
     required this.meaning,
     required this.example,
+    this.language = 'en',
     this.syllables,
     this.ipa,
     this.partOfSpeech,
+    this.article,
+    this.gender,
   });
 
-  /// The English word or phrase.
+  /// The word or phrase, in [language], without its article.
   final String word;
+
+  /// The language of [word] and of the example sentence (`en`, `de`, ...).
+  final String language;
   final CefrLevel level;
 
   /// Meaning of the word in each interface language.
   final LocalizedText meaning;
 
-  /// Example sentence: `en` is the sentence, other languages translate it.
+  /// Example sentence: the [language] value is the sentence, the other
+  /// languages translate it.
   final LocalizedText example;
 
   /// Optional dictionary details: "re·sil·ient", "rɪˈzɪliənt" (without
@@ -86,6 +117,17 @@ final class WordItem extends ContentItem {
   final String? syllables;
   final String? ipa;
   final PartOfSpeech? partOfSpeech;
+
+  /// Definite article of a noun ("der", "la", "l'") and its gender.
+  final String? article;
+  final GrammaticalGender? gender;
+
+  /// The word as it is learned: "der Apfel", "l'arbre", "resilient".
+  String get headword => switch (article) {
+    null => word,
+    final a when a.endsWith("'") => '$a$word',
+    final a => '$a $word',
+  };
 }
 
 enum PartOfSpeech {
@@ -121,6 +163,22 @@ final class TextItem extends ContentItem {
   final LocalizedText detail;
 }
 
+final class TermItem extends ContentItem {
+  const TermItem({
+    required super.id,
+    required super.categoryId,
+    super.isPremium,
+    required this.term,
+    required this.text,
+    required this.detail,
+  });
+
+  /// Written the same in every language: `git stash`, `a² + b² = c²`.
+  final String term;
+  final LocalizedText text;
+  final LocalizedText detail;
+}
+
 /// A category the user can subscribe to. Adding one: create
 /// `assets/content/<id>.json`, add an entry to [ContentCatalog.categories]
 /// and a label in the ARB files.
@@ -129,11 +187,19 @@ class ContentCategory {
     required this.id,
     required this.kind,
     required this.idPrefix,
+    required this.group,
+    this.language,
     this.isPremium = false,
   });
 
   final String id;
   final ContentKind kind;
+  final CategoryGroup group;
+
+  /// Language of the words of a [ContentKind.word] category, or of the
+  /// terms of a [ContentKind.term] category when they are not code
+  /// (Turkish proverbs).
+  final String? language;
 
   /// Every item id in this category looks like `<idPrefix>_0001`.
   final String idPrefix;
@@ -149,29 +215,151 @@ abstract final class ContentCatalog {
     id: 'english_words',
     kind: ContentKind.word,
     idPrefix: 'en',
+    group: CategoryGroup.languages,
+    language: 'en',
+  );
+  static const englishIdioms = ContentCategory(
+    id: 'english_idioms',
+    kind: ContentKind.word,
+    idPrefix: 'ei',
+    group: CategoryGroup.languages,
+    language: 'en',
+  );
+  static const germanWords = ContentCategory(
+    id: 'german_words',
+    kind: ContentKind.word,
+    idPrefix: 'de',
+    group: CategoryGroup.languages,
+    language: 'de',
+  );
+  static const spanishWords = ContentCategory(
+    id: 'spanish_words',
+    kind: ContentKind.word,
+    idPrefix: 'es',
+    group: CategoryGroup.languages,
+    language: 'es',
+  );
+  static const frenchWords = ContentCategory(
+    id: 'french_words',
+    kind: ContentKind.word,
+    idPrefix: 'fr',
+    group: CategoryGroup.languages,
+    language: 'fr',
   );
   static const softwareTips = ContentCategory(
     id: 'software_tips',
     kind: ContentKind.text,
     idPrefix: 'sw',
+    group: CategoryGroup.software,
   );
-  static const motivation = ContentCategory(
-    id: 'motivation',
-    kind: ContentKind.text,
-    idPrefix: 'mo',
+  static const gitCommands = ContentCategory(
+    id: 'git_commands',
+    kind: ContentKind.term,
+    idPrefix: 'git',
+    group: CategoryGroup.software,
+  );
+  static const linuxCommands = ContentCategory(
+    id: 'linux_commands',
+    kind: ContentKind.term,
+    idPrefix: 'lx',
+    group: CategoryGroup.software,
+  );
+  static const sqlTips = ContentCategory(
+    id: 'sql_tips',
+    kind: ContentKind.term,
+    idPrefix: 'sql',
+    group: CategoryGroup.software,
+  );
+  static const keyboardShortcuts = ContentCategory(
+    id: 'keyboard_shortcuts',
+    kind: ContentKind.term,
+    idPrefix: 'kb',
+    group: CategoryGroup.software,
   );
   static const generalKnowledge = ContentCategory(
     id: 'general_knowledge',
     kind: ContentKind.text,
     idPrefix: 'gk',
+    group: CategoryGroup.knowledge,
+  );
+  static const science = ContentCategory(
+    id: 'science',
+    kind: ContentKind.text,
+    idPrefix: 'sc',
+    group: CategoryGroup.knowledge,
+  );
+  static const space = ContentCategory(
+    id: 'space',
+    kind: ContentKind.text,
+    idPrefix: 'sp',
+    group: CategoryGroup.knowledge,
+  );
+  static const geography = ContentCategory(
+    id: 'geography',
+    kind: ContentKind.text,
+    idPrefix: 'geo',
+    group: CategoryGroup.knowledge,
+  );
+  static const mathFormulas = ContentCategory(
+    id: 'math_formulas',
+    kind: ContentKind.term,
+    idPrefix: 'mf',
+    group: CategoryGroup.knowledge,
+  );
+  static const motivation = ContentCategory(
+    id: 'motivation',
+    kind: ContentKind.text,
+    idPrefix: 'mo',
+    group: CategoryGroup.mind,
+  );
+  static const proverbs = ContentCategory(
+    id: 'proverbs',
+    kind: ContentKind.term,
+    idPrefix: 'pv',
+    group: CategoryGroup.mind,
+    language: 'tr',
+  );
+  static const philosophyConcepts = ContentCategory(
+    id: 'philosophy_concepts',
+    kind: ContentKind.text,
+    idPrefix: 'ph',
+    group: CategoryGroup.mind,
+  );
+  static const psychologyConcepts = ContentCategory(
+    id: 'psychology_concepts',
+    kind: ContentKind.text,
+    idPrefix: 'ps',
+    group: CategoryGroup.mind,
+  );
+  static const etymology = ContentCategory(
+    id: 'etymology',
+    kind: ContentKind.text,
+    idPrefix: 'et',
+    group: CategoryGroup.mind,
   );
 
-  /// Display and rotation order.
+  /// Display and rotation order, grouped by [CategoryGroup].
   static const List<ContentCategory> categories = [
     englishWords,
+    englishIdioms,
+    germanWords,
+    spanishWords,
+    frenchWords,
     softwareTips,
-    motivation,
+    gitCommands,
+    linuxCommands,
+    sqlTips,
+    keyboardShortcuts,
     generalKnowledge,
+    science,
+    space,
+    geography,
+    mathFormulas,
+    motivation,
+    proverbs,
+    philosophyConcepts,
+    psychologyConcepts,
+    etymology,
   ];
 
   static ContentCategory? byId(String id) {

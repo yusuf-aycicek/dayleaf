@@ -7,12 +7,14 @@ const langs = ['en', 'tr'];
 Map<String, Object?> wordFile(List<Object?> items) => {
   'category': 'english_words',
   'kind': 'word',
+  'isPremium': false,
   'items': items,
 };
 
 Map<String, Object?> textFile(List<Object?> items) => {
   'category': 'motivation',
   'kind': 'text',
+  'isPremium': false,
   'items': items,
 };
 
@@ -198,6 +200,7 @@ void main() {
     final r = validateCategory(ContentCatalog.motivation, {
       'category': 'other',
       'kind': 'word',
+      'isPremium': false,
       'items': <Object?>[],
     }, languages: langs);
     expect(r.issues.where((i) => i.itemId == null), hasLength(2));
@@ -214,6 +217,96 @@ void main() {
     expect(
       validateAcrossCategories([a, b]).single.message,
       contains('also used in motivation'),
+    );
+  });
+
+  test('file-level isPremium must be present and match the catalog', () {
+    final missing = textFile([text('mo_0001')])..remove('isPremium');
+    final wrong = textFile([text('mo_0001')])..['isPremium'] = true;
+    expect(
+      messages(
+        validateCategory(ContentCatalog.motivation, missing, languages: langs),
+      ),
+      contains('"isPremium" must be true or false'),
+    );
+    expect(
+      messages(
+        validateCategory(ContentCatalog.motivation, wrong, languages: langs),
+      ).single,
+      contains('the catalog says false'),
+    );
+  });
+
+  test('term items are read and checked', () {
+    Map<String, Object?> proverb(String id, String term) => {
+      'id': id,
+      'term': term,
+      'text': {'en': 'Small savings add up.', 'tr': 'Küçük birikimler büyür.'},
+      'detail': {'en': 'Literally: drop by drop.', 'tr': 'Tutumluluk için.'},
+    };
+    final r = validateCategory(ContentCatalog.proverbs, {
+      'category': 'proverbs',
+      'kind': 'term',
+      'isPremium': false,
+      'items': [
+        proverb('pv_0001', 'Damlaya damlaya göl olur.'),
+        proverb('pv_0002', 'DAMLAYA damlaya göl olur.'),
+        proverb('pv_0003', 'x' * (ContentLimits.term + 1)),
+      ],
+    }, languages: langs);
+    final item = r.items.single as TermItem;
+    expect(item.term, 'Damlaya damlaya göl olur.');
+    expect(item.text.resolve('tr'), 'Küçük birikimler büyür.');
+    expect(messages(r), contains('same content as pv_0001'));
+    expect(
+      messages(r).any((m) => m.contains('limit is ${ContentLimits.term}')),
+      isTrue,
+    );
+  });
+
+  test('nouns in gendered languages need an article and a gender', () {
+    Map<String, Object?> german(String id, {bool withArticle = true}) => {
+      'id': id,
+      'level': 'A1',
+      'word': id == 'de_0001' ? 'Apfel' : 'Tisch',
+      'pos': 'noun',
+      if (withArticle) 'article': 'der',
+      if (withArticle) 'gender': 'm',
+      'meaning': {'tr': 'elma', 'en': 'apple'},
+      'example': {
+        'de': 'Der Apfel ist rot.',
+        'tr': 'Elma kırmızı.',
+        'en': 'The apple is red.',
+      },
+    };
+    final r = validateCategory(ContentCatalog.germanWords, {
+      'category': 'german_words',
+      'kind': 'word',
+      'isPremium': false,
+      'items': [german('de_0001'), german('de_0002', withArticle: false)],
+    }, languages: langs);
+    final apfel = r.items.single as WordItem;
+    expect(apfel.headword, 'der Apfel');
+    expect(apfel.gender, GrammaticalGender.masculine);
+    expect(r.rejectedIds, {'de_0002'});
+  });
+
+  test('characters no bundled font can draw are rejected', () {
+    final r = validateCategory(
+      ContentCatalog.motivation,
+      textFile([
+        text('mo_0001', en: 'Sets: A ∪ B'),
+        text('mo_0002', en: 'π ≈ 3.14 and ç, ğ, ş are fine'),
+      ]),
+      languages: langs,
+    );
+    expect(r.items.single.id, 'mo_0002');
+    expect(messages(r).single, contains('"∪"'));
+    expect(
+      ContentGlyphs.unsupportedIn({
+        'a': ['ok', 'İı'],
+      }),
+      isEmpty,
     );
   });
 }

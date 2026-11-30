@@ -44,9 +44,11 @@ class WallpaperLabels {
 
 /// The text of one wallpaper, already resolved to one language.
 ///
-/// English word: [title] the word, [subtitle] the meaning, [body] the
-/// English example and [footnote] its translation (null when the interface
-/// is English). Other categories: [title] the text and [body] the detail.
+/// Word: [title] the word (with its article), [subtitle] the meaning,
+/// [body] the example in the word's language and [footnote] its
+/// translation (null when the interface uses the word's language).
+/// Term: [title] the term and [body] what it means. Other categories:
+/// [title] the text and [body] the detail.
 class WallpaperContent {
   const WallpaperContent({
     required this.language,
@@ -76,20 +78,21 @@ class WallpaperContent {
 
   final String title;
 
-  /// English words keep English casing rules even on a Turkish wallpaper.
+  /// Words keep their own language's casing rules (English words on a
+  /// Turkish wallpaper, Turkish proverbs on an English one).
   final String titleLanguage;
 
-  /// CEFR level code for English words ("B1"), null otherwise.
+  /// CEFR level code for words ("B1"), null otherwise.
   final String? level;
   final String? subtitle;
   final String? body;
   final String? footnote;
 
-  /// Dictionary details of English words, when the content has them.
+  /// Dictionary details of words, when the content has them.
   final String? syllables;
   final String? ipa;
 
-  /// "adj." and its localized name ("sıfat").
+  /// "adj." / "n. f." and its localized name ("sıfat", "isim, dişil").
   final String? partOfSpeech;
   final String? partOfSpeechName;
 

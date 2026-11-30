@@ -56,6 +56,148 @@ class AppLocalizationsEn extends AppLocalizations {
       'A surprising, checked fact';
 
   @override
+  String get categoryEnglishIdioms => 'English idiom';
+
+  @override
+  String get categoryGermanWords => 'German word';
+
+  @override
+  String get categorySpanishWords => 'Spanish word';
+
+  @override
+  String get categoryFrenchWords => 'French word';
+
+  @override
+  String get categoryGitCommands => 'Git command';
+
+  @override
+  String get categoryLinuxCommands => 'Linux command';
+
+  @override
+  String get categorySqlTips => 'SQL tip';
+
+  @override
+  String get categoryKeyboardShortcuts => 'Keyboard shortcut';
+
+  @override
+  String get categoryScience => 'Science';
+
+  @override
+  String get categorySpace => 'Space';
+
+  @override
+  String get categoryGeography => 'Geography';
+
+  @override
+  String get categoryMathFormulas => 'Math formula';
+
+  @override
+  String get categoryProverbs => 'Turkish proverb';
+
+  @override
+  String get categoryPhilosophyConcepts => 'Philosophy';
+
+  @override
+  String get categoryPsychologyConcepts => 'Psychology';
+
+  @override
+  String get categoryEtymology => 'Word origins';
+
+  @override
+  String get categoryEnglishIdiomsDescription =>
+      'An everyday idiom, its meaning and an example';
+
+  @override
+  String get categoryGermanWordsDescription =>
+      'A German word with its article and an example';
+
+  @override
+  String get categorySpanishWordsDescription =>
+      'A Spanish word with its article and an example';
+
+  @override
+  String get categoryFrenchWordsDescription =>
+      'A French word with its article and an example';
+
+  @override
+  String get categoryGitCommandsDescription =>
+      'One Git command and what it does';
+
+  @override
+  String get categoryLinuxCommandsDescription => 'A Linux terminal command';
+
+  @override
+  String get categorySqlTipsDescription =>
+      'A query pattern that works in most databases';
+
+  @override
+  String get categoryKeyboardShortcutsDescription =>
+      'A shortcut that saves you time';
+
+  @override
+  String get categoryScienceDescription =>
+      'A checked fact from physics, chemistry or biology';
+
+  @override
+  String get categorySpaceDescription => 'Planets, stars and space exploration';
+
+  @override
+  String get categoryGeographyDescription =>
+      'A country, its capital and a short fact';
+
+  @override
+  String get categoryMathFormulasDescription =>
+      'A formula and what it tells you';
+
+  @override
+  String get categoryProverbsDescription => 'A Turkish proverb and its meaning';
+
+  @override
+  String get categoryPhilosophyConceptsDescription =>
+      'A philosophical idea in plain words';
+
+  @override
+  String get categoryPsychologyConceptsDescription =>
+      'A concept about how we think and behave';
+
+  @override
+  String get categoryEtymologyDescription =>
+      'Where an everyday word comes from';
+
+  @override
+  String get groupLanguages => 'Learn a language';
+
+  @override
+  String get groupSoftware => 'Software';
+
+  @override
+  String get groupKnowledge => 'Knowledge';
+
+  @override
+  String get groupMind => 'Thinking';
+
+  @override
+  String get genderMasculine => 'masculine';
+
+  @override
+  String get genderFeminine => 'feminine';
+
+  @override
+  String get genderNeuter => 'neuter';
+
+  @override
+  String get wordLanguageEn => 'English';
+
+  @override
+  String get wordLanguageDe => 'German';
+
+  @override
+  String get wordLanguageEs => 'Spanish';
+
+  @override
+  String get wordLanguageFr => 'French';
+
+  @override
   String get levelA1 => 'Beginner';
 
   @override
@@ -104,11 +246,11 @@ class AppLocalizationsEn extends AppLocalizations {
       'Pick one or more. They take turns day by day.';
 
   @override
-  String get onboardingLevelTitle => 'Your English level';
+  String get onboardingLevelTitle => 'Your language level';
 
   @override
   String get onboardingLevelBody =>
-      'Words are chosen for this level. You can change it later.';
+      'Words are chosen for your level in each language. You can change it later.';
 
   @override
   String get onboardingTargetTitle => 'Where should it appear?';
@@ -185,7 +327,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get settingsInterests => 'Interests';
 
   @override
-  String get settingsLevel => 'English level';
+  String settingsLevel(String language) {
+    return '$language level';
+  }
 
   @override
   String get settingsTarget => 'Apply to';

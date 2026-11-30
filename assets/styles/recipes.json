@@ -1,15 +1,15 @@
 {
   "families": [
-    {"id": "dictionary", "name": {"en": "Dictionary", "tr": "Sözlük"}, "fits": ["english_words"]},
-    {"id": "terminal", "name": {"en": "Terminal", "tr": "Terminal"}, "fits": ["software_tips", "english_words"]},
-    {"id": "calendar", "name": {"en": "Calendar page", "tr": "Takvim yaprağı"}, "fits": ["motivation", "general_knowledge", "english_words"]},
-    {"id": "wall_calendar", "name": {"en": "Wall calendar", "tr": "Duvar takvimi"}, "fits": ["motivation", "general_knowledge", "english_words"]},
-    {"id": "riso", "name": {"en": "Risograph", "tr": "Risograf"}, "fits": ["motivation", "general_knowledge"]},
-    {"id": "topo", "name": {"en": "Topographic", "tr": "Topografik"}, "fits": ["software_tips", "general_knowledge"]},
-    {"id": "halftone", "name": {"en": "Halftone", "tr": "Raster"}, "fits": ["motivation", "general_knowledge"]},
-    {"id": "bauhaus", "name": {"en": "Bauhaus", "tr": "Bauhaus"}, "fits": ["motivation", "general_knowledge", "software_tips"]},
-    {"id": "waves", "name": {"en": "Waves", "tr": "Dalgalar"}, "fits": ["motivation", "english_words"]},
-    {"id": "notebook", "name": {"en": "Notebook", "tr": "Defter"}, "fits": ["english_words", "general_knowledge", "software_tips"]}
+    {"id": "dictionary", "name": {"en": "Dictionary", "tr": "Sözlük"}, "fits": ["english_words", "english_idioms", "german_words", "spanish_words", "french_words"]},
+    {"id": "terminal", "name": {"en": "Terminal", "tr": "Terminal"}, "fits": ["software_tips", "git_commands", "linux_commands", "sql_tips", "keyboard_shortcuts", "english_words"]},
+    {"id": "calendar", "name": {"en": "Calendar page", "tr": "Takvim yaprağı"}, "fits": ["motivation", "general_knowledge", "english_words", "proverbs", "philosophy_concepts", "psychology_concepts", "etymology"]},
+    {"id": "wall_calendar", "name": {"en": "Wall calendar", "tr": "Duvar takvimi"}, "fits": ["motivation", "general_knowledge", "english_words", "geography", "space", "etymology"]},
+    {"id": "riso", "name": {"en": "Risograph", "tr": "Risograf"}, "fits": ["motivation", "general_knowledge", "proverbs", "philosophy_concepts", "psychology_concepts"]},
+    {"id": "topo", "name": {"en": "Topographic", "tr": "Topografik"}, "fits": ["software_tips", "git_commands", "linux_commands", "sql_tips", "keyboard_shortcuts", "general_knowledge", "geography", "space"]},
+    {"id": "halftone", "name": {"en": "Halftone", "tr": "Raster"}, "fits": ["motivation", "general_knowledge", "science", "space"]},
+    {"id": "bauhaus", "name": {"en": "Bauhaus", "tr": "Bauhaus"}, "fits": ["motivation", "general_knowledge", "software_tips", "math_formulas", "science"]},
+    {"id": "waves", "name": {"en": "Waves", "tr": "Dalgalar"}, "fits": ["motivation", "english_words", "english_idioms", "philosophy_concepts"]},
+    {"id": "notebook", "name": {"en": "Notebook", "tr": "Defter"}, "fits": ["english_words", "general_knowledge", "software_tips", "math_formulas", "science", "etymology"]}
   ],
 
   "palettes": [

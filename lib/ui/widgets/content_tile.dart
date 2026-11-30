@@ -26,8 +26,12 @@ class ContentTile extends StatelessWidget {
     final l10n = AppLocalizations.of(context);
     final lang = Localizations.localeOf(context).languageCode;
     final (title, subtitle) = switch (item) {
-      WordItem(:final word, :final meaning) => (word, meaning.resolve(lang)),
+      WordItem(:final headword, :final meaning) => (
+        headword,
+        meaning.resolve(lang),
+      ),
       TextItem(:final text) => (text.resolve(lang), null),
+      TermItem(:final term, :final text) => (term, text.resolve(lang)),
     };
     final date = day == null
         ? null
@@ -75,10 +79,11 @@ class ContentDetail extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: switch (item) {
             WordItem(
-              :final word,
+              :final headword,
               :final level,
               :final meaning,
               :final example,
+              language: final wordLanguage,
             ) =>
               [
                 Text(
@@ -87,7 +92,7 @@ class ContentDetail extends StatelessWidget {
                 ),
                 const SizedBox(height: 8),
                 Text(
-                  word,
+                  headword,
                   style: theme.textTheme.headlineMedium?.copyWith(
                     fontWeight: FontWeight.w800,
                   ),
@@ -99,10 +104,10 @@ class ContentDetail extends StatelessWidget {
                 ),
                 const SizedBox(height: 16),
                 Text(
-                  example.values['en'] ?? '',
+                  example.values[wordLanguage] ?? '',
                   style: theme.textTheme.bodyLarge,
                 ),
-                if (language != 'en' && example.has(language)) ...[
+                if (language != wordLanguage && example.has(language)) ...[
                   const SizedBox(height: 4),
                   Text(example.values[language]!, style: muted),
                 ],
@@ -119,6 +124,23 @@ class ContentDetail extends StatelessWidget {
                   fontWeight: FontWeight.w700,
                 ),
               ),
+              const SizedBox(height: 12),
+              Text(detail.resolve(language), style: muted),
+            ],
+            TermItem(:final term, :final text, :final detail) => [
+              Text(
+                l10n.category(item.categoryId),
+                style: theme.textTheme.labelLarge,
+              ),
+              const SizedBox(height: 8),
+              SelectableText(
+                term,
+                style: theme.textTheme.headlineSmall?.copyWith(
+                  fontWeight: FontWeight.w700,
+                ),
+              ),
+              const SizedBox(height: 8),
+              Text(text.resolve(language), style: theme.textTheme.titleMedium),
               const SizedBox(height: 12),
               Text(detail.resolve(language), style: muted),
             ],

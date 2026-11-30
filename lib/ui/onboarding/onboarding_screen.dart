@@ -14,7 +14,7 @@ import '../widgets/ya_logo.dart';
 
 enum _Step { language, interests, level, target, template, apply }
 
-/// First run: language → interests → (English level) → where → style →
+/// First run: language → interests → (word levels) → where → style →
 /// apply. Choices are saved as they are made, so the language switches
 /// immediately and nothing is lost if the app is closed midway.
 class OnboardingScreen extends ConsumerStatefulWidget {
@@ -31,7 +31,7 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
   List<_Step> _steps(UserSettings s) => [
     _Step.language,
     _Step.interests,
-    if (s.wantsEnglish) _Step.level,
+    if (s.wordLanguages.isNotEmpty) _Step.level,
     _Step.target,
     _Step.template,
     _Step.apply,
@@ -167,19 +167,23 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
           title: l10n.onboardingInterestsTitle,
           body: l10n.onboardingInterestsBody,
           children: [
-            for (final c in ContentCatalog.categories)
-              ChoiceTile(
-                title: l10n.category(c.id),
-                subtitle: l10n.categoryDescription(c.id),
-                icon: categoryIcon(c.id),
-                multi: true,
-                selected: s.categoryIds.contains(c.id),
-                onTap: () => _update(
-                  (x) => x.copyWith(
-                    categoryIds: toggleCategory(x.categoryIds, c.id),
+            for (final g in CategoryGroup.values) ...[
+              GroupHeader(l10n.group(g)),
+              for (final c in ContentCatalog.categories)
+                if (c.group == g)
+                  ChoiceTile(
+                    title: l10n.category(c.id),
+                    subtitle: l10n.categoryDescription(c.id),
+                    icon: categoryIcon(c.id),
+                    multi: true,
+                    selected: s.categoryIds.contains(c.id),
+                    onTap: () => _update(
+                      (x) => x.copyWith(
+                        categoryIds: toggleCategory(x.categoryIds, c.id),
+                      ),
+                    ),
                   ),
-                ),
-              ),
+            ],
           ],
         );
       case _Step.level:
@@ -187,12 +191,15 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
           title: l10n.onboardingLevelTitle,
           body: l10n.onboardingLevelBody,
           children: [
-            for (final level in CefrLevel.values)
-              ChoiceTile(
-                title: '${level.code} · ${l10n.level(level)}',
-                selected: s.englishLevel == level,
-                onTap: () => _update((x) => x.copyWith(englishLevel: level)),
-              ),
+            for (final lang in s.wordLanguages) ...[
+              GroupHeader(l10n.wordLanguage(lang)),
+              for (final level in CefrLevel.values)
+                ChoiceTile(
+                  title: '${level.code} · ${l10n.level(level)}',
+                  selected: s.levelFor(lang) == level,
+                  onTap: () => _update((x) => x.withLevel(lang, level)),
+                ),
+            ],
           ],
         );
       case _Step.target:
