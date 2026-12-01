@@ -159,7 +159,7 @@ A new wallpaper every day: words, tips, facts in 50 styles. Offline, no ads.
 |---|---|
 | Uygulama simgesi (512x512) | `docs/store/icon-512.png` |
 | Öne çıkan görsel (1024x500) | `docs/store/feature-graphic-tr.png`, `docs/store/feature-graphic-en.png` |
-| Telefon ekran görüntüleri (1080x2400, 6 tane) | `docs/store/screenshots/tr/`, `docs/store/screenshots/en/` |
+| Telefon ekran görüntüleri (1080x1920, 9:16, 6 tane) | `docs/store/screenshots/tr/`, `docs/store/screenshots/en/` |
 
 Görseller `tools/store/store_graphics.py` ile üretilir (dosyanın başında nasıl
 çalıştırılacağı yazıyor). Türkçe girişe `tr`, İngilizce girişe `en` klasörünü yükle.

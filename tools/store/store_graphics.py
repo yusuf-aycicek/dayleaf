@@ -8,7 +8,11 @@ Usage (from the repository root, Pillow installed):
 (1080x2400): welcome.png, interests.png, styles.png, today.png, plus
 home.png and lock.png in en/ (the launcher and lock screen look the same in
 both languages). The wallpapers come from docs/store/wallpapers/<language>/,
-rendered by `flutter test --tags golden --update-goldens`. The look follows the app theme: cream
+rendered by `flutter test --tags golden --update-goldens`.
+
+The phone screenshots are 1080x1920 (9:16): Google Play allows a long side
+of at most twice the short side. Every phone is shown whole (asserted); only
+the decorative circles run off the edge. The look follows the app theme: cream
 paper with a print grain, ink borders, pink hard shadows, Bricolage
 Grotesque and JetBrains Mono.
 """
@@ -30,6 +34,10 @@ INK_SOFT = (87, 83, 74)
 PINK = (255, 92, 138)
 BLUE = (61, 125, 216)
 YELLOW = (255, 210, 63)
+
+# Store screenshot size (9:16) and the margin phones keep from the bottom.
+W, H = 1080, 1920
+BOTTOM = 56
 
 TEXT = {
     'en': {
@@ -130,50 +138,85 @@ def phone(shot, width, radius, border, shadow):
     return out
 
 
-def place(canvas, img, xy, angle=0):
-    if angle:
-        img = img.rotate(angle, resample=Image.BICUBIC, expand=True)
+def rotated(img, angle):
+    return img.rotate(angle, resample=Image.BICUBIC, expand=True) if angle else img
+
+
+def place(canvas, img, xy, whole=True):
+    """Pastes img. With whole (screenshots) it must lie wholly on the canvas;
+    the feature graphic lets its phones run off the edge on purpose."""
+    x, y = xy
+    assert not whole or x >= 0 and y >= 0 and x + img.width <= canvas.width and y + img.height <= canvas.height,         f'phone at {(x, y, img.width, img.height)} runs off {canvas.size}'
     canvas.paste(img, xy, img)
+
+
+def phone_for_height(shot, height, radius, border, shadow, angle=0, max_width=W):
+    """The largest framed phone whose rotated bounds fit in max_width x height."""
+    shot = Image.open(shot)
+    width = min(round(height * shot.width / shot.height), max_width)
+    while True:
+        p = rotated(phone(shot, width, radius, border, shadow), angle)
+        if p.height <= height and p.width <= max_width:
+            return p
+        width -= 4
 
 
 def header(im, lang, key, width):
     title, sub = TEXT[lang][key]
     d = ImageDraw.Draw(im)
-    d.text((80, 150), 'DAYLEAF', font=mono(34, 700), fill=INK)
-    f = sans(104)
-    y = misprint(im, (80, 300), wrap(d, title, f, 760), f, 112, 6)
-    fs = sans(44, 450)
-    for i, line in enumerate(wrap(d, sub, fs, width - 160)):
-        d.text((80, y + 26 + i * 58), line, font=fs, fill=INK_SOFT)
-    return y + 26 + 58 * len(wrap(d, sub, fs, width - 160))
+    d.text((72, 96), 'DAYLEAF', font=mono(30, 700), fill=INK)
+    f = sans(88)
+    y = misprint(im, (72, 176), wrap(d, title, f, 800), f, 96, 5)
+    fs = sans(38, 450)
+    sub_lines = wrap(d, sub, fs, width - 144)
+    for i, line in enumerate(sub_lines):
+        d.text((72, y + 18 + i * 50), line, font=fs, fill=INK_SOFT)
+    return y + 18 + 50 * len(sub_lines)
+
+
+def canvas():
+    return circles(paper(W, H), W + 130, -50, 210)
 
 
 def screen_promo(lang, key, shot):
-    im = circles(paper(1080, 2400), 1080 + 150, -60, 250)
-    top = header(im, lang, key, 1080)
-    p = phone(Image.open(shot), 800, 56, 9, 18)
-    place(im, p, ((1080 - p.width) // 2 + 6, max(top + 70, 760)))
+    im = canvas()
+    top = header(im, lang, key, W) + 48
+    p = phone_for_height(shot, H - BOTTOM - top, 44, 8, 16)
+    place(im, p, ((W - p.width) // 2 + 4, top))
     return im
 
 
 def pair_promo(lang, key, shots):
-    im = circles(paper(1080, 2400), 1080 + 150, -60, 250)
-    top = header(im, lang, key, 1080)
-    a = phone(Image.open(shots[0]), 560, 40, 8, 16)
-    b = phone(Image.open(shots[1]), 560, 40, 8, 16)
-    y = max(top + 120, 820)
-    place(im, a, (-30, y + 40), 5)
-    place(im, b, (480, y - 10), -4)
+    im = canvas()
+    top = header(im, lang, key, W) + 56
+    room = H - BOTTOM - top
+    # Side by side, each whole: the lock screen clock must stay visible.
+    half = (W - 48) // 2
+    a = phone_for_height(shots[0], room - 30, 34, 7, 14, 3, half)
+    b = phone_for_height(shots[1], room - 30, 34, 7, 14, -3, half)
+    gap = (W - a.width - b.width) // 3
+    y = top + (room - max(a.height + 30, b.height)) // 2
+    place(im, a, (gap, y + 30))
+    place(im, b, (W - gap - b.width, y))
     return im
 
 
 def fan_promo(lang, key, wallpapers):
-    im = circles(paper(1080, 2400), 1080 + 150, -60, 250)
-    top = header(im, lang, key, 1080)
-    y = max(top + 140, 860)
-    for i, (name, angle, x, dy) in enumerate(wallpapers):
-        p = phone(Image.open(WALLPAPERS / lang / f'{name}.png'), 360, 32, 8, 14)
-        place(im, p, (x, y + dy), angle)
+    """Wallpapers side by side; when they do not fit, they overlap evenly."""
+    im = canvas()
+    top = header(im, lang, key, W) + 56
+    room = H - BOTTOM - top
+    # A light overlap: each phone at most 40% of the width.
+    phones = [(phone_for_height(WALLPAPERS / lang / f'{name}.png', room - drop, 28, 7, 12, angle,
+                                round(W * 0.4)), drop)
+              for name, angle, drop in wallpapers]
+    free = W - sum(p.width for p, _ in phones)
+    gap = free / (len(phones) + 1) if free >= 0 else free / (len(phones) - 1)
+    x = max(gap, 0)
+    y = top + (room - max(p.height + drop for p, drop in phones)) // 2
+    for p, drop in phones:
+        place(im, p, (round(x), y + drop))
+        x += p.width + gap
     return im
 
 
@@ -190,8 +233,8 @@ def feature(lang):
            else '50 STİL · 20 İLGİ ALANI · ÇEVRİMDIŞI', font=mono(17, 700), fill=INK_SOFT)
     for name, angle, x, y in [('riso_pink_blue', 8, 530, 80), ('terminal_amber', -2, 680, 46),
                               ('calendar_classic', -9, 830, 86)]:
-        p = phone(Image.open(WALLPAPERS / lang / f'{name}.png'), 160, 18, 4, 7)
-        place(im, p, (x, y), angle)
+        p = rotated(phone(Image.open(WALLPAPERS / lang / f'{name}.png'), 160, 18, 4, 7), angle)
+        place(im, p, (x, y), whole=False)
     return im
 
 
@@ -208,11 +251,13 @@ def main(screens):
             ('4-private', screen_promo(lang, 'welcome', src / 'welcome.png')),
             ('5-screens', pair_promo(lang, 'screens', [screens / 'en' / 'lock.png', screens / 'en' / 'home.png'])),
             ('6-surprise', fan_promo(lang, 'surprise', [
-                ('bauhaus_classic', 7, 40, 140), ('notebook_lined', -1, 350, 40), ('waves_sunset', -8, 650, 150)])),
+                ('bauhaus_classic', 6, 90), ('notebook_lined', -1, 0), ('waves_sunset', -7, 100)])),
         ]
         for name, img in items:
-            assert img.size == (1080, 2400), name
-            img.convert('RGB').save(out / f'{name}.png', optimize=True)
+            assert img.size == (W, H), name
+            path = out / f'{name}.png'
+            img.convert('RGB').save(path, optimize=True)
+            assert path.stat().st_size < 8 * 1024 * 1024, f'{path} is 8 MB or more'
         feature(lang).convert('RGB').save(OUT / f'feature-graphic-{lang}.png', optimize=True)
     print('done')
 
