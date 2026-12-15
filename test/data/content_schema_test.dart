@@ -291,6 +291,36 @@ void main() {
     expect(r.rejectedIds, {'de_0002'});
   });
 
+  test('a word needs no meaning in its own language', () {
+    final r = validateCategory(
+      ContentCatalog.germanWords,
+      {
+        'category': 'german_words',
+        'kind': 'word',
+        'isPremium': false,
+        'items': [
+          {
+            'id': 'de_0001',
+            'level': 'A1',
+            'word': 'Apfel',
+            'pos': 'noun',
+            'article': 'der',
+            'gender': 'm',
+            'meaning': {'tr': 'elma', 'en': 'apple'},
+            'example': {
+              'de': 'Der Apfel ist rot.',
+              'tr': 'Elma kırmızı.',
+              'en': 'The apple is red.',
+            },
+          },
+        ],
+      },
+      languages: [...langs, 'de', 'fr'],
+    );
+    expect(messages(r), contains('missing translation "meaning.fr"'));
+    expect(messages(r), isNot(contains('missing translation "meaning.de"')));
+  });
+
   test('characters no bundled font can draw are rejected', () {
     final r = validateCategory(
       ContentCatalog.motivation,

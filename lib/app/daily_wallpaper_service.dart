@@ -139,8 +139,10 @@ class DailyWallpaperService {
 
     try {
       final library = await content.load();
-      final (unstyled, picked) = ContentSelector(library)
-          .pickForDay(day, settings, progress);
+      final (unstyled, picked) = ContentSelector(
+        library,
+        language: language,
+      ).pickForDay(day, settings, progress);
       progress = picked;
       if (unstyled == null) {
         await store.saveProgress(progress);
@@ -196,8 +198,10 @@ class DailyWallpaperService {
   Future<DailyPick?> todaysPick() async {
     final settings = await store.loadSettings();
     final library = await content.load();
-    final (unstyled, picked) = ContentSelector(library)
-        .pickForDay(await today(), settings, await store.loadProgress());
+    final (unstyled, picked) = ContentSelector(
+      library,
+      language: languageFor(settings),
+    ).pickForDay(await today(), settings, await store.loadProgress());
     if (unstyled == null) {
       await store.saveProgress(picked);
       return null;

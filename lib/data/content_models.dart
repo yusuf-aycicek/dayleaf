@@ -208,6 +208,11 @@ class ContentCategory {
   final bool isPremium;
 
   String get assetPath => 'assets/content/$id.json';
+
+  /// False for a word category in the reader's own language: a German
+  /// speaker is not offered "German word".
+  bool shownTo(String language) =>
+      !(kind == ContentKind.word && this.language == language);
 }
 
 abstract final class ContentCatalog {
@@ -360,6 +365,12 @@ abstract final class ContentCatalog {
     philosophyConcepts,
     psychologyConcepts,
     etymology,
+  ];
+
+  /// [categories] a reader of [language] is offered.
+  static List<ContentCategory> visibleTo(String language) => [
+    for (final c in categories)
+      if (c.shownTo(language)) c,
   ];
 
   static ContentCategory? byId(String id) {

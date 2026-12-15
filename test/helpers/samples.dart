@@ -13,6 +13,11 @@ import 'package:dayleaf/rendering/wallpaper_content.dart';
 /// 10 November 2026, the day of the reference designs.
 final sampleDay = dayIndexOf(DateTime(2026, 11, 10));
 
+/// Every interface and content language.
+final appLanguages = [
+  for (final l in AppLocalizations.supportedLocales) l.languageCode,
+];
+
 AppLocalizations l10nFor(String language) =>
     lookupAppLocalizations(Locale(language));
 
@@ -21,14 +26,14 @@ List<ContentItem> realItems() => [
     ...validateCategory(
       c,
       jsonDecode(File(c.assetPath).readAsStringSync()),
-      languages: const ['en', 'tr'],
+      languages: appLanguages,
     ).items,
 ];
 
 StyleBook loadStyleBook() => StyleBook.parse(
   jsonDecode(File(StyleBook.assetPath).readAsStringSync())
       as Map<String, Object?>,
-  languages: const ['en', 'tr'],
+  languages: appLanguages,
 );
 
 /// One real item per category: "resilient" for words.
@@ -40,28 +45,30 @@ WallpaperContent sampleFor(String categoryId, {String language = 'tr'}) {
   return wallpaperContentFor(item, l10n: l10nFor(language), day: sampleDay);
 }
 
-/// The longest real items in both languages plus synthetic ones at the
+/// The longest real items in every language plus synthetic ones at the
 /// schema's length limits.
 List<WallpaperContent> stressContents() {
   final items = realItems();
-  int len(ContentItem i) => switch (i) {
+  int len(ContentItem i, String lang) => switch (i) {
     WordItem() =>
       i.word.length +
-          i.meaning.resolve('tr').length +
+          i.meaning.resolve(lang).length +
           i.example.values.values.join().length,
-    TextItem() => i.text.resolve('tr').length + i.detail.resolve('tr').length,
-    TermItem() => i.term.length + i.text.resolve('tr').length,
+    TextItem() => i.text.resolve(lang).length + i.detail.resolve(lang).length,
+    TermItem() => i.term.length + i.text.resolve(lang).length,
   };
-  items.sort((a, b) => len(b).compareTo(len(a)));
+  List<ContentItem> longest(String lang, int n) => ([
+    ...items,
+  ]..sort((a, b) => len(b, lang).compareTo(len(a, lang)))).take(n).toList();
   String words(int n) =>
       List.filled(n ~/ 6 + 1, 'kelime').join(' ').substring(0, n);
   final labels = wallpaperLabels(l10nFor('tr'), sampleDay);
   return [
-    for (final i in [
-      ...items.take(4),
-      ...items.whereType<WordItem>().where((w) => w.word == 'opportunity'),
-    ])
-      for (final lang in ['tr', 'en'])
+    for (final lang in appLanguages)
+      for (final i in {
+        ...longest(lang, lang == 'tr' || lang == 'en' ? 4 : 2),
+        ...items.whereType<WordItem>().where((w) => w.word == 'opportunity'),
+      })
         wallpaperContentFor(i, l10n: l10nFor(lang), day: sampleDay),
     WallpaperContent(
       language: 'tr',

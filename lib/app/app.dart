@@ -23,6 +23,11 @@ class DayleafApp extends StatelessWidget {
       themeMode: ThemeMode.system,
       locale: locale,
       supportedLocales: AppLocalizations.supportedLocales,
+      // The phone's language when Dayleaf has it, otherwise English.
+      localeResolutionCallback: (device, supported) => supported.firstWhere(
+        (l) => l.languageCode == device?.languageCode,
+        orElse: () => const Locale('en'),
+      ),
       localizationsDelegates: const [
         AppLocalizations.delegate,
         GlobalMaterialLocalizations.delegate,

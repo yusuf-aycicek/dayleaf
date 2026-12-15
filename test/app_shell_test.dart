@@ -28,13 +28,19 @@ void main() {
   test('every supported locale has an ARB translation', () {
     expect(
       AppLocalizations.supportedLocales.map((l) => l.languageCode).toSet(),
-      {'en', 'tr'},
+      {'en', 'tr', 'es', 'de', 'fr', 'pt', 'it', 'id'},
     );
   });
 
   test('every language names itself in its own ARB file', () {
     expect(languageName('tr'), 'Türkçe');
     expect(languageName('en'), 'English');
+    expect(languageName('es'), 'Español');
+    expect(languageName('de'), 'Deutsch');
+    expect(languageName('fr'), 'Français');
+    expect(languageName('pt'), 'Português (Brasil)');
+    expect(languageName('it'), 'Italiano');
+    expect(languageName('id'), 'Bahasa Indonesia');
     expect(languageName('xx'), 'xx');
   });
 }

@@ -17,7 +17,7 @@ void main() {
     return match!.group(1)!;
   }
 
-  for (final lang in ['en', 'tr']) {
+  for (final lang in ['en', 'tr', 'es', 'de', 'fr', 'pt', 'it', 'id']) {
     test('$lang app name fits in 30 characters', () {
       final title = section('title:$lang');
       expect(title.runes.length, inInclusiveRange(2, 30), reason: title);
@@ -34,7 +34,9 @@ void main() {
     test('$lang long description fits in 4000 characters', () {
       expect(section('long:$lang').runes.length, inInclusiveRange(200, 4000));
     });
+  }
 
+  for (final lang in ['en', 'tr']) {
     test('$lang closed-test invitation is present', () {
       expect(section('invite:$lang'), isNotEmpty);
     });

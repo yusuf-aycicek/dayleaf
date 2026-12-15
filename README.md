@@ -24,7 +24,7 @@ no internet permission, no account, no ads and no analytics.
   Pick families and let it surprise you every day, or pin one style. Backgrounds are
   drawn in code from the date and the category, so the same day always looks the
   same. See every style in the [catalog](docs/design/catalog/README.md).
-- **Turkish and English**, light and dark theme, large system fonts (tested at 2x and 360 dp).
+- **8 languages** (English, Turkish, Spanish, German, French, Brazilian Portuguese, Italian, Indonesian) for the interface and the content; the app opens in the phone's language, otherwise in English. Light and dark theme, large system fonts (tested at 2x and 360 dp).
 
 ## Screenshots
 

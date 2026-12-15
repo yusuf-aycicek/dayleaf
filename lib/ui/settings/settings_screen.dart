@@ -51,7 +51,8 @@ class SettingsScreen extends ConsumerWidget {
                 SettingRow(
                   icon: Icons.interests_outlined,
                   title: l10n.settingsInterests,
-                  value: '${settings.categoryIds.length}',
+                  value:
+                      '${settings.categoryIds.where((id) => ContentCatalog.byId(id)?.shownTo(language) ?? false).length}',
                   onTap: () => showModalBottomSheet<void>(
                     context: context,
                     showDragHandle: true,
@@ -60,19 +61,20 @@ class SettingsScreen extends ConsumerWidget {
                   ),
                 ),
                 for (final lang in settings.wordLanguages)
-                  SettingRow(
-                    icon: Icons.school_outlined,
-                    title: l10n.settingsLevel(l10n.wordLanguage(lang)),
-                    value: settings.levelFor(lang).code,
-                    onTap: () => _pick<CefrLevel>(
-                      context,
+                  if (lang != language)
+                    SettingRow(
+                      icon: Icons.school_outlined,
                       title: l10n.settingsLevel(l10n.wordLanguage(lang)),
-                      options: CefrLevel.values,
-                      label: (l) => '${l.code} · ${l10n.level(l)}',
-                      selected: settings.levelFor(lang),
-                      onSelected: (l) => update((s) => s.withLevel(lang, l)),
+                      value: settings.levelFor(lang).code,
+                      onTap: () => _pick<CefrLevel>(
+                        context,
+                        title: l10n.settingsLevel(l10n.wordLanguage(lang)),
+                        options: CefrLevel.values,
+                        label: (l) => '${l.code} · ${l10n.level(l)}',
+                        selected: settings.levelFor(lang),
+                        onSelected: (l) => update((s) => s.withLevel(lang, l)),
+                      ),
                     ),
-                  ),
               ],
             ),
             GroupLabel(l10n.settingsGroupLook),
@@ -113,8 +115,7 @@ class SettingsScreen extends ConsumerWidget {
                     options: appLanguages,
                     label: (c) => languageName(c),
                     selected: language,
-                    onSelected: (c) =>
-                        update((s) => s.copyWith(languageCode: c)),
+                    onSelected: (c) => update((s) => s.withLanguage(c)),
                   ),
                 ),
               ],
@@ -275,6 +276,7 @@ class _InterestsSheet extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context);
     final s = ref.watch(settingsProvider).value ?? const UserSettings();
+    final lang = s.languageCode ?? Localizations.localeOf(context).languageCode;
     return SafeArea(
       child: SingleChildScrollView(
         padding: const EdgeInsets.fromLTRB(20, 0, 20, 16),
@@ -284,7 +286,7 @@ class _InterestsSheet extends ConsumerWidget {
             ScreenTitle(l10n.settingsInterests, size: 26),
             for (final g in CategoryGroup.values) ...[
               GroupLabel(l10n.group(g)),
-              for (final c in ContentCatalog.categories)
+              for (final c in ContentCatalog.visibleTo(lang))
                 if (c.group == g)
                   ChoiceTile(
                     title: l10n.category(c.id),

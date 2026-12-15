@@ -25,7 +25,7 @@ abstract final class ContentLimits {
 /// Gentium Book Plus has a glyph for it first, then add it here.
 abstract final class ContentGlyphs {
   static const String extra =
-      '¡£«°±²³·»¼½¾¿ÀÁÂÄÆÇÈÉÊËÌÍÎÏÑÒÓÔÖ×ÙÚÛÜßàáâäæçèéêëìíîïðñòóôö÷ùúûüÿāČēĞğİıŋŒœŞşŸɑɔəɜɝɡɪʃʊʌʒˈˌːΔΣαβγθλμπφ–—‘’“”…€→√∞∫≈≤≥';
+      '¡£ª«°±²³·º»¼½¾¿ÀÁÂÃÄÆÇÈÉÊËÌÍÎÏÑÒÓÔÕÖ×ÙÚÛÜßàáâãäæçèéêëìíîïðñòóôõö÷ùúûüÿāČēĞğİıŋŒœŞşŸɑɔəɜɝɡɪʃʊʌʒˈˌːΔΣαβγθλμπφ–—‘’“”„…€→√∞∫≈≤≥';
 
   static final Set<int> _extra = extra.runes.toSet();
 
@@ -248,7 +248,16 @@ CategoryValidation validateCategory(
             '"level" must be one of ${CefrLevel.values.map((l) => l.code).join(', ')}',
           );
         }
-        final meaning = localized('meaning', ContentLimits.meaning);
+        // Speakers of the word's language are not offered the category, so
+        // its meaning is not needed in that language.
+        final meaning = localized(
+          'meaning',
+          ContentLimits.meaning,
+          required: [
+            for (final l in languages)
+              if (l != wordLanguage) l,
+          ],
+        );
         // The example sentence is in the word's language; the interface
         // languages translate it.
         final example = localized(

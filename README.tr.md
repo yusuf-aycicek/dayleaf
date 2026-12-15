@@ -26,7 +26,7 @@ yoktur.
   her gün sürpriz bırakabilir ya da tek bir stile sabitleyebilirsiniz. Arka planlar
   tarihten ve kategoriden kodla çizilir; aynı gün hep aynı görünür. Bütün stiller
   [katalogda](docs/design/catalog/README.md).
-- **Türkçe ve İngilizce**, Material 3, açık ve koyu tema, büyük sistem yazı boyutu.
+- **8 dil** (Türkçe, İngilizce, İspanyolca, Almanca, Fransızca, Brezilya Portekizcesi, İtalyanca, Endonezce): arayüz ve içerik; uygulama telefonun dilinde, desteklenmiyorsa İngilizce açılır. Material 3, açık ve koyu tema, büyük sistem yazı boyutu.
 
 ## Ekran görüntüleri
 

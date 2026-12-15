@@ -150,18 +150,22 @@ void main() {
           const Offset(0, -2000),
         );
         await settle(tester);
+        await tester.ensureVisible(find.byType(PrimaryButton));
+        await settle(tester);
         await tester.tap(find.byType(PrimaryButton));
         await settle(tester);
 
-        // Interests: picking a word category shows its level picker.
-        await reveal(tester, find.text('English word'));
-        await tester.tap(find.text('English word'));
+        // Interests: picking a word category shows its level picker. An
+        // English speaker is not offered the English word category.
+        expect(find.text('English word'), findsNothing);
+        await reveal(tester, find.text('German word'));
+        await tester.tap(find.text('German word'));
         await settle(tester);
         expect(find.text('C1'), findsOneWidget);
         await reveal(tester, find.text('B2'));
         await tester.tap(find.text('B2'));
         await settle(tester);
-        expect((await store.loadSettings()).levelFor('en'), CefrLevel.b2);
+        expect((await store.loadSettings()).levelFor('de'), CefrLevel.b2);
         expect(find.text('Continue · 1 selected'), findsOneWidget);
 
         Future<void> next() async {
@@ -247,7 +251,7 @@ void main() {
         await store.saveSettings(
           const UserSettings(
             onboardingComplete: true,
-            categoryIds: ['english_words'],
+            categoryIds: ['german_words'],
           ),
         );
         await show(tester, const HomeShell());

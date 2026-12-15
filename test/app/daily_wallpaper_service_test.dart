@@ -197,7 +197,7 @@ void main() {
       store: AppStore(),
       content: ContentRepository(languages: const ['en', 'tr']),
       port: FakePort(),
-      systemLanguage: 'de',
+      systemLanguage: 'ja',
     );
     expect(s.languageFor(const UserSettings()), 'en');
     expect(s.languageFor(const UserSettings(languageCode: 'tr')), 'tr');

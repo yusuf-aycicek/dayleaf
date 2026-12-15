@@ -1,3 +1,4 @@
+import 'dart:convert';
 import 'dart:io';
 import 'dart:typed_data';
 
@@ -84,6 +85,23 @@ void main() {
     }
   }
 
+  // Every Latin letter and punctuation mark the content (all languages) and
+  // the interface use. Pronunciations, Greek letters and maths symbols in
+  // formulas are drawn by the fallback font.
+  final used = usedCharacters();
+  for (final MapEntry(key: family, value: paths) in fonts.entries) {
+    for (final path in paths) {
+      test('$family ($path) has every letter of every app language', () {
+        final cps = cmapCodePoints(File(path).readAsBytesSync());
+        final missing = [
+          for (final r in used)
+            if (!cps.contains(r)) String.fromCharCode(r),
+        ];
+        expect(missing, isEmpty, reason: '$path lacks ${missing.join()}');
+      });
+    }
+  }
+
   test('the fallback font covers every pronunciation in the content', () {
     final ipa = {
       for (final m in RegExp(r'"ipa": "([^"]*)"').allMatches(
@@ -101,4 +119,41 @@ void main() {
       expect(missing, isEmpty, reason: '$path lacks ${missing.join()}');
     }
   });
+}
+
+bool _latinOrPunctuation(int r) =>
+    (r >= 0xC0 && r <= 0x24F && r != 0xD7 && r != 0xF7) ||
+    (r >= 0x1E00 && r <= 0x1EFF) ||
+    (r >= 0x2010 && r <= 0x205E) ||
+    const {0xA1, 0xAA, 0xAB, 0xB7, 0xBA, 0xBB, 0xBF}.contains(r);
+
+/// Latin letters and punctuation beyond ASCII in the content files, the ARB files and the style
+/// names, leaving out the `ipa` fields.
+Set<int> usedCharacters() {
+  final out = <int>{};
+  void walk(Object? value, String? key) {
+    switch (value) {
+      case final String s when key != 'ipa':
+        out.addAll(s.runes.where(_latinOrPunctuation));
+      case final Map<String, Object?> m:
+        m.forEach((k, v) => walk(v, k));
+      case final List<Object?> l:
+        for (final v in l) {
+          walk(v, key);
+        }
+    }
+  }
+
+  final files =
+      [
+        ...Directory('assets/content').listSync(),
+        ...Directory('lib/l10n').listSync(),
+        File('assets/styles/recipes.json'),
+      ].whereType<File>().where(
+        (f) => f.path.endsWith('.json') || f.path.endsWith('.arb'),
+      );
+  for (final f in files) {
+    walk(jsonDecode(f.readAsStringSync()), null);
+  }
+  return out;
 }

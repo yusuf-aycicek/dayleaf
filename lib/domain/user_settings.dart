@@ -63,6 +63,22 @@ class UserSettings {
     },
   ];
 
+  /// Switches the interface language and drops the word category of that
+  /// language, which its speakers are not offered. If that was the only
+  /// interest, motivation takes its place.
+  UserSettings withLanguage(String language) {
+    final kept = [
+      for (final id in categoryIds)
+        if (ContentCatalog.byId(id)?.shownTo(language) ?? false) id,
+    ];
+    return copyWith(
+      languageCode: language,
+      categoryIds: kept.isEmpty && categoryIds.isNotEmpty
+          ? [ContentCatalog.motivation.id]
+          : kept,
+    );
+  }
+
   UserSettings withLevel(String language, CefrLevel level) =>
       copyWith(levels: {...levels, language: level});
 

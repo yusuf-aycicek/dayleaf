@@ -57,6 +57,7 @@ final selector = ContentSelector(library);
 }
 
 void main() {
+  languageRules();
   const motivationOnly = UserSettings(categoryIds: ['motivation']);
 
   test('same day returns the same content and does not change state', () {
@@ -240,5 +241,37 @@ void main() {
       state: restored,
     );
     expect(b.map((p) => p.item.id), a.map((p) => p.item.id));
+  });
+}
+
+void languageRules() {
+  test('a word category is hidden from speakers of its own language', () {
+    expect(ContentCatalog.englishWords.shownTo('en'), isFalse);
+    expect(ContentCatalog.englishWords.shownTo('tr'), isTrue);
+    expect(ContentCatalog.motivation.shownTo('en'), isTrue);
+    final ids = ContentCatalog.visibleTo('de').map((c) => c.id);
+    expect(ids, isNot(contains('german_words')));
+    expect(ids, contains('english_words'));
+  });
+
+  test('switching language drops the hidden categories', () {
+    const s = UserSettings(categoryIds: ['english_words', 'motivation']);
+    expect(s.withLanguage('en').categoryIds, ['motivation']);
+    expect(s.withLanguage('tr').categoryIds, s.categoryIds);
+    const only = UserSettings(categoryIds: ['english_words']);
+    expect(only.withLanguage('en').categoryIds, ['motivation']);
+  });
+
+  test('the selector skips a hidden category still in the settings', () {
+    const both = UserSettings(categoryIds: ['english_words', 'motivation']);
+    final english = ContentSelector(library, language: 'en');
+    final (picks, _) = run(both, days: 10, sel: english);
+    expect(picks.map((p) => p.item.categoryId).toSet(), {'motivation'});
+    final (trPicks, _) = run(
+      both,
+      days: 10,
+      sel: ContentSelector(library, language: 'tr'),
+    );
+    expect(trPicks.map((p) => p.item.categoryId), contains('english_words'));
   });
 }

@@ -80,7 +80,7 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
       _Step.welcome => _WelcomePage(
         counter: counter,
         settings: settings,
-        onLanguage: (c) => _update((x) => x.copyWith(languageCode: c)),
+        onLanguage: (c) => _update((x) => x.withLanguage(c)),
         onStart: () => _go(1),
       ),
       _Step.interests => _StepPage(
@@ -358,12 +358,15 @@ class _WelcomePage extends StatelessWidget {
                         l10n.welcomeLanguage,
                         padding: const EdgeInsets.only(bottom: 10),
                       ),
-                      Row(
+                      // Two columns: eight language names do not fit in
+                      // one row at 360 dp.
+                      Wrap(
+                        spacing: 12,
+                        runSpacing: 10,
                         children: [
-                          for (final code in appLanguages) ...[
-                            if (code != appLanguages.first)
-                              const SizedBox(width: 14),
-                            Expanded(
+                          for (final code in appLanguages)
+                            SizedBox(
+                              width: (constraints.maxWidth - 44 - 12) / 2,
                               child: SelectableCard(
                                 multi: false,
                                 selected: language == code,
@@ -392,7 +395,6 @@ class _WelcomePage extends StatelessWidget {
                                 ),
                               ),
                             ),
-                          ],
                         ],
                       ),
                       const SizedBox(height: 22),
@@ -544,7 +546,7 @@ class _Interests extends ConsumerWidget {
       children: [
         for (final g in CategoryGroup.values) ...[
           GroupLabel(l10n.group(g)),
-          for (final c in ContentCatalog.categories)
+          for (final c in ContentCatalog.visibleTo(lang))
             if (c.group == g) ...[
               _InterestCard(
                 category: c,
