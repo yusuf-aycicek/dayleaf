@@ -76,6 +76,37 @@ void main() {
     });
   });
 
+  testWidgets('try another style: today only, kept, applied on demand', (
+    tester,
+  ) async {
+    await tester.runAsync(() async {
+      final settings = await store.loadSettings();
+      await store.saveSettings(
+        settings.copyWith(styleSurprise: false, styleName: 'riso_pink_blue'),
+      );
+      final s = service();
+      expect((await run(s)).outcome, ApplyOutcome.applied);
+      final before = (await s.todaysPick())!.styleName;
+      expect(before, 'riso_pink_blue');
+
+      final trial = await s.tryAnotherStyle();
+      expect(trial, isNot(before));
+      expect((await s.todaysPick())!.styleName, trial);
+      // Survives a reload of the stored progress (JSON round trip).
+      final entry = (await store.loadProgress()).entryFor(await s.today())!;
+      expect((entry.styleName, entry.trialStyle), (trial, true));
+      // The settings did not change.
+      expect((await store.loadSettings()).styleName, 'riso_pink_blue');
+      // The wallpaper set today is now out of date: applied again.
+      expect((await run(s)).outcome, ApplyOutcome.applied);
+      expect((await run(s)).outcome, ApplyOutcome.alreadyApplied);
+
+      // Tomorrow follows the settings again.
+      clock.value = DateTime(2026, 11, 7, 9);
+      expect((await s.todaysPick())!.styleName, 'riso_pink_blue');
+    });
+  });
+
   testWidgets('"both" draws the home and lock screens separately', (
     tester,
   ) async {

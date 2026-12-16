@@ -101,6 +101,10 @@
   "noContent": "Wähle in den Einstellungen mindestens ein Interesse.",
   "previewLabel": "Vorschau des heutigen Hintergrunds",
   "historyEmpty": "Hier erscheinen die Inhalte der vergangenen Tage.",
+  "historyEmptyTitle": "Noch keine Blätter",
+  "historySample": "Beispiel",
+  "tryAnotherStyle": "Anderen Stil probieren",
+  "tryAnotherStyleDone": "Nur für heute. Deine Stileinstellungen bleiben gleich.",
   "favoritesEmpty": "Tippe auf das Herz eines Hintergrunds, um ihn hier zu behalten.",
 
   "settingsLanguage": "Sprache",

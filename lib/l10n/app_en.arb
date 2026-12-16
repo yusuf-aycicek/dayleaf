@@ -104,6 +104,10 @@
   "noContent": "Choose at least one interest in Settings.",
   "previewLabel": "Preview of today's wallpaper",
   "historyEmpty": "Content from previous days will appear here.",
+  "historyEmptyTitle": "No leaves yet",
+  "historySample": "Sample",
+  "tryAnotherStyle": "Try another style",
+  "tryAnotherStyleDone": "Just for today. Your style settings stay the same.",
   "favoritesEmpty": "Tap the heart on a wallpaper to keep it here.",
 
   "settingsLanguage": "Language",

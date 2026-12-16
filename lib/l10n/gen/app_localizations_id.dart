@@ -317,6 +317,19 @@ class AppLocalizationsId extends AppLocalizations {
       'Konten dari hari-hari sebelumnya akan muncul di sini.';
 
   @override
+  String get historyEmptyTitle => 'Belum ada lembar';
+
+  @override
+  String get historySample => 'Contoh';
+
+  @override
+  String get tryAnotherStyle => 'Coba gaya lain';
+
+  @override
+  String get tryAnotherStyleDone =>
+      'Hanya untuk hari ini. Pengaturan gaya tidak berubah.';
+
+  @override
   String get favoritesEmpty =>
       'Ketuk ikon hati pada wallpaper untuk menyimpannya di sini.';
 

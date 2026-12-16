@@ -1,3 +1,5 @@
+import 'dart:math';
+
 import 'package:dayleaf/domain/style_selector.dart';
 import 'package:dayleaf/domain/user_settings.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -85,5 +87,53 @@ void main() {
       yesterday = today;
     }
     expect(seen, hasLength(choices.length));
+  });
+
+  test('a trial style holds for its day whatever the settings say', () {
+    const off = UserSettings(styleSurprise: false, styleName: 'riso_b');
+    String trial(UserSettings s, String? today) => StyleSelector.pick(
+      day: 3,
+      categoryId: 'english_words',
+      settings: s,
+      choices: choices,
+      today: today,
+      todayIsTrial: true,
+    )!;
+    expect(trial(off, 'term_a'), 'term_a');
+    expect(trial(const UserSettings(), 'riso_a'), 'riso_a');
+    // A trial style that no longer exists falls back to the settings.
+    expect(trial(off, 'removed'), 'riso_b');
+  });
+
+  test('another style: never the current one, another family first', () {
+    for (var seed = 0; seed < 40; seed++) {
+      final next = StyleSelector.another(
+        categoryId: 'english_words',
+        choices: choices,
+        current: 'dict_a',
+        random: Random(seed),
+      );
+      expect(next, isNot('dict_a'));
+      // term_a and term_b suit the category and are another family.
+      expect(next, anyOf('term_a', 'term_b'));
+    }
+    // Only one recipe in the family that suits: still a different one.
+    expect(
+      StyleSelector.another(
+        categoryId: 'software_tips',
+        choices: choices,
+        current: 'term_a',
+        random: Random(1),
+      ),
+      isNot('term_a'),
+    );
+    expect(
+      StyleSelector.another(
+        categoryId: 'x',
+        choices: const [StyleChoice('only', 'f', [])],
+        current: 'only',
+      ),
+      'only',
+    );
   });
 }

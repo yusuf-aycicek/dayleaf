@@ -101,6 +101,10 @@
   "noContent": "Scegli almeno un interesse nelle Impostazioni.",
   "previewLabel": "Anteprima dello sfondo di oggi",
   "historyEmpty": "Qui comparirà il contenuto dei giorni precedenti.",
+  "historyEmptyTitle": "Ancora nessun foglio",
+  "historySample": "Esempio",
+  "tryAnotherStyle": "Prova un altro stile",
+  "tryAnotherStyleDone": "Solo per oggi. Le tue impostazioni di stile restano uguali.",
   "favoritesEmpty": "Tocca il cuore di uno sfondo per tenerlo qui.",
 
   "settingsLanguage": "Lingua",

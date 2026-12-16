@@ -102,6 +102,10 @@
   "noContent": "Ayarlar'dan en az bir ilgi alanı seç.",
   "previewLabel": "Bugünün duvar kağıdının önizlemesi",
   "historyEmpty": "Önceki günlerin içerikleri burada görünecek.",
+  "historyEmptyTitle": "Henüz yaprak yok",
+  "historySample": "Örnek",
+  "tryAnotherStyle": "Başka stil dene",
+  "tryAnotherStyleDone": "Yalnızca bugün için. Stil ayarların aynı kalıyor.",
   "favoritesEmpty": "Bir içeriği burada saklamak için kalbe dokun.",
 
   "settingsLanguage": "Dil",

@@ -321,6 +321,19 @@ class AppLocalizationsDe extends AppLocalizations {
       'Hier erscheinen die Inhalte der vergangenen Tage.';
 
   @override
+  String get historyEmptyTitle => 'Noch keine Blätter';
+
+  @override
+  String get historySample => 'Beispiel';
+
+  @override
+  String get tryAnotherStyle => 'Anderen Stil probieren';
+
+  @override
+  String get tryAnotherStyleDone =>
+      'Nur für heute. Deine Stileinstellungen bleiben gleich.';
+
+  @override
   String get favoritesEmpty =>
       'Tippe auf das Herz eines Hintergrunds, um ihn hier zu behalten.';
 

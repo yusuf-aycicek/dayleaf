@@ -317,6 +317,19 @@ class AppLocalizationsEn extends AppLocalizations {
   String get historyEmpty => 'Content from previous days will appear here.';
 
   @override
+  String get historyEmptyTitle => 'No leaves yet';
+
+  @override
+  String get historySample => 'Sample';
+
+  @override
+  String get tryAnotherStyle => 'Try another style';
+
+  @override
+  String get tryAnotherStyleDone =>
+      'Just for today. Your style settings stay the same.';
+
+  @override
   String get favoritesEmpty => 'Tap the heart on a wallpaper to keep it here.';
 
   @override

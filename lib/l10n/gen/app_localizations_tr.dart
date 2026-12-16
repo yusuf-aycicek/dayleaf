@@ -317,6 +317,19 @@ class AppLocalizationsTr extends AppLocalizations {
   String get historyEmpty => 'Önceki günlerin içerikleri burada görünecek.';
 
   @override
+  String get historyEmptyTitle => 'Henüz yaprak yok';
+
+  @override
+  String get historySample => 'Örnek';
+
+  @override
+  String get tryAnotherStyle => 'Başka stil dene';
+
+  @override
+  String get tryAnotherStyleDone =>
+      'Yalnızca bugün için. Stil ayarların aynı kalıyor.';
+
+  @override
   String get favoritesEmpty => 'Bir içeriği burada saklamak için kalbe dokun.';
 
   @override

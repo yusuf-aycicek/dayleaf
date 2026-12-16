@@ -225,7 +225,26 @@ class DailyWallpaperService {
     choices: (await styles.load()).choices,
     today: progress.entryFor(day)?.styleName,
     yesterday: progress.entryFor(day - 1)?.styleName,
+    todayIsTrial: progress.entryFor(day)?.trialStyle ?? false,
   );
+
+  /// "Try another style": today's content in a different style, for today
+  /// only. The style settings do not change, so tomorrow follows them
+  /// again. Nothing is applied; returns the new style's name.
+  Future<String?> tryAnotherStyle() async {
+    final day = await today();
+    final settings = await store.loadSettings();
+    final progress = await store.loadProgress();
+    final entry = progress.entryFor(day);
+    if (entry == null) return null;
+    final next = StyleSelector.another(
+      categoryId: entry.categoryId,
+      choices: (await styles.load()).choices,
+      current: await _styleFor(day, entry.categoryId, settings, progress),
+    );
+    await store.saveProgress(progress.withTrialStyle(day, next));
+    return next;
+  }
 
   Future<(DailyPick, ProgressState)> _styled(
     DailyPick pick,

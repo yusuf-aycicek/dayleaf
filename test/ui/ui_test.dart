@@ -9,6 +9,7 @@ import 'package:dayleaf/data/content_repository.dart';
 import 'package:dayleaf/domain/user_settings.dart';
 import 'package:dayleaf/data/content_models.dart';
 import 'package:dayleaf/ui/design/components.dart';
+import 'package:dayleaf/ui/history/history_screen.dart';
 import 'package:dayleaf/ui/home/home_shell.dart';
 import 'package:dayleaf/ui/onboarding/onboarding_screen.dart';
 import 'package:dayleaf/ui/settings/about_screen.dart';
@@ -246,6 +247,20 @@ void main() {
         await settle(tester);
       });
 
+      testWidgets('the empty history shows a sample $name', (tester) async {
+        setUpPhone(tester);
+        await store.saveSettings(
+          const UserSettings(
+            onboardingComplete: true,
+            categoryIds: ['motivation'],
+          ),
+        );
+        await show(tester, const HistoryScreen());
+        expect(find.text('No leaves yet'), findsOneWidget);
+        expect(find.text('Sample'), findsOneWidget);
+        expect(find.byType(Image), findsOneWidget);
+      });
+
       testWidgets('today, history and favorites lay out $name', (tester) async {
         setUpPhone(tester);
         await store.saveSettings(
@@ -264,6 +279,13 @@ void main() {
         await reveal(tester, find.text('Favorite'));
         await tester.tap(find.text('Favorite'));
         await settle(tester);
+        final style = (await store.loadProgress()).history.last.styleName;
+        await reveal(tester, find.text('Try another style'));
+        await tester.tap(find.text('Try another style'));
+        await settle(tester);
+        expect(find.textContaining('Just for today'), findsOneWidget);
+        final trial = (await store.loadProgress()).history.last;
+        expect((trial.trialStyle, trial.styleName == style), (true, false));
         await tester.drag(find.byType(ListView), const Offset(0, -2000));
         await settle(tester);
 

@@ -28,6 +28,7 @@ class TodayScreen extends ConsumerStatefulWidget {
 class _TodayScreenState extends ConsumerState<TodayScreen> {
   bool _applying = false;
   bool _sharing = false;
+  bool _restyling = false;
 
   Future<void> _apply() async {
     final l10n = AppLocalizations.of(context);
@@ -48,6 +49,23 @@ class _TodayScreenState extends ConsumerState<TodayScreen> {
         ),
       ),
     );
+  }
+
+  /// Today in a different style, for today only (nothing is applied).
+  Future<void> _tryAnotherStyle() async {
+    final l10n = AppLocalizations.of(context);
+    final messenger = ScaffoldMessenger.of(context);
+    setState(() => _restyling = true);
+    try {
+      await ref.read(serviceProvider).tryAnotherStyle();
+      ref.invalidate(todayProvider);
+      await ref.read(todayProvider.future);
+    } finally {
+      if (mounted) setState(() => _restyling = false);
+    }
+    messenger
+      ..hideCurrentSnackBar()
+      ..showSnackBar(SnackBar(content: Text(l10n.tryAnotherStyleDone)));
   }
 
   Future<void> _share(DailyPick pick) async {
@@ -166,6 +184,12 @@ class _TodayScreenState extends ConsumerState<TodayScreen> {
                       ),
                     ),
                   ],
+                ),
+                const SizedBox(height: 12),
+                SecondaryButton(
+                  label: l10n.tryAnotherStyle,
+                  icon: Icons.style_rounded,
+                  onPressed: _restyling ? null : _tryAnotherStyle,
                 ),
                 if (pick.item is WordItem) ...[
                   const SizedBox(height: 12),

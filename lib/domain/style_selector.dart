@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import '../core/seeded_random.dart';
 import 'user_settings.dart';
 
@@ -27,8 +29,11 @@ abstract final class StyleSelector {
     required List<StyleChoice> choices,
     String? today,
     String? yesterday,
+    bool todayIsTrial = false,
   }) {
     if (choices.isEmpty) return null;
+    // "Try another style" holds for its day whatever the settings say.
+    if (todayIsTrial && choices.any((c) => c.name == today)) return today;
     if (!settings.styleSurprise) {
       return choices.any((c) => c.name == settings.styleName)
           ? settings.styleName
@@ -56,5 +61,37 @@ abstract final class StyleSelector {
       ];
     }
     return SeededRandom.of(['style', day, categoryId]).pick(pool).name;
+  }
+
+  /// "Try another style": a recipe other than [current], from any family,
+  /// preferring those that suit [categoryId] and a family other than
+  /// [current]'s so the change is visible.
+  static String? another({
+    required String categoryId,
+    required List<StyleChoice> choices,
+    required String? current,
+    math.Random? random,
+  }) {
+    final others = [
+      for (final c in choices)
+        if (c.name != current) c,
+    ];
+    if (others.isEmpty) return current;
+    String? familyOf(String? name) => [
+      for (final c in choices)
+        if (c.name == name) c.family,
+    ].firstOrNull;
+    final family = familyOf(current);
+    var pool = [
+      for (final c in others)
+        if (c.fits.contains(categoryId)) c,
+    ];
+    if (pool.isEmpty) pool = others;
+    final elsewhere = [
+      for (final c in pool)
+        if (c.family != family) c,
+    ];
+    if (elsewhere.isNotEmpty) pool = elsewhere;
+    return pool[(random ?? math.Random()).nextInt(pool.length)].name;
   }
 }

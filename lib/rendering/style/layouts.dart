@@ -535,17 +535,19 @@ class CalendarLayout extends StyleLayout {
     );
     // On a flat page the day number is the hero; on the hanging sheet it
     // leaves room for the binding.
+    // On the lock screen the band is short and the system shows the date
+    // already: a smaller number leaves the text most of the width.
     final flat = !bg.onSheet;
     final number = TextPiece.plain(
       u,
       '${c.labels.dayOfMonth}',
       display.copyWith(
-        size: flat ? 0.48 : 0.36,
+        size: c.compact ? 0.2 : (flat ? 0.48 : 0.36),
         weight: 800,
         color: p.accent,
         height: flat ? 0.88 : 0.92,
       ),
-      maxWidth: width * (flat ? 0.66 : 0.6),
+      maxWidth: width * (c.compact ? 0.3 : (flat ? 0.66 : 0.6)),
     );
     final side = width - number.width - u(0.05);
     final section = c.isWord

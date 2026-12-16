@@ -101,6 +101,10 @@
   "noContent": "Pilih minimal satu minat di Setelan.",
   "previewLabel": "Pratinjau wallpaper hari ini",
   "historyEmpty": "Konten dari hari-hari sebelumnya akan muncul di sini.",
+  "historyEmptyTitle": "Belum ada lembar",
+  "historySample": "Contoh",
+  "tryAnotherStyle": "Coba gaya lain",
+  "tryAnotherStyleDone": "Hanya untuk hari ini. Pengaturan gaya tidak berubah.",
   "favoritesEmpty": "Ketuk ikon hati pada wallpaper untuk menyimpannya di sini.",
 
   "settingsLanguage": "Bahasa",

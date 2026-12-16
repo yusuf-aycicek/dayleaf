@@ -321,6 +321,19 @@ class AppLocalizationsFr extends AppLocalizations {
   String get historyEmpty => 'Le contenu des jours précédents apparaîtra ici.';
 
   @override
+  String get historyEmptyTitle => 'Pas encore de feuilles';
+
+  @override
+  String get historySample => 'Exemple';
+
+  @override
+  String get tryAnotherStyle => 'Essayer un autre style';
+
+  @override
+  String get tryAnotherStyleDone =>
+      'Pour aujourd\'hui seulement. Vos réglages de style ne changent pas.';
+
+  @override
   String get favoritesEmpty =>
       'Touchez le cœur d\'un fond d\'écran pour le garder ici.';
 

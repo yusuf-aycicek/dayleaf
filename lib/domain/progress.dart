@@ -60,6 +60,15 @@ class ProgressState {
     ],
   );
 
+  /// "Try another style": [styleName] for [day] only, kept even when the
+  /// style settings would not choose it.
+  ProgressState withTrialStyle(int day, String? styleName) => copyWith(
+    history: [
+      for (final h in history)
+        h.day == day ? h.withStyle(styleName, trial: true) : h,
+    ],
+  );
+
   ProgressState toggleFavorite(String itemId) {
     final next = {...favorites};
     if (!next.remove(itemId)) next.add(itemId);
@@ -118,6 +127,7 @@ class HistoryEntry {
     required this.categoryId,
     this.isReview = false,
     this.styleName,
+    this.trialStyle = false,
   });
 
   final int day;
@@ -128,12 +138,18 @@ class HistoryEntry {
   /// "Surprise me" never repeats yesterday's.
   final String? styleName;
 
-  HistoryEntry withStyle(String? name) => HistoryEntry(
+  /// True when [styleName] was picked with "Try another style": it holds
+  /// for that day whatever the style settings say.
+  final bool trialStyle;
+
+  /// A trial style stays a trial while the name does not change.
+  HistoryEntry withStyle(String? name, {bool trial = false}) => HistoryEntry(
     day: day,
     itemId: itemId,
     categoryId: categoryId,
     isReview: isReview,
     styleName: name,
+    trialStyle: trial || (trialStyle && name == styleName),
   );
 
   /// True when the item came back because of "show again".
@@ -145,6 +161,7 @@ class HistoryEntry {
     'categoryId': categoryId,
     if (isReview) 'isReview': true,
     if (styleName != null) 'styleName': styleName,
+    if (trialStyle) 'trialStyle': true,
   };
 
   factory HistoryEntry.fromJson(Map<String, Object?> json) => HistoryEntry(
@@ -153,6 +170,7 @@ class HistoryEntry {
     categoryId: json['categoryId'] as String,
     isReview: json['isReview'] as bool? ?? false,
     styleName: json['styleName'] as String?,
+    trialStyle: json['trialStyle'] as bool? ?? false,
   );
 }
 

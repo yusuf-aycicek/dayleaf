@@ -5,10 +5,20 @@ import '../design/palette.dart';
 import '../theme.dart';
 
 class EmptyState extends StatelessWidget {
-  const EmptyState({super.key, required this.icon, required this.text});
+  const EmptyState({
+    super.key,
+    required this.icon,
+    required this.text,
+    this.title,
+    this.art,
+  });
 
   final IconData icon;
   final String text;
+  final String? title;
+
+  /// Shown instead of the icon (a sample picture).
+  final Widget? art;
 
   @override
   Widget build(BuildContext context) {
@@ -19,14 +29,27 @@ class EmptyState extends StatelessWidget {
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            InkBox(
-              color: DayleafPalette.yellow,
-              shadow: p.hardShadow,
-              radius: 16,
-              padding: const EdgeInsets.all(16),
-              child: Icon(icon, size: 36, color: DayleafPalette.onAccent),
-            ),
+            art ??
+                InkBox(
+                  color: DayleafPalette.yellow,
+                  shadow: p.hardShadow,
+                  radius: 16,
+                  padding: const EdgeInsets.all(16),
+                  child: Icon(icon, size: 36, color: DayleafPalette.onAccent),
+                ),
             const SizedBox(height: 18),
+            if (title != null) ...[
+              Text(
+                title!,
+                textAlign: TextAlign.center,
+                style: AppType.sansStyle(
+                  20,
+                  FontWeight.w800,
+                  height: 1.2,
+                ).copyWith(color: p.ink),
+              ),
+              const SizedBox(height: 8),
+            ],
             Text(
               text,
               textAlign: TextAlign.center,

@@ -101,6 +101,10 @@
   "noContent": "Choisissez au moins un centre d'intérêt dans les Réglages.",
   "previewLabel": "Aperçu du fond d'écran du jour",
   "historyEmpty": "Le contenu des jours précédents apparaîtra ici.",
+  "historyEmptyTitle": "Pas encore de feuilles",
+  "historySample": "Exemple",
+  "tryAnotherStyle": "Essayer un autre style",
+  "tryAnotherStyleDone": "Pour aujourd'hui seulement. Vos réglages de style ne changent pas.",
   "favoritesEmpty": "Touchez le cœur d'un fond d'écran pour le garder ici.",
 
   "settingsLanguage": "Langue",

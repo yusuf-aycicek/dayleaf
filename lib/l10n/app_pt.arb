@@ -101,6 +101,10 @@
   "noContent": "Escolha pelo menos um interesse nas Configurações.",
   "previewLabel": "Prévia do papel de parede de hoje",
   "historyEmpty": "O conteúdo dos dias anteriores vai aparecer aqui.",
+  "historyEmptyTitle": "Ainda não há folhas",
+  "historySample": "Exemplo",
+  "tryAnotherStyle": "Experimentar outro estilo",
+  "tryAnotherStyleDone": "Só por hoje. Suas configurações de estilo continuam iguais.",
   "favoritesEmpty": "Toque no coração de um papel de parede para guardá-lo aqui.",
 
   "settingsLanguage": "Idioma",

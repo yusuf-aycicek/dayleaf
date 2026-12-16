@@ -319,6 +319,19 @@ class AppLocalizationsPt extends AppLocalizations {
       'O conteúdo dos dias anteriores vai aparecer aqui.';
 
   @override
+  String get historyEmptyTitle => 'Ainda não há folhas';
+
+  @override
+  String get historySample => 'Exemplo';
+
+  @override
+  String get tryAnotherStyle => 'Experimentar outro estilo';
+
+  @override
+  String get tryAnotherStyleDone =>
+      'Só por hoje. Suas configurações de estilo continuam iguais.';
+
+  @override
   String get favoritesEmpty =>
       'Toque no coração de um papel de parede para guardá-lo aqui.';
 

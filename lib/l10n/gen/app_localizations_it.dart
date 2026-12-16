@@ -320,6 +320,19 @@ class AppLocalizationsIt extends AppLocalizations {
       'Qui comparirà il contenuto dei giorni precedenti.';
 
   @override
+  String get historyEmptyTitle => 'Ancora nessun foglio';
+
+  @override
+  String get historySample => 'Esempio';
+
+  @override
+  String get tryAnotherStyle => 'Prova un altro stile';
+
+  @override
+  String get tryAnotherStyleDone =>
+      'Solo per oggi. Le tue impostazioni di stile restano uguali.';
+
+  @override
   String get favoritesEmpty => 'Tocca il cuore di uno sfondo per tenerlo qui.';
 
   @override

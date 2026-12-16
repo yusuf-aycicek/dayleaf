@@ -101,6 +101,10 @@
   "noContent": "Elige al menos un interés en Ajustes.",
   "previewLabel": "Vista previa del fondo de hoy",
   "historyEmpty": "Aquí aparecerá el contenido de los días anteriores.",
+  "historyEmptyTitle": "Aún no hay hojas",
+  "historySample": "Ejemplo",
+  "tryAnotherStyle": "Probar otro estilo",
+  "tryAnotherStyleDone": "Solo por hoy. Tus ajustes de estilo no cambian.",
   "favoritesEmpty": "Toca el corazón de un fondo para guardarlo aquí.",
 
   "settingsLanguage": "Idioma",

@@ -680,6 +680,30 @@ abstract class AppLocalizations {
   /// **'Content from previous days will appear here.'**
   String get historyEmpty;
 
+  /// No description provided for @historyEmptyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No leaves yet'**
+  String get historyEmptyTitle;
+
+  /// No description provided for @historySample.
+  ///
+  /// In en, this message translates to:
+  /// **'Sample'**
+  String get historySample;
+
+  /// No description provided for @tryAnotherStyle.
+  ///
+  /// In en, this message translates to:
+  /// **'Try another style'**
+  String get tryAnotherStyle;
+
+  /// No description provided for @tryAnotherStyleDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Just for today. Your style settings stay the same.'**
+  String get tryAnotherStyleDone;
+
   /// No description provided for @favoritesEmpty.
   ///
   /// In en, this message translates to:
