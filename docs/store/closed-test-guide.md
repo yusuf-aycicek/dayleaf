@@ -11,7 +11,7 @@ testçilerin katılması ve 12 kişi / 14 gün kuralının takibi.
 ## 0. Hazırlık
 
 - İmzalı AAB: `build/app/outputs/bundle/release/app-release.aab`
-  (`flutter build appbundle --release`; imzalama için `android/key.properties`
+  (`flutter build appbundle --release --split-debug-info=build/debug-symbols`; imzalama için `android/key.properties`
   gerekir, bkz. `docs/guides.tr.md`). Debug anahtarıyla imzalı bir AAB Play'e
   yüklenemez.
 - "Uygulama içeriği" formları: [play-console-answers.md](play-console-answers.md).

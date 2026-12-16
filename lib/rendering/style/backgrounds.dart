@@ -93,6 +93,9 @@ List<Color> paintGrain(
       points,
       Paint()
         ..color = color.withValues(alpha: alpha)
+        // Specks are 1-2 px at 5% alpha: anti-aliasing them is invisible
+        // but makes the grain the slowest part of the whole wallpaper.
+        ..isAntiAlias = false
         ..strokeWidth = dot
         ..strokeCap = StrokeCap.square,
     );

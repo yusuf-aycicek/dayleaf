@@ -166,9 +166,14 @@ anahtarı iyi saklayın.
 
    ```bash
    export TEMP='C:\dev\tmp' TMP='C:\dev\tmp'
-   flutter build appbundle --release
+   flutter build appbundle --release --split-debug-info=build/debug-symbols
    # çıktı: build/app/outputs/bundle/release/app-release.aab
    ```
+
+   `--split-debug-info` Dart hata ayıklama bilgisini uygulamadan çıkarır
+   (indirme boyutu yaklaşık 0,4 MB küçülür). `build/debug-symbols` klasörü bu
+   sürümün yığın izlerini okumak için gerekir: sürümle birlikte saklayın
+   (`flutter symbolize`). Repoya girmez.
 
 4. İmzayı ve izinleri kontrol edin:
 

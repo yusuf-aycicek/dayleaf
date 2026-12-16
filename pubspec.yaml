@@ -35,6 +35,9 @@ flutter:
 
   # Fonts are bundled (SIL Open Font License, see assets/fonts/OFL-*.txt).
   # Nothing is downloaded at runtime.
+  # Built by tools/fonts/subset_fonts.py from the originals in tools/fonts/src
+  # (only the characters the app shows). Rerun it after adding a font or
+  # characters outside Latin; test/rendering/fonts_test.dart checks coverage.
   fonts:
     - family: Manrope
       fonts:
