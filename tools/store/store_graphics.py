@@ -4,7 +4,7 @@ Usage (from the repository root, Pillow installed):
 
     python tools/store/store_graphics.py <screens-dir>
 
-<screens-dir> holds en/ and tr/ folders with emulator screenshots
+<screens-dir> holds one folder per language (en, tr, es, de, fr, pt, it, id) with emulator screenshots
 (1080x2400): welcome.png, interests.png, styles.png, today.png, plus
 home.png and lock.png in en/ (the launcher and lock screen look the same in
 both languages). The wallpapers come from docs/store/wallpapers/<language>/,
@@ -24,7 +24,7 @@ from pathlib import Path
 from PIL import Image, ImageChops, ImageDraw, ImageFont
 
 ROOT = Path(__file__).resolve().parents[2]
-FONTS = ROOT / 'assets' / 'fonts'
+FONTS = ROOT / 'tools' / 'fonts' / 'src'  # full fonts (assets/fonts are subset)
 WALLPAPERS = ROOT / 'docs' / 'store' / 'wallpapers'
 OUT = ROOT / 'docs' / 'store'
 
@@ -57,6 +57,66 @@ TEXT = {
         'welcome': ('İnternet yok, takip yok', 'Reklam yok, hesap yok. Her şey telefonunda kalır.'),
         'screens': ('Kilit ekranı ve ana ekran', 'Yazı saatin ve simgelerin üstüne gelmez.'),
         'surprise': ('Her gün sürpriz', 'Sevdiğin ailelerden her sabah farklı bir stil.'),
+    },
+    'es': {
+        'slogan': 'Una hoja nueva en tu pantalla cada día.',
+        'today': ('Una palabra nueva cada día', 'Con su significado y un ejemplo, a tu nivel.'),
+        'styles': ('50 estilos distintos', 'En 10 familias. Elige uno o déjate sorprender.'),
+        'interests': ('20 intereses', 'Idiomas, software, cultura e ideas.'),
+        'welcome': ('Sin internet, sin rastreo', 'Sin anuncios ni cuenta. Todo se queda en tu teléfono.'),
+        'screens': ('Pantalla de bloqueo y de inicio', 'El texto no tapa el reloj ni los iconos.'),
+        'surprise': ('Una sorpresa cada día', 'Cada mañana un estilo distinto de tus familias favoritas.'),
+        'tagline': '50 ESTILOS · 20 INTERESES · SIN CONEXIÓN',
+    },
+    'de': {
+        'slogan': 'Jeden Tag ein neues Blatt auf deinem Bildschirm.',
+        'today': ('Jeden Tag ein neues Wort', 'Mit Bedeutung und Beispielsatz, passend zu deinem Niveau.'),
+        'styles': ('50 verschiedene Stile', 'In 10 Familien. Wähle einen oder lass dich überraschen.'),
+        'interests': ('20 Interessen', 'Sprachen, Software, Wissen und Ideen.'),
+        'welcome': ('Kein Internet, kein Tracking', 'Keine Werbung, kein Konto. Alles bleibt auf deinem Handy.'),
+        'screens': ('Sperr- und Startbildschirm', 'Der Text verdeckt weder Uhr noch Symbole.'),
+        'surprise': ('Jeden Tag eine Überraschung', 'Jeden Morgen ein anderer Stil aus deinen Lieblingsfamilien.'),
+        'tagline': '50 STILE · 20 INTERESSEN · OFFLINE',
+    },
+    'fr': {
+        'slogan': 'Une nouvelle feuille sur votre écran chaque jour.',
+        'today': ('Un nouveau mot chaque jour', 'Avec sa définition et un exemple, à votre niveau.'),
+        'styles': ('50 styles différents', 'En 10 familles. Choisissez-en un ou laissez-vous surprendre.'),
+        'interests': ("20 centres d'intérêt", 'Langues, logiciel, culture et idées.'),
+        'welcome': ('Ni internet, ni pistage', 'Ni pub, ni compte. Tout reste sur votre téléphone.'),
+        'screens': ("Écran de verrouillage et d'accueil", "Le texte évite l'horloge et les icônes."),
+        'surprise': ('Une surprise chaque jour', 'Chaque matin, un style différent parmi vos familles préférées.'),
+        'tagline': '50 STYLES · 20 THÈMES · HORS LIGNE',
+    },
+    'pt': {
+        'slogan': 'Uma folha nova na sua tela todo dia.',
+        'today': ('Uma palavra nova por dia', 'Com significado e exemplo, no seu nível.'),
+        'styles': ('50 estilos diferentes', 'Em 10 famílias. Escolha um ou deixe surpreender.'),
+        'interests': ('20 interesses', 'Idiomas, software, conhecimento e ideias.'),
+        'welcome': ('Sem internet, sem rastreamento', 'Sem anúncios, sem conta. Tudo fica no seu celular.'),
+        'screens': ('Tela de bloqueio e tela inicial', 'O texto não cobre o relógio nem os ícones.'),
+        'surprise': ('Uma surpresa todo dia', 'A cada manhã um estilo diferente das famílias que você gosta.'),
+        'tagline': '50 ESTILOS · 20 INTERESSES · OFFLINE',
+    },
+    'it': {
+        'slogan': 'Un foglio nuovo sul tuo schermo ogni giorno.',
+        'today': ('Una parola nuova ogni giorno', 'Con significato ed esempio, al tuo livello.'),
+        'styles': ('50 stili diversi', 'In 10 famiglie. Scegline uno o lasciati sorprendere.'),
+        'interests': ('20 interessi', 'Lingue, software, cultura e idee.'),
+        'welcome': ('Niente internet, niente tracciamento', 'Niente pubblicità né account. Tutto resta sul telefono.'),
+        'screens': ('Schermata di blocco e home', "Il testo non copre l'orologio né le icone."),
+        'surprise': ('Una sorpresa ogni giorno', 'Ogni mattina uno stile diverso dalle tue famiglie preferite.'),
+        'tagline': '50 STILI · 20 INTERESSI · OFFLINE',
+    },
+    'id': {
+        'slogan': 'Lembar baru di layarmu setiap hari.',
+        'today': ('Kata baru setiap hari', 'Lengkap dengan arti dan contoh, sesuai tingkatmu.'),
+        'styles': ('50 gaya berbeda', 'Dalam 10 kelompok. Pilih satu atau biarkan jadi kejutan.'),
+        'interests': ('20 minat', 'Bahasa, perangkat lunak, pengetahuan, dan gagasan.'),
+        'welcome': ('Tanpa internet, tanpa pelacakan', 'Tanpa iklan, tanpa akun. Semua tetap di ponselmu.'),
+        'screens': ('Layar kunci dan layar utama', 'Teks tidak menutupi jam dan ikon.'),
+        'surprise': ('Kejutan setiap hari', 'Setiap pagi gaya berbeda dari kelompok yang kamu suka.'),
+        'tagline': '50 GAYA · 20 MINAT · OFFLINE',
     },
 }
 
@@ -229,8 +289,9 @@ def feature(lang):
     fs = sans(34, 500)
     for i, line in enumerate(wrap(d, TEXT[lang]['slogan'], fs, 430)):
         d.text((60, 268 + i * 44), line, font=fs, fill=INK)
-    d.text((60, 400), '50 STYLES · 20 INTERESTS · OFFLINE' if lang == 'en'
-           else '50 STİL · 20 İLGİ ALANI · ÇEVRİMDIŞI', font=mono(17, 700), fill=INK_SOFT)
+    tagline = {'en': '50 STYLES · 20 INTERESTS · OFFLINE',
+               'tr': '50 STİL · 20 İLGİ ALANI · ÇEVRİMDIŞI'}.get(lang) or TEXT[lang]['tagline']
+    d.text((60, 400), tagline, font=mono(17, 700), fill=INK_SOFT)
     for name, angle, x, y in [('riso_pink_blue', 8, 530, 80), ('terminal_amber', -2, 680, 46),
                               ('calendar_classic', -9, 830, 86)]:
         p = rotated(phone(Image.open(WALLPAPERS / lang / f'{name}.png'), 160, 18, 4, 7), angle)
@@ -240,7 +301,7 @@ def feature(lang):
 
 def main(screens):
     screens = Path(screens)
-    for lang in ['en', 'tr']:
+    for lang in TEXT:
         out = OUT / 'screenshots' / lang
         out.mkdir(parents=True, exist_ok=True)
         src = screens / lang

@@ -187,16 +187,16 @@ class AppLocalizationsEs extends AppLocalizations {
   String get genderNeuter => 'neutro';
 
   @override
-  String get wordLanguageEn => 'Inglés';
+  String get wordLanguageEn => 'inglés';
 
   @override
-  String get wordLanguageDe => 'Alemán';
+  String get wordLanguageDe => 'alemán';
 
   @override
-  String get wordLanguageEs => 'Español';
+  String get wordLanguageEs => 'español';
 
   @override
-  String get wordLanguageFr => 'Francés';
+  String get wordLanguageFr => 'francés';
 
   @override
   String get levelA1 => 'Principiante';
@@ -552,7 +552,13 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String continueSelected(int count) {
-    return 'Continuar · $count elegidos';
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count elegidos',
+      one: '1 elegido',
+    );
+    return 'Continuar · $_temp0';
   }
 
   @override

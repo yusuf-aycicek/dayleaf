@@ -141,7 +141,7 @@ void main() {
     });
   }
 
-  for (final language in ['en', 'tr']) {
+  for (final language in appLanguages) {
     for (final MapEntry(key: name, value: category) in storeSamples.entries) {
       testWidgets('store wallpaper $language $name', (tester) async {
         final recipe = book.byName(name)!;
