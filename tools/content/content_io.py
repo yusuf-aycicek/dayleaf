@@ -3,6 +3,7 @@ translations into them.
 
     python tools/content/content_io.py merge <category> <file.tsv>
     python tools/content/content_io.py dump <category> [lang ...]
+    python tools/content/content_io.py add <category> <file.txt>
     python tools/content/content_io.py format
 
 merge: <file.tsv> has a header line `id<TAB>lang<TAB>field...` and one line
@@ -12,6 +13,13 @@ words; text and detail otherwise). Existing values are overwritten.
 
 dump: prints the items of a category, one per line, with the English (or
 the word's own language) source of each localized field, for translating.
+
+add: appends new items. <file.txt> holds one block per item: a line
+`@<TAB>id[<TAB>key=value...]` (scalars such as level, word, pos, term),
+then one line per language `lang<TAB>field<TAB>field` with the category's
+localized fields (meaning and example for words, text and detail
+otherwise). `-` leaves a field out in that language. For words, put the
+word's own language first so its example leads.
 
 format: rewrites every content file in the house layout (stable key and
 language order, one localized field per line).
@@ -96,6 +104,40 @@ def merge(category, tsv):
     print(f'{category}: merged {count} rows')
 
 
+def add(category, path):
+    data = load(category)
+    ids = {it['id'] for it in data['items']}
+    fields = ('meaning', 'example') if data['kind'] == 'word' else ('text', 'detail')
+    new = []
+    item = None
+    for n, line in enumerate(Path(path).read_text(encoding='utf-8').splitlines(), 1):
+        if not line.strip():
+            continue
+        cells = [c.strip() for c in line.split('\t')]
+        if cells[0] == '@':
+            item = {'id': cells[1]}
+            assert item['id'] not in ids, f'line {n}: duplicate id {item["id"]}'
+            ids.add(item['id'])
+            for kv in cells[2:]:
+                k, v = kv.split('=', 1)
+                assert k in SCALARS, f'line {n}: unknown key {k}'
+                item[k] = v
+            for f in fields:
+                item[f] = {}
+            new.append(item)
+            continue
+        assert item is not None, f'line {n}: text before the first @ line'
+        assert cells[0] in LANGS, f'line {n}: unknown language {cells[0]}'
+        assert len(cells) == 1 + len(fields), f'line {n}: {len(cells)} cells: {line[:80]}'
+        for f, text in zip(fields, cells[1:]):
+            assert text, f'line {n}: empty {f}'
+            if text != '-':
+                item[f][cells[0]] = text
+    data['items'].extend(new)
+    save(category, data)
+    print(f'{category}: added {len(new)} items, now {len(data["items"])}')
+
+
 def dump(category, langs):
     data = load(category)
     for it in data['items']:
@@ -118,6 +160,8 @@ if __name__ == '__main__':
     cmd = sys.argv[1]
     if cmd == 'merge':
         merge(sys.argv[2], sys.argv[3])
+    elif cmd == 'add':
+        add(sys.argv[2], sys.argv[3])
     elif cmd == 'dump':
         dump(sys.argv[2], sys.argv[3:])
     elif cmd == 'format':
