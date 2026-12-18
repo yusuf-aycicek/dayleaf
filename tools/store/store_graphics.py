@@ -5,10 +5,11 @@ Usage (from the repository root, Pillow installed):
     python tools/store/store_graphics.py <screens-dir>
 
 <screens-dir> holds one folder per language (en, tr, es, de, fr, pt, it, id) with emulator screenshots
-(1080x2400): welcome.png, interests.png, styles.png, today.png, plus
-home.png and lock.png in en/ (the launcher and lock screen look the same in
-both languages). The wallpapers come from docs/store/wallpapers/<language>/,
-rendered by `flutter test --tags golden --update-goldens`.
+(1080x2400): welcome.png, interests.png, styles.png, today.png, home.png and
+lock.png, each with that language's app and wallpaper. Take them with SystemUI
+demo mode on (clock 12:00, full battery and signal, no notification icons).
+The wallpapers come from docs/store/wallpapers/<language>/, rendered by
+`flutter test --tags golden --update-goldens`.
 
 The phone screenshots are 1080x1920 (9:16): Google Play allows a long side
 of at most twice the short side. Every phone is shown whole (asserted); only
@@ -310,7 +311,7 @@ def main(screens):
             ('2-styles', screen_promo(lang, 'styles', src / 'styles.png')),
             ('3-interests', screen_promo(lang, 'interests', src / 'interests.png')),
             ('4-private', screen_promo(lang, 'welcome', src / 'welcome.png')),
-            ('5-screens', pair_promo(lang, 'screens', [screens / 'en' / 'lock.png', screens / 'en' / 'home.png'])),
+            ('5-screens', pair_promo(lang, 'screens', [src / 'lock.png', src / 'home.png'])),
             ('6-surprise', fan_promo(lang, 'surprise', [
                 ('bauhaus_classic', 6, 90), ('notebook_lined', -1, 0), ('waves_sunset', -7, 100)])),
         ]
