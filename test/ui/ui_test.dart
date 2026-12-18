@@ -125,6 +125,34 @@ void main() {
     expect(find.text('Source code on GitHub'), findsOneWidget);
   });
 
+  testWidgets('settings: English level and the meaning language', (
+    tester,
+  ) async {
+    phone(tester);
+    await store.saveSettings(
+      const UserSettings(
+        languageCode: 'en',
+        onboardingComplete: true,
+        categoryIds: ['english_words'],
+      ),
+    );
+    await show(tester, const SettingsScreen());
+    // An English interface still offers the English level.
+    expect(find.text('English level'), findsOneWidget);
+    expect(find.text('Meaning language'), findsOneWidget);
+    await tester.tap(find.text('Meaning language'));
+    await settle(tester);
+    await tester.scrollUntilVisible(
+      find.text('Türkçe'),
+      100,
+      scrollable: find.byType(Scrollable).last,
+    );
+    await tester.tap(find.text('Türkçe'));
+    await settle(tester);
+    expect((await store.loadSettings()).meaningLanguageCode, 'tr');
+    expect(find.text('Türkçe'), findsOneWidget);
+  });
+
   // Overflow ("RenderFlex overflowed") is reported as a test failure, so
   // these only need to visit the screens at a large system font size, at
   // 360 dp and in both themes.
@@ -156,17 +184,24 @@ void main() {
         await tester.tap(find.byType(PrimaryButton));
         await settle(tester);
 
-        // Interests: picking a word category shows its level picker. An
-        // English speaker is not offered the English word category.
-        expect(find.text('English word'), findsNothing);
-        await reveal(tester, find.text('German word'));
-        await tester.tap(find.text('German word'));
+        // Interests: an English speaker is offered "English word" too.
+        // Picking it shows its level picker and the meaning language.
+        expect(find.text('Meaning language · English'), findsNothing);
+        await reveal(tester, find.text('English word'));
+        await tester.tap(find.text('English word'));
         await settle(tester);
         expect(find.text('C1'), findsOneWidget);
         await reveal(tester, find.text('B2'));
         await tester.tap(find.text('B2'));
         await settle(tester);
-        expect((await store.loadSettings()).levelFor('de'), CefrLevel.b2);
+        expect((await store.loadSettings()).levelFor('en'), CefrLevel.b2);
+        // Meanings follow the interface until another language is picked.
+        await reveal(tester, find.text('Meaning language · English'));
+        await reveal(tester, find.text('TR'));
+        await tester.tap(find.text('TR'));
+        await settle(tester);
+        expect(find.text('Meaning language · Türkçe'), findsOneWidget);
+        expect((await store.loadSettings()).meaningLanguageCode, 'tr');
         expect(find.text('Continue · 1 selected'), findsOneWidget);
 
         Future<void> next() async {

@@ -336,6 +336,13 @@ class AppLocalizationsTr extends AppLocalizations {
   String get settingsLanguage => 'Dil';
 
   @override
+  String get meaningLanguage => 'Anlam dili';
+
+  @override
+  String get meaningLanguageHint =>
+      'Anlamlar ve çeviriler bu dilde gösterilir.';
+
+  @override
   String get settingsInterests => 'İlgi alanları';
 
   @override

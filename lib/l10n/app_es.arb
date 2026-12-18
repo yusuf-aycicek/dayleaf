@@ -108,6 +108,8 @@
   "favoritesEmpty": "Toca el corazón de un fondo para guardarlo aquí.",
 
   "settingsLanguage": "Idioma",
+  "meaningLanguage": "Idioma de los significados",
+  "meaningLanguageHint": "Los significados y las traducciones se muestran en este idioma.",
   "settingsInterests": "Intereses",
   "settingsLevel": "Nivel de {language}",
   "settingsTarget": "Aplicar en",

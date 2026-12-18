@@ -336,6 +336,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get settingsLanguage => 'Language';
 
   @override
+  String get meaningLanguage => 'Meaning language';
+
+  @override
+  String get meaningLanguageHint =>
+      'Meanings and translations appear in this language.';
+
+  @override
   String get settingsInterests => 'Interests';
 
   @override

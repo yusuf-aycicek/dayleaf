@@ -108,6 +108,8 @@
   "favoritesEmpty": "Ketuk ikon hati pada wallpaper untuk menyimpannya di sini.",
 
   "settingsLanguage": "Bahasa",
+  "meaningLanguage": "Bahasa arti",
+  "meaningLanguageHint": "Arti dan terjemahan ditampilkan dalam bahasa ini.",
   "settingsInterests": "Minat",
   "settingsLevel": "Tingkat {language}",
   "settingsTarget": "Pasang di",

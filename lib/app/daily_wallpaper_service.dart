@@ -84,6 +84,13 @@ class DailyWallpaperService {
     return supported.contains(code) ? code : 'en';
   }
 
+  /// Language of word meanings: the user's choice, else the interface
+  /// language.
+  String meaningLanguageFor(UserSettings settings) {
+    final code = settings.meaningLanguageFor(languageFor(settings));
+    return appLanguages.contains(code) ? code : languageFor(settings);
+  }
+
   /// Makes sure today's wallpaper is set. Cheap when it already is: the
   /// check uses only stored settings and progress, without loading content
   /// or rendering, so the periodic job exits in milliseconds.
@@ -139,10 +146,8 @@ class DailyWallpaperService {
 
     try {
       final library = await content.load();
-      final (unstyled, picked) = ContentSelector(
-        library,
-        language: language,
-      ).pickForDay(day, settings, progress);
+      final (unstyled, picked) = ContentSelector(library)
+          .pickForDay(day, settings, progress);
       progress = picked;
       if (unstyled == null) {
         await store.saveProgress(progress);
@@ -198,10 +203,8 @@ class DailyWallpaperService {
   Future<DailyPick?> todaysPick() async {
     final settings = await store.loadSettings();
     final library = await content.load();
-    final (unstyled, picked) = ContentSelector(
-      library,
-      language: languageFor(settings),
-    ).pickForDay(await today(), settings, await store.loadProgress());
+    final (unstyled, picked) = ContentSelector(library)
+        .pickForDay(await today(), settings, await store.loadProgress());
     if (unstyled == null) {
       await store.saveProgress(picked);
       return null;
@@ -275,7 +278,12 @@ class DailyWallpaperService {
             const ProgressState(),
           ),
         )!;
-    final content = wallpaperContentFor(pick.item, l10n: l10n, day: pick.day);
+    final content = wallpaperContentFor(
+      pick.item,
+      l10n: l10n,
+      day: pick.day,
+      meaningLanguage: meaningLanguageFor(settings),
+    );
     return WallpaperRenderer.render(
       content: screen == .lock ? content.forLock() : content,
       recipe: recipe,
@@ -324,7 +332,9 @@ class DailyWallpaperService {
     String? styleName,
     UserSettings s,
     String language,
-  ) => '$itemId|$styleName|${s.target.name}|$language|r3';
+  ) =>
+      '$itemId|$styleName|${s.target.name}|$language|'
+      '${s.meaningLanguageFor(language)}|r3';
 
   /// The screens to draw for [target], home first.
   static List<WallpaperScreen> screensFor(WallpaperTarget target) =>

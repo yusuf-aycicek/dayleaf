@@ -539,6 +539,7 @@ class _Interests extends ConsumerWidget {
     final l10n = AppLocalizations.of(context);
     final library = ref.watch(contentLibraryProvider).value;
     final lang = Localizations.localeOf(context).languageCode;
+    final meaningLang = settings.meaningLanguageFor(lang);
     // One level picker per language, under its first selected category.
     final levelShownFor = <String>{};
     return Column(
@@ -546,11 +547,11 @@ class _Interests extends ConsumerWidget {
       children: [
         for (final g in CategoryGroup.values) ...[
           GroupLabel(l10n.group(g)),
-          for (final c in ContentCatalog.visibleTo(lang))
+          for (final c in ContentCatalog.categories)
             if (c.group == g) ...[
               _InterestCard(
                 category: c,
-                example: _example(library, c.id, lang),
+                example: _example(library, c.id, lang, meaningLang),
                 selected: settings.categoryIds.contains(c.id),
                 onTap: () => onChanged(
                   (x) => x.copyWith(
@@ -572,16 +573,31 @@ class _Interests extends ConsumerWidget {
                   ),
                 ),
             ],
+          // With a word category selected, the language of its meanings.
+          if (g == CategoryGroup.languages && settings.hasWordCategory)
+            Padding(
+              padding: const EdgeInsets.fromLTRB(6, 0, 6, 14),
+              child: _MeaningLanguagePicker(
+                language: meaningLang,
+                onSelected: (code) =>
+                    onChanged((x) => x.copyWith(meaningLanguageCode: code)),
+              ),
+            ),
         ],
       ],
     );
   }
 
-  static String? _example(ContentLibrary? library, String id, String lang) {
+  static String? _example(
+    ContentLibrary? library,
+    String id,
+    String lang,
+    String meaningLang,
+  ) {
     final item = library?.itemsOf(id).firstOrNull;
     return switch (item) {
       WordItem(:final headword, :final meaning) =>
-        '$headword — ${meaning.resolve(lang)}',
+        '$headword — ${meaning.resolve(meaningLang)}',
       TermItem(:final term) => term,
       TextItem(:final text) => text.resolve(lang),
       _ => null,
@@ -682,6 +698,48 @@ class _LevelPicker extends StatelessWidget {
           selected: level,
           label: (l) => l.code,
           semanticLabel: (l) => '${l.code} · ${l10n.level(l)}',
+          onSelected: onSelected,
+        ),
+      ],
+    );
+  }
+}
+
+/// The language of word meanings, as eight language codes.
+class _MeaningLanguagePicker extends StatelessWidget {
+  const _MeaningLanguagePicker({
+    required this.language,
+    required this.onSelected,
+  });
+
+  final String language;
+  final ValueChanged<String> onSelected;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    final p = DayleafPalette.of(context);
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Text(
+          '${l10n.meaningLanguage} · ${languageName(language)}',
+          style: AppType.sansStyle(13, FontWeight.w600).copyWith(color: p.ink),
+        ),
+        const SizedBox(height: 2),
+        Text(
+          l10n.meaningLanguageHint,
+          style: AppType.sansStyle(
+            12,
+            FontWeight.w400,
+          ).copyWith(color: p.inkSoft),
+        ),
+        const SizedBox(height: 6),
+        SegmentedChoice<String>(
+          values: appLanguages,
+          selected: language,
+          label: (c) => c.toUpperCase(),
+          semanticLabel: languageName,
           onSelected: onSelected,
         ),
       ],

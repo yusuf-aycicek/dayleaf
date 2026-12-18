@@ -108,6 +108,8 @@
   "favoritesEmpty": "Touchez le cœur d'un fond d'écran pour le garder ici.",
 
   "settingsLanguage": "Langue",
+  "meaningLanguage": "Langue des définitions",
+  "meaningLanguageHint": "Les définitions et les traductions s'affichent dans cette langue.",
   "settingsInterests": "Centres d'intérêt",
   "settingsLevel": "Niveau en {language}",
   "settingsTarget": "Appliquer sur",

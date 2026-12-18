@@ -46,7 +46,7 @@ class WallpaperLabels {
 ///
 /// Word: [title] the word (with its article), [subtitle] the meaning,
 /// [body] the example in the word's language and [footnote] its
-/// translation (null when the interface uses the word's language).
+/// translation (null when the meaning language is the word's language).
 /// Term: [title] the term and [body] what it means. Other categories:
 /// [title] the text and [body] the detail.
 class WallpaperContent {

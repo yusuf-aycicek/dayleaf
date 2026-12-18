@@ -248,16 +248,21 @@ CategoryValidation validateCategory(
             '"level" must be one of ${CefrLevel.values.map((l) => l.code).join(', ')}',
           );
         }
-        // Speakers of the word's language are not offered the category, so
-        // its meaning is not needed in that language.
+        // Every interface language may show the word, so the meaning is
+        // needed in all of them, including the word's own language: there
+        // it is a definition, as in a monolingual dictionary.
         final meaning = localized(
           'meaning',
           ContentLimits.meaning,
-          required: [
-            for (final l in languages)
-              if (l != wordLanguage) l,
-          ],
+          required: {wordLanguage, ...languages}.toList(),
         );
+        // A definition that only repeats the word is a placeholder.
+        if (meaning != null &&
+            word is String &&
+            meaning.has(wordLanguage) &&
+            _normalize(meaning.values[wordLanguage]!) == _normalize(word)) {
+          error('"meaning.$wordLanguage" must define the word, not repeat it');
+        }
         // The example sentence is in the word's language; the interface
         // languages translate it.
         final example = localized(

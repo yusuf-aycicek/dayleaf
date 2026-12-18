@@ -36,21 +36,13 @@ class DailyPick {
 ///   then a new order is drawn.
 /// * On an English-words day a due "show again" word wins over a new word.
 class ContentSelector {
-  const ContentSelector(
-    this.library, {
-    this.premiumUnlocked = true,
-    this.language,
-  });
+  const ContentSelector(this.library, {this.premiumUnlocked = true});
 
   final ContentLibrary library;
 
   /// Everything is free for now. When billing arrives, locked premium items
   /// are simply not eligible.
   final bool premiumUnlocked;
-
-  /// The reader's language. A word category in that language is skipped
-  /// even if it is still selected (the language was changed later).
-  final String? language;
 
   /// Today's pick and the progress that records it. Returns `(null, state)`
   /// when no category is selected or every selected category is empty.
@@ -179,9 +171,7 @@ class ContentSelector {
     );
   }
 
-  bool _allowed(ContentCategory c) =>
-      (premiumUnlocked || !c.isPremium) &&
-      (language == null || c.shownTo(language!));
+  bool _allowed(ContentCategory c) => premiumUnlocked || !c.isPremium;
 
   bool _allowedItem(ContentItem item) => premiumUnlocked || !item.isPremium;
 

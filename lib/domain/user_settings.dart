@@ -14,6 +14,7 @@ enum WallpaperTarget {
 class UserSettings {
   const UserSettings({
     this.languageCode,
+    this.meaningLanguageCode,
     this.categoryIds = const [],
     this.levels = const {},
     this.target = WallpaperTarget.both,
@@ -26,6 +27,11 @@ class UserSettings {
 
   /// Interface and content language; null means "follow the system".
   final String? languageCode;
+
+  /// Language of word meanings and example translations; null follows the
+  /// interface language. A word in this very language gets a definition in
+  /// its own language (a monolingual dictionary).
+  final String? meaningLanguageCode;
 
   /// Selected categories. Rotation follows [ContentCatalog.categories] order.
   final List<String> categoryIds;
@@ -63,27 +69,23 @@ class UserSettings {
     },
   ];
 
-  /// Switches the interface language and drops the word category of that
-  /// language, which its speakers are not offered. If that was the only
-  /// interest, motivation takes its place.
-  UserSettings withLanguage(String language) {
-    final kept = [
-      for (final id in categoryIds)
-        if (ContentCatalog.byId(id)?.shownTo(language) ?? false) id,
-    ];
-    return copyWith(
-      languageCode: language,
-      categoryIds: kept.isEmpty && categoryIds.isNotEmpty
-          ? [ContentCatalog.motivation.id]
-          : kept,
-    );
-  }
+  /// The meaning language when the interface is in [interfaceLanguage].
+  String meaningLanguageFor(String interfaceLanguage) =>
+      meaningLanguageCode ?? interfaceLanguage;
+
+  /// True when a word category (with its level) is selected: only then
+  /// does the meaning language matter.
+  bool get hasWordCategory => wordLanguages.isNotEmpty;
+
+  UserSettings withLanguage(String language) =>
+      copyWith(languageCode: language);
 
   UserSettings withLevel(String language, CefrLevel level) =>
       copyWith(levels: {...levels, language: level});
 
   UserSettings copyWith({
     String? languageCode,
+    String? meaningLanguageCode,
     List<String>? categoryIds,
     Map<String, CefrLevel>? levels,
     WallpaperTarget? target,
@@ -94,6 +96,7 @@ class UserSettings {
     bool? onboardingComplete,
   }) => UserSettings(
     languageCode: languageCode ?? this.languageCode,
+    meaningLanguageCode: meaningLanguageCode ?? this.meaningLanguageCode,
     categoryIds: categoryIds ?? this.categoryIds,
     levels: levels ?? this.levels,
     target: target ?? this.target,
@@ -106,6 +109,7 @@ class UserSettings {
 
   Map<String, Object?> toJson() => {
     'languageCode': languageCode,
+    'meaningLanguageCode': meaningLanguageCode,
     'categoryIds': categoryIds,
     'levels': {for (final e in levels.entries) e.key: e.value.code},
     'target': target.name,
@@ -118,6 +122,7 @@ class UserSettings {
 
   factory UserSettings.fromJson(Map<String, Object?> json) => UserSettings(
     languageCode: json['languageCode'] as String?,
+    meaningLanguageCode: json['meaningLanguageCode'] as String?,
     categoryIds: [
       for (final id in (json['categoryIds'] as List<Object?>? ?? const []))
         if (id is String && ContentCatalog.byId(id) != null) id,

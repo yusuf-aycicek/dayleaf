@@ -108,6 +108,8 @@
   "favoritesEmpty": "Tocca il cuore di uno sfondo per tenerlo qui.",
 
   "settingsLanguage": "Lingua",
+  "meaningLanguage": "Lingua dei significati",
+  "meaningLanguageHint": "I significati e le traduzioni sono mostrati in questa lingua.",
   "settingsInterests": "Interessi",
   "settingsLevel": "Livello di {language}",
   "settingsTarget": "Applica su",

@@ -109,6 +109,8 @@
   "favoritesEmpty": "Bir içeriği burada saklamak için kalbe dokun.",
 
   "settingsLanguage": "Dil",
+  "meaningLanguage": "Anlam dili",
+  "meaningLanguageHint": "Anlamlar ve çeviriler bu dilde gösterilir.",
   "settingsInterests": "İlgi alanları",
   "settingsLevel": "{language} seviyesi",
   "settingsTarget": "Uygulanacak yer",

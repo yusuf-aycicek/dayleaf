@@ -341,6 +341,13 @@ class AppLocalizationsDe extends AppLocalizations {
   String get settingsLanguage => 'Sprache';
 
   @override
+  String get meaningLanguage => 'Sprache der Bedeutungen';
+
+  @override
+  String get meaningLanguageHint =>
+      'Bedeutungen und Übersetzungen erscheinen in dieser Sprache.';
+
+  @override
   String get settingsInterests => 'Interessen';
 
   @override

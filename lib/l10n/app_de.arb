@@ -108,6 +108,8 @@
   "favoritesEmpty": "Tippe auf das Herz eines Hintergrunds, um ihn hier zu behalten.",
 
   "settingsLanguage": "Sprache",
+  "meaningLanguage": "Sprache der Bedeutungen",
+  "meaningLanguageHint": "Bedeutungen und Übersetzungen erscheinen in dieser Sprache.",
   "settingsInterests": "Interessen",
   "settingsLevel": "Niveau {language}",
   "settingsTarget": "Anwenden auf",

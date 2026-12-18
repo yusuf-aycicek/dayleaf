@@ -111,6 +111,8 @@
   "favoritesEmpty": "Tap the heart on a wallpaper to keep it here.",
 
   "settingsLanguage": "Language",
+  "meaningLanguage": "Meaning language",
+  "meaningLanguageHint": "Meanings and translations appear in this language.",
   "settingsInterests": "Interests",
   "settingsLevel": "{language} level",
   "@settingsLevel": {"placeholders": {"language": {"type": "String", "example": "German"}}},

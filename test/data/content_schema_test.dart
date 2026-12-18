@@ -272,7 +272,7 @@ void main() {
       'pos': 'noun',
       if (withArticle) 'article': 'der',
       if (withArticle) 'gender': 'm',
-      'meaning': {'tr': 'elma', 'en': 'apple'},
+      'meaning': {'tr': 'elma', 'en': 'apple', 'de': 'eine runde Frucht'},
       'example': {
         'de': 'Der Apfel ist rot.',
         'tr': 'Elma kırmızı.',
@@ -291,34 +291,62 @@ void main() {
     expect(r.rejectedIds, {'de_0002'});
   });
 
-  test('a word needs no meaning in its own language', () {
+  Map<String, Object?> apfel(Map<String, String> meaning) => {
+    'category': 'german_words',
+    'kind': 'word',
+    'isPremium': false,
+    'items': [
+      {
+        'id': 'de_0001',
+        'level': 'A1',
+        'word': 'Apfel',
+        'pos': 'noun',
+        'article': 'der',
+        'gender': 'm',
+        'meaning': meaning,
+        'example': {
+          'de': 'Der Apfel ist rot.',
+          'tr': 'Elma kırmızı.',
+          'en': 'The apple is red.',
+          'fr': 'La pomme est rouge.',
+        },
+      },
+    ],
+  };
+
+  test('a word needs a definition in its own language too', () {
+    // Every interface language offers every word category, so a German
+    // reader of "German word" needs a German definition.
     final r = validateCategory(
       ContentCatalog.germanWords,
-      {
-        'category': 'german_words',
-        'kind': 'word',
-        'isPremium': false,
-        'items': [
-          {
-            'id': 'de_0001',
-            'level': 'A1',
-            'word': 'Apfel',
-            'pos': 'noun',
-            'article': 'der',
-            'gender': 'm',
-            'meaning': {'tr': 'elma', 'en': 'apple'},
-            'example': {
-              'de': 'Der Apfel ist rot.',
-              'tr': 'Elma kırmızı.',
-              'en': 'The apple is red.',
-            },
-          },
-        ],
-      },
+      apfel({'tr': 'elma', 'en': 'apple', 'fr': 'pomme'}),
       languages: [...langs, 'de', 'fr'],
     );
-    expect(messages(r), contains('missing translation "meaning.fr"'));
-    expect(messages(r), isNot(contains('missing translation "meaning.de"')));
+    expect(messages(r), contains('missing translation "meaning.de"'));
+    expect(r.rejectedIds, {'de_0001'});
+  });
+
+  test('an own-language meaning that repeats the word is rejected', () {
+    final r = validateCategory(
+      ContentCatalog.germanWords,
+      apfel({'tr': 'elma', 'en': 'apple', 'fr': 'pomme', 'de': 'Apfel'}),
+      languages: [...langs, 'de', 'fr'],
+    );
+    expect(
+      messages(r),
+      contains('"meaning.de" must define the word, not repeat it'),
+    );
+    final ok = validateCategory(
+      ContentCatalog.germanWords,
+      apfel({
+        'tr': 'elma',
+        'en': 'apple',
+        'fr': 'pomme',
+        'de': 'eine runde Frucht vom Baum',
+      }),
+      languages: [...langs, 'de', 'fr'],
+    );
+    expect(ok.items, hasLength(1));
   });
 
   test('characters no bundled font can draw are rejected', () {

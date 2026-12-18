@@ -26,7 +26,7 @@ A new wallpaper every day: words, tips, facts in 50 styles. Offline, no ads.
 Dayleaf gives your phone a new wallpaper every day, made from the things you want to learn or remember.
 
 20 interests in four groups
-• Languages: English words and idioms, German, Spanish and French words (your own language is left out), each for your level (A1–C1) with meaning and an example sentence
+• Languages: English words and idioms, German, Spanish and French words, each for your level (A1–C1), with the meaning in the language you choose and an example sentence
 • Software: tips, Git commands, Linux commands, SQL tips, keyboard shortcuts
 • Knowledge: general knowledge, science, space, geography, math formulas
 • Mind: motivation, Turkish proverbs, philosophy, psychology, word origins
@@ -93,7 +93,7 @@ Her gün yeni duvar kağıdı: kelime, ipucu, bilgi; 50 stil. Çevrimdışı, re
 Dayleaf, öğrenmek ya da hatırlamak istediğin şeylerden telefonuna her gün yeni bir duvar kağıdı hazırlar.
 
 Dört grupta 20 ilgi alanı
-• Diller: İngilizce kelime ve deyimler, Almanca, İspanyolca ve Fransızca kelimeler; her biri seviyene uygun (A1–C1), anlamı ve örnek cümlesiyle
+• Diller: İngilizce kelime ve deyimler, Almanca, İspanyolca ve Fransızca kelimeler; her biri seviyene uygun (A1–C1), seçtiğin dilde anlamı ve örnek cümlesiyle
 • Yazılım: yazılım ipuçları, Git komutları, Linux komutları, SQL ipuçları, klavye kısayolları
 • Bilgi: genel kültür, bilim, uzay, coğrafya, matematik formülleri
 • Düşünce: motivasyon, atasözleri, felsefe, psikoloji, kelime kökenleri
@@ -154,7 +154,7 @@ Un fondo nuevo cada día: palabras, consejos y datos en 50 estilos. Sin anuncios
 Dayleaf le da a tu móvil un fondo de pantalla nuevo cada día, hecho con lo que quieres aprender o recordar.
 
 20 intereses en cuatro grupos
-• Idiomas: palabras y expresiones en inglés, palabras en alemán y francés, cada una para tu nivel (A1–C1) con significado y frase de ejemplo
+• Idiomas: palabras y expresiones en inglés, palabras en alemán, español y francés, cada una para tu nivel (A1–C1), con el significado en el idioma que elijas y una frase de ejemplo
 • Software: consejos, comandos de Git y Linux, consejos de SQL, atajos de teclado
 • Conocimiento: cultura general, ciencia, espacio, geografía, fórmulas matemáticas
 • Mente: motivación, refranes turcos, filosofía, psicología, origen de las palabras
@@ -195,7 +195,7 @@ Täglich ein neues Hintergrundbild: Wörter, Tipps, Fakten. Offline, ohne Werbun
 Dayleaf gibt deinem Handy jeden Tag ein neues Hintergrundbild – aus dem, was du lernen oder dir merken willst.
 
 20 Interessen in vier Gruppen
-• Sprachen: englische Wörter und Redewendungen, spanische und französische Wörter, jeweils für dein Niveau (A1–C1) mit Bedeutung und Beispielsatz
+• Sprachen: englische Wörter und Redewendungen, deutsche, spanische und französische Wörter, jeweils für dein Niveau (A1–C1), mit Bedeutung in der Sprache deiner Wahl und Beispielsatz
 • Software: Tipps, Git- und Linux-Befehle, SQL-Tipps, Tastenkürzel
 • Wissen: Allgemeinwissen, Wissenschaft, Weltraum, Geografie, Mathe-Formeln
 • Geist: Motivation, türkische Sprichwörter, Philosophie, Psychologie, Wortherkunft
@@ -236,7 +236,7 @@ Un fond d'écran neuf chaque jour : mots, astuces, faits. Hors ligne, sans pub.
 Dayleaf offre chaque jour un nouveau fond d'écran à ton téléphone, fait de ce que tu veux apprendre ou retenir.
 
 20 centres d'intérêt en quatre groupes
-• Langues : mots et expressions anglais, mots allemands et espagnols, chacun à ton niveau (A1–C1) avec sens et phrase d'exemple
+• Langues : mots et expressions anglais, mots allemands, espagnols et français, chacun à ton niveau (A1–C1), avec le sens dans la langue de ton choix et une phrase d'exemple
 • Logiciel : astuces, commandes Git et Linux, astuces SQL, raccourcis clavier
 • Savoir : culture générale, sciences, espace, géographie, formules de maths
 • Esprit : motivation, proverbes turcs, philosophie, psychologie, origine des mots
@@ -277,7 +277,7 @@ Papel de parede novo todo dia: palavras, dicas e fatos. Offline e sem anúncios.
 O Dayleaf dá ao seu celular um papel de parede novo todo dia, feito com o que você quer aprender ou lembrar.
 
 20 interesses em quatro grupos
-• Idiomas: palavras e expressões em inglês, palavras em alemão, espanhol e francês, cada uma no seu nível (A1–C1) com significado e frase de exemplo
+• Idiomas: palavras e expressões em inglês, palavras em alemão, espanhol e francês, cada uma no seu nível (A1–C1), com significado no idioma que você escolher e frase de exemplo
 • Software: dicas, comandos de Git e Linux, dicas de SQL, atalhos de teclado
 • Conhecimento: conhecimentos gerais, ciência, espaço, geografia, fórmulas de matemática
 • Mente: motivação, provérbios turcos, filosofia, psicologia, origem das palavras
@@ -318,7 +318,7 @@ Ogni giorno uno sfondo nuovo con parole, consigli e curiosità. Senza pubblicit�
 Dayleaf dà al tuo telefono uno sfondo nuovo ogni giorno, fatto di ciò che vuoi imparare o ricordare.
 
 20 interessi in quattro gruppi
-• Lingue: parole ed espressioni inglesi, parole tedesche, spagnole e francesi, ognuna al tuo livello (A1–C1) con significato e frase d'esempio
+• Lingue: parole ed espressioni inglesi, parole tedesche, spagnole e francesi, ognuna al tuo livello (A1–C1), con significato nella lingua che scegli e frase d'esempio
 • Software: consigli, comandi Git e Linux, consigli SQL, scorciatoie da tastiera
 • Conoscenza: cultura generale, scienza, spazio, geografia, formule di matematica
 • Mente: motivazione, proverbi turchi, filosofia, psicologia, origine delle parole
@@ -359,7 +359,7 @@ Wallpaper baru tiap hari: kosakata, tips, dan fakta. Offline, tanpa iklan.
 Dayleaf memberi ponselmu wallpaper baru setiap hari, dibuat dari hal yang ingin kamu pelajari atau ingat.
 
 20 minat dalam empat kelompok
-• Bahasa: kosakata dan ungkapan bahasa Inggris, kosakata Jerman, Spanyol, dan Prancis, sesuai levelmu (A1–C1) dengan arti dan contoh kalimat
+• Bahasa: kosakata dan ungkapan bahasa Inggris, kosakata Jerman, Spanyol, dan Prancis, sesuai levelmu (A1–C1), dengan arti dalam bahasa pilihanmu dan contoh kalimat
 • Perangkat lunak: tips, perintah Git dan Linux, tips SQL, pintasan keyboard
 • Pengetahuan: pengetahuan umum, sains, antariksa, geografi, rumus matematika
 • Pikiran: motivasi, peribahasa Turki, filsafat, psikologi, asal-usul kata

@@ -9,6 +9,7 @@ import '../../l10n/gen/app_localizations.dart';
 import '../design/components.dart';
 import '../design/palette.dart';
 import '../theme.dart';
+import '../labels.dart';
 import 'content_tile.dart';
 
 /// One past wallpaper: the item, the day it was shown and its style.
@@ -89,7 +90,11 @@ class _LeafCard extends ConsumerWidget {
     final p = DayleafPalette.of(context);
     final lang = Localizations.localeOf(context).languageCode;
     final size = ref.watch(displaySizeProvider).value ?? (1080, 2400);
-    final (title, _) = contentLines(leaf.item, lang);
+    final meaningLang = meaningLanguageOf(
+      context,
+      ref.watch(settingsProvider).value,
+    );
+    final (title, _) = contentLines(leaf.item, lang, meaningLang);
     final date = leaf.day == null
         ? null
         : DateFormat('d MMM yyyy', lang).format(dateOfDayIndex(leaf.day!));
@@ -107,7 +112,11 @@ class _LeafCard extends ConsumerWidget {
       context: context,
       showDragHandle: true,
       isScrollControlled: true,
-      builder: (_) => ContentDetail(item: leaf.item, language: lang),
+      builder: (_) => ContentDetail(
+        item: leaf.item,
+        language: lang,
+        meaningLanguage: meaningLang,
+      ),
     );
 
     return Column(

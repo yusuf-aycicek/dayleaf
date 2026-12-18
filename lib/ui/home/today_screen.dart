@@ -313,7 +313,11 @@ class _Details extends ConsumerWidget {
     final lang = Localizations.localeOf(context).languageCode;
     final book = ref.watch(styleBookProvider).value;
     final recipe = book?.byName(pick.styleName);
-    final (title, subtitle) = contentLines(pick.item, lang);
+    final (title, subtitle) = contentLines(
+      pick.item,
+      lang,
+      settings.meaningLanguageFor(lang),
+    );
     final description = l10n.categoryDescription(pick.categoryId);
 
     Widget fact(String label, String value) => Padding(

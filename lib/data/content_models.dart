@@ -105,7 +105,8 @@ final class WordItem extends ContentItem {
   final String language;
   final CefrLevel level;
 
-  /// Meaning of the word in each interface language.
+  /// Meaning of the word in each interface language. In the word's own
+  /// language it is a definition, as in a monolingual dictionary.
   final LocalizedText meaning;
 
   /// Example sentence: the [language] value is the sentence, the other
@@ -208,11 +209,6 @@ class ContentCategory {
   final bool isPremium;
 
   String get assetPath => 'assets/content/$id.json';
-
-  /// False for a word category in the reader's own language: a German
-  /// speaker is not offered "German word".
-  bool shownTo(String language) =>
-      !(kind == ContentKind.word && this.language == language);
 }
 
 abstract final class ContentCatalog {
@@ -365,12 +361,6 @@ abstract final class ContentCatalog {
     philosophyConcepts,
     psychologyConcepts,
     etymology,
-  ];
-
-  /// [categories] a reader of [language] is offered.
-  static List<ContentCategory> visibleTo(String language) => [
-    for (final c in categories)
-      if (c.shownTo(language)) c,
   ];
 
   static ContentCategory? byId(String id) {

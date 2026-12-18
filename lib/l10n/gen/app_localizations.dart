@@ -716,6 +716,18 @@ abstract class AppLocalizations {
   /// **'Language'**
   String get settingsLanguage;
 
+  /// No description provided for @meaningLanguage.
+  ///
+  /// In en, this message translates to:
+  /// **'Meaning language'**
+  String get meaningLanguage;
+
+  /// No description provided for @meaningLanguageHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Meanings and translations appear in this language.'**
+  String get meaningLanguageHint;
+
   /// No description provided for @settingsInterests.
   ///
   /// In en, this message translates to:

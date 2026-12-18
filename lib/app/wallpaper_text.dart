@@ -48,13 +48,18 @@ String genderName(AppLocalizations l10n, GrammaticalGender g) => switch (g) {
   GrammaticalGender.neuter => l10n.genderNeuter,
 };
 
-/// The wallpaper text of [item] on [day] in the language of [l10n].
+/// The wallpaper text of [item] on [day] in the language of [l10n]. Word
+/// meanings and example translations are in [meaningLanguage] (default:
+/// the language of [l10n]); a word in that very language gets its
+/// monolingual definition and no translation.
 WallpaperContent wallpaperContentFor(
   ContentItem item, {
   required AppLocalizations l10n,
   required int day,
+  String? meaningLanguage,
 }) {
   final language = l10n.localeName.split('_').first;
+  final meaning = meaningLanguage ?? language;
   final labels = wallpaperLabels(l10n, day);
   final label = categoryLabel(l10n, item.categoryId);
   return switch (item) {
@@ -67,12 +72,9 @@ WallpaperContent wallpaperContentFor(
       level: item.level.code,
       title: item.headword,
       titleLanguage: item.language,
-      subtitle: item.meaning.resolve(language),
-      body:
-          item.example.values[item.language] ?? item.example.resolve(language),
-      footnote: language == item.language
-          ? null
-          : item.example.values[language],
+      subtitle: item.meaning.resolve(meaning),
+      body: item.example.values[item.language] ?? item.example.resolve(meaning),
+      footnote: meaning == item.language ? null : item.example.values[meaning],
       syllables: item.syllables,
       ipa: item.ipa,
       partOfSpeech: switch ((item.partOfSpeech, item.gender)) {

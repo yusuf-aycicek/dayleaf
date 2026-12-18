@@ -93,6 +93,12 @@ IconData targetIcon(WallpaperTarget t) => switch (t) {
   WallpaperTarget.both => Icons.smartphone_rounded,
 };
 
+/// The language word meanings are shown in: the user's choice, else the
+/// interface language.
+String meaningLanguageOf(BuildContext context, UserSettings? settings) =>
+    settings?.meaningLanguageCode ??
+    Localizations.localeOf(context).languageCode;
+
 /// Language names are shown in their own language.
 /// A language's own name ("Türkçe", "English"), read from its ARB file, so
 /// adding a language needs no code change here.

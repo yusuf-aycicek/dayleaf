@@ -28,6 +28,7 @@ WallpaperContent previewSample({
   required CefrLevel level,
   required AppLocalizations l10n,
   int? day,
+  String? meaningLanguage,
 }) {
   day ??= dayIndexOf(DateTime.now());
   final items = categoryId == null || library == null
@@ -38,7 +39,12 @@ WallpaperContent previewSample({
       (i) => i is! WordItem || i.level == level,
       orElse: () => items.first,
     );
-    return wallpaperContentFor(item, l10n: l10n, day: day);
+    return wallpaperContentFor(
+      item,
+      l10n: l10n,
+      day: day,
+      meaningLanguage: meaningLanguage,
+    );
   }
   final tr = l10n.localeName.startsWith('tr');
   return WallpaperContent(
@@ -230,6 +236,7 @@ class StylePicker extends ConsumerWidget {
                     'en',
               ),
               l10n: l10n,
+              meaningLanguage: settings.meaningLanguageFor(lang),
             ),
             surprise: surprise,
             familySelected: familyOn(family.id),

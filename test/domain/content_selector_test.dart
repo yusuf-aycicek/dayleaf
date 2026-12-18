@@ -245,33 +245,30 @@ void main() {
 }
 
 void languageRules() {
-  test('a word category is hidden from speakers of its own language', () {
-    expect(ContentCatalog.englishWords.shownTo('en'), isFalse);
-    expect(ContentCatalog.englishWords.shownTo('tr'), isTrue);
-    expect(ContentCatalog.motivation.shownTo('en'), isTrue);
-    final ids = ContentCatalog.visibleTo('de').map((c) => c.id);
-    expect(ids, isNot(contains('german_words')));
-    expect(ids, contains('english_words'));
+  test('every language category is offered in every interface language', () {
+    // Many English-speaking phone users learn English: nothing is hidden.
+    const s = UserSettings(categoryIds: ['english_words', 'german_words']);
+    for (final lang in ['en', 'tr', 'de']) {
+      expect(s.withLanguage(lang).categoryIds, s.categoryIds);
+    }
   });
 
-  test('switching language drops the hidden categories', () {
-    const s = UserSettings(categoryIds: ['english_words', 'motivation']);
-    expect(s.withLanguage('en').categoryIds, ['motivation']);
-    expect(s.withLanguage('tr').categoryIds, s.categoryIds);
-    const only = UserSettings(categoryIds: ['english_words']);
-    expect(only.withLanguage('en').categoryIds, ['motivation']);
-  });
-
-  test('the selector skips a hidden category still in the settings', () {
-    const both = UserSettings(categoryIds: ['english_words', 'motivation']);
-    final english = ContentSelector(library, language: 'en');
-    final (picks, _) = run(both, days: 10, sel: english);
-    expect(picks.map((p) => p.item.categoryId).toSet(), {'motivation'});
-    final (trPicks, _) = run(
-      both,
-      days: 10,
-      sel: ContentSelector(library, language: 'tr'),
+  test('the selector keeps a word category in its own language', () {
+    const both = UserSettings(
+      languageCode: 'en',
+      categoryIds: ['english_words', 'motivation'],
     );
-    expect(trPicks.map((p) => p.item.categoryId), contains('english_words'));
+    final (picks, _) = run(both, days: 10);
+    expect(picks.map((p) => p.item.categoryId), contains('english_words'));
+  });
+
+  test('the meaning language follows the interface unless chosen', () {
+    const s = UserSettings(languageCode: 'en');
+    expect(s.meaningLanguageFor('en'), 'en');
+    final tr = s.copyWith(meaningLanguageCode: 'tr');
+    expect(tr.meaningLanguageFor('en'), 'tr');
+    expect(UserSettings.fromJson(tr.toJson()).meaningLanguageCode, 'tr');
+    // Switching the interface language keeps an explicit choice.
+    expect(tr.withLanguage('de').meaningLanguageFor('de'), 'tr');
   });
 }

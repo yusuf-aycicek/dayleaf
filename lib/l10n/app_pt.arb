@@ -108,6 +108,8 @@
   "favoritesEmpty": "Toque no coração de um papel de parede para guardá-lo aqui.",
 
   "settingsLanguage": "Idioma",
+  "meaningLanguage": "Idioma dos significados",
+  "meaningLanguageHint": "Os significados e as traduções aparecem neste idioma.",
   "settingsInterests": "Interesses",
   "settingsLevel": "Nível de {language}",
   "settingsTarget": "Aplicar em",

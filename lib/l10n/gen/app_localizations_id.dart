@@ -337,6 +337,13 @@ class AppLocalizationsId extends AppLocalizations {
   String get settingsLanguage => 'Bahasa';
 
   @override
+  String get meaningLanguage => 'Bahasa arti';
+
+  @override
+  String get meaningLanguageHint =>
+      'Arti dan terjemahan ditampilkan dalam bahasa ini.';
+
+  @override
   String get settingsInterests => 'Minat';
 
   @override

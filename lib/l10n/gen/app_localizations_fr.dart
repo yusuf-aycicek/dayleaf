@@ -341,6 +341,13 @@ class AppLocalizationsFr extends AppLocalizations {
   String get settingsLanguage => 'Langue';
 
   @override
+  String get meaningLanguage => 'Langue des définitions';
+
+  @override
+  String get meaningLanguageHint =>
+      'Les définitions et les traductions s\'affichent dans cette langue.';
+
+  @override
   String get settingsInterests => 'Centres d\'intérêt';
 
   @override

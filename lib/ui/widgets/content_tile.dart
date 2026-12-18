@@ -6,11 +6,16 @@ import '../../data/content_models.dart';
 import '../../l10n/gen/app_localizations.dart';
 import '../labels.dart';
 
-/// The headline and the line under it, as the wallpaper shows them.
-(String, String?) contentLines(ContentItem item, String lang) => switch (item) {
+/// The headline and the line under it, as the wallpaper shows them. Word
+/// meanings are in [meaningLang] (default: [lang]).
+(String, String?) contentLines(
+  ContentItem item,
+  String lang, [
+  String? meaningLang,
+]) => switch (item) {
   WordItem(:final headword, :final meaning) => (
     headword,
-    meaning.resolve(lang),
+    meaning.resolve(meaningLang ?? lang),
   ),
   TextItem(:final text) => (text.resolve(lang), null),
   TermItem(:final term, :final text) => (term, text.resolve(lang)),
@@ -63,10 +68,19 @@ class ContentTile extends StatelessWidget {
 }
 
 class ContentDetail extends StatelessWidget {
-  const ContentDetail({super.key, required this.item, required this.language});
+  const ContentDetail({
+    super.key,
+    required this.item,
+    required this.language,
+    this.meaningLanguage,
+  });
 
   final ContentItem item;
   final String language;
+
+  /// Language of word meanings and example translations (default:
+  /// [language]).
+  final String? meaningLanguage;
 
   @override
   Widget build(BuildContext context) {
@@ -75,6 +89,7 @@ class ContentDetail extends StatelessWidget {
     final muted = theme.textTheme.bodyLarge?.copyWith(
       color: theme.colorScheme.onSurfaceVariant,
     );
+    final meaningIn = meaningLanguage ?? language;
     return SafeArea(
       child: SingleChildScrollView(
         padding: const EdgeInsets.fromLTRB(24, 0, 24, 24),
@@ -102,7 +117,7 @@ class ContentDetail extends StatelessWidget {
                 ),
                 const SizedBox(height: 4),
                 Text(
-                  meaning.resolve(language),
+                  meaning.resolve(meaningIn),
                   style: theme.textTheme.titleMedium,
                 ),
                 const SizedBox(height: 16),
@@ -110,9 +125,9 @@ class ContentDetail extends StatelessWidget {
                   example.values[wordLanguage] ?? '',
                   style: theme.textTheme.bodyLarge,
                 ),
-                if (language != wordLanguage && example.has(language)) ...[
+                if (meaningIn != wordLanguage && example.has(meaningIn)) ...[
                   const SizedBox(height: 4),
-                  Text(example.values[language]!, style: muted),
+                  Text(example.values[meaningIn]!, style: muted),
                 ],
               ],
             TextItem(:final text, :final detail) => [
