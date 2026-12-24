@@ -171,5 +171,22 @@
   "settingsGroupContent": "İçerik",
   "settingsGroupLook": "Görünüm",
   "settingsGroupScreen": "Ekran",
-  "stepOf": "{current} / {total}"
+  "stepOf": "{current} / {total}",
+  "categoryMyList": "Benim listem",
+  "categoryMyListDescription": "Kendi kelimelerin, sözlerin ve notların",
+  "myListEmpty": "Bir kelime, söz ya da not ekle. Sırası gelince duvar kâğıdında görünür.",
+  "myListAdd": "Ekle",
+  "myListEdit": "Düzenle",
+  "myListDelete": "Sil",
+  "myListDeleted": "Silindi",
+  "undo": "Geri al",
+  "save": "Kaydet",
+  "myListText": "Kelime, söz ya da not",
+  "myListDetail": "Anlamı ya da açıklaması (isteğe bağlı)",
+  "myListUse": "Duvar kâğıdında göster",
+  "myListImport": "İçe aktar",
+  "myListExport": "Dışa aktar",
+  "myListFormat": "Metin ya da CSV dosyası: her satırda bir madde, “metin,açıklama” biçiminde.",
+  "myListImported": "Eklendi: {added} · Atlandı: {skipped}",
+  "myListImportFailed": "Dosya okunamadı"
 }

@@ -1087,6 +1087,108 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{current} / {total}'**
   String stepOf(int current, int total);
+
+  /// No description provided for @categoryMyList.
+  ///
+  /// In en, this message translates to:
+  /// **'My list'**
+  String get categoryMyList;
+
+  /// No description provided for @categoryMyListDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Your own words, quotes and notes'**
+  String get categoryMyListDescription;
+
+  /// No description provided for @myListEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a word, a quote or a note. It takes its turn on your wallpaper.'**
+  String get myListEmpty;
+
+  /// No description provided for @myListAdd.
+  ///
+  /// In en, this message translates to:
+  /// **'Add'**
+  String get myListAdd;
+
+  /// No description provided for @myListEdit.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit'**
+  String get myListEdit;
+
+  /// No description provided for @myListDelete.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete'**
+  String get myListDelete;
+
+  /// No description provided for @myListDeleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Deleted'**
+  String get myListDeleted;
+
+  /// No description provided for @undo.
+  ///
+  /// In en, this message translates to:
+  /// **'Undo'**
+  String get undo;
+
+  /// No description provided for @save.
+  ///
+  /// In en, this message translates to:
+  /// **'Save'**
+  String get save;
+
+  /// No description provided for @myListText.
+  ///
+  /// In en, this message translates to:
+  /// **'Word, quote or note'**
+  String get myListText;
+
+  /// No description provided for @myListDetail.
+  ///
+  /// In en, this message translates to:
+  /// **'Meaning or detail (optional)'**
+  String get myListDetail;
+
+  /// No description provided for @myListUse.
+  ///
+  /// In en, this message translates to:
+  /// **'Show on the wallpaper'**
+  String get myListUse;
+
+  /// No description provided for @myListImport.
+  ///
+  /// In en, this message translates to:
+  /// **'Import'**
+  String get myListImport;
+
+  /// No description provided for @myListExport.
+  ///
+  /// In en, this message translates to:
+  /// **'Export'**
+  String get myListExport;
+
+  /// No description provided for @myListFormat.
+  ///
+  /// In en, this message translates to:
+  /// **'Text or CSV file: one item per line, as “text,detail”.'**
+  String get myListFormat;
+
+  /// No description provided for @myListImported.
+  ///
+  /// In en, this message translates to:
+  /// **'Added: {added} · Skipped: {skipped}'**
+  String myListImported(int added, int skipped);
+
+  /// No description provided for @myListImportFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'The file could not be read'**
+  String get myListImportFailed;
 }
 
 class _AppLocalizationsDelegate

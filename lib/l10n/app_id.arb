@@ -170,5 +170,22 @@
   "settingsGroupContent": "Konten",
   "settingsGroupLook": "Tampilan",
   "settingsGroupScreen": "Layar",
-  "stepOf": "{current} / {total}"
+  "stepOf": "{current} / {total}",
+  "categoryMyList": "Daftarku",
+  "categoryMyListDescription": "Kata, kutipan, dan catatanmu sendiri",
+  "myListEmpty": "Tambahkan kata, kutipan, atau catatan. Isinya akan tampil di wallpaper saat gilirannya tiba.",
+  "myListAdd": "Tambah",
+  "myListEdit": "Edit",
+  "myListDelete": "Hapus",
+  "myListDeleted": "Dihapus",
+  "undo": "Urungkan",
+  "save": "Simpan",
+  "myListText": "Kata, kutipan, atau catatan",
+  "myListDetail": "Arti atau penjelasan (opsional)",
+  "myListUse": "Tampilkan di wallpaper",
+  "myListImport": "Impor",
+  "myListExport": "Ekspor",
+  "myListFormat": "File teks atau CSV: satu entri per baris, dengan format “teks,penjelasan”.",
+  "myListImported": "Ditambahkan: {added} · Dilewati: {skipped}",
+  "myListImportFailed": "File tidak dapat dibaca"
 }

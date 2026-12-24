@@ -7,7 +7,6 @@ import '../../app/daily_wallpaper_service.dart';
 import '../../app/providers.dart';
 import '../../core/app_config.dart';
 import '../../core/clock.dart';
-import '../../data/content_models.dart';
 import '../../domain/content_selector.dart';
 import '../../domain/user_settings.dart';
 import '../../l10n/gen/app_localizations.dart';
@@ -191,7 +190,7 @@ class _TodayScreenState extends ConsumerState<TodayScreen> {
                   icon: Icons.style_rounded,
                   onPressed: _restyling ? null : _tryAnotherStyle,
                 ),
-                if (pick.item is WordItem) ...[
+                if (pick.item.canMark) ...[
                   const SizedBox(height: 12),
                   _WordButtons(
                     itemId: pick.item.id,

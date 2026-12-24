@@ -9,6 +9,8 @@ import android.os.Looper
 import android.util.DisplayMetrics
 import android.view.Display
 import io.flutter.embedding.engine.plugins.FlutterPlugin
+import io.flutter.embedding.engine.plugins.activity.ActivityAware
+import io.flutter.embedding.engine.plugins.activity.ActivityPluginBinding
 import io.flutter.plugin.common.MethodCall
 import io.flutter.plugin.common.MethodChannel
 import java.nio.ByteBuffer
@@ -22,11 +24,12 @@ import kotlin.math.min
  * size. Registered as a plugin (not in MainActivity) so it also exists in the
  * WorkManager background engine, which has no Activity.
  */
-class WallpaperBridgePlugin : FlutterPlugin, MethodChannel.MethodCallHandler {
+class WallpaperBridgePlugin : FlutterPlugin, MethodChannel.MethodCallHandler, ActivityAware {
     private lateinit var channel: MethodChannel
     private lateinit var context: Context
     private val mainHandler = Handler(Looper.getMainLooper())
     private var executor: ExecutorService? = null
+    private val picker = Picker()
 
     override fun onAttachedToEngine(binding: FlutterPlugin.FlutterPluginBinding) {
         context = binding.applicationContext
@@ -41,6 +44,16 @@ class WallpaperBridgePlugin : FlutterPlugin, MethodChannel.MethodCallHandler {
         executor = null
     }
 
+    // Only the app's own engine has an activity; the pickers need it.
+    override fun onAttachedToActivity(binding: ActivityPluginBinding) = picker.attach(binding)
+
+    override fun onReattachedToActivityForConfigChanges(binding: ActivityPluginBinding) =
+        picker.attach(binding)
+
+    override fun onDetachedFromActivityForConfigChanges() = picker.detach()
+
+    override fun onDetachedFromActivity() = picker.detach()
+
     override fun onMethodCall(call: MethodCall, result: MethodChannel.Result) {
         when (call.method) {
             "displaySize" -> result.success(displaySize())
@@ -49,6 +62,7 @@ class WallpaperBridgePlugin : FlutterPlugin, MethodChannel.MethodCallHandler {
                 result.success(wm.isWallpaperSupported && wm.isSetWallpaperAllowed)
             }
             "setWallpaper" -> setWallpaper(call, result)
+            "pickText" -> picker.pickText(result)
             "updateWidget" -> {
                 DayleafWidget.save(context, call.arguments<Map<String, Any?>>().orEmpty())
                 result.success(null)

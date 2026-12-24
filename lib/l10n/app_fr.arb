@@ -170,5 +170,22 @@
   "settingsGroupContent": "Contenu",
   "settingsGroupLook": "Apparence",
   "settingsGroupScreen": "Écran",
-  "stepOf": "{current} / {total}"
+  "stepOf": "{current} / {total}",
+  "categoryMyList": "Ma liste",
+  "categoryMyListDescription": "Vos propres mots, citations et notes",
+  "myListEmpty": "Ajoutez un mot, une citation ou une note. Votre fond d'écran l'affichera à son tour.",
+  "myListAdd": "Ajouter",
+  "myListEdit": "Modifier",
+  "myListDelete": "Supprimer",
+  "myListDeleted": "Supprimé",
+  "undo": "Annuler",
+  "save": "Enregistrer",
+  "myListText": "Mot, citation ou note",
+  "myListDetail": "Sens ou détail (facultatif)",
+  "myListUse": "Afficher sur le fond d'écran",
+  "myListImport": "Importer",
+  "myListExport": "Exporter",
+  "myListFormat": "Fichier texte ou CSV : un élément par ligne, sous la forme « texte,détail ».",
+  "myListImported": "Ajoutés : {added} · Ignorés : {skipped}",
+  "myListImportFailed": "Impossible de lire le fichier"
 }

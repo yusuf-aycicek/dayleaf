@@ -170,5 +170,22 @@
   "settingsGroupContent": "Inhalt",
   "settingsGroupLook": "Aussehen",
   "settingsGroupScreen": "Bildschirm",
-  "stepOf": "{current} / {total}"
+  "stepOf": "{current} / {total}",
+  "categoryMyList": "Meine Liste",
+  "categoryMyListDescription": "Deine eigenen Wörter, Zitate und Notizen",
+  "myListEmpty": "Füge ein Wort, ein Zitat oder eine Notiz hinzu. Es erscheint auf deinem Hintergrund, wenn es an der Reihe ist.",
+  "myListAdd": "Hinzufügen",
+  "myListEdit": "Bearbeiten",
+  "myListDelete": "Löschen",
+  "myListDeleted": "Gelöscht",
+  "undo": "Rückgängig",
+  "save": "Speichern",
+  "myListText": "Wort, Zitat oder Notiz",
+  "myListDetail": "Bedeutung oder Detail (optional)",
+  "myListUse": "Auf dem Hintergrund zeigen",
+  "myListImport": "Importieren",
+  "myListExport": "Exportieren",
+  "myListFormat": "Text- oder CSV-Datei: ein Eintrag pro Zeile, als „Text,Detail“.",
+  "myListImported": "Hinzugefügt: {added} · Übersprungen: {skipped}",
+  "myListImportFailed": "Die Datei konnte nicht gelesen werden"
 }

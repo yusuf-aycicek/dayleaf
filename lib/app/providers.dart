@@ -5,6 +5,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../data/content_models.dart';
 import '../domain/content_selector.dart';
+import '../domain/my_list.dart';
 import '../domain/progress.dart';
 import '../domain/spaced_repetition.dart';
 import '../domain/user_settings.dart';
@@ -26,7 +27,7 @@ final scheduleDailyProvider = Provider<Future<void> Function(bool enabled)>(
 );
 
 final contentLibraryProvider = FutureProvider<ContentLibrary>(
-  (ref) => ref.watch(serviceProvider).content.load(),
+  (ref) => ref.watch(serviceProvider).library(),
 );
 
 final styleBookProvider = FutureProvider<StyleBook>(
@@ -99,6 +100,68 @@ class ProgressNotifier extends AsyncNotifier<ProgressState> {
 
 final progressProvider = AsyncNotifierProvider<ProgressNotifier, ProgressState>(
   ProgressNotifier.new,
+);
+
+/// The user's own words, quotes and notes.
+class MyListNotifier extends AsyncNotifier<List<MyListItem>> {
+  @override
+  Future<List<MyListItem>> build() =>
+      ref.watch(serviceProvider).store.loadMyList();
+
+  static String _newId([int n = 0]) =>
+      'my_${DateTime.now().microsecondsSinceEpoch.toRadixString(36)}_$n';
+
+  /// Saves the list. When today's entry changed or went away, today's
+  /// wallpaper is drawn again.
+  Future<void> _save(List<MyListItem> next, {String? changed}) async {
+    final service = ref.read(serviceProvider);
+    await service.store.saveMyList(next);
+    state = AsyncData(next);
+    ref.invalidate(contentLibraryProvider);
+    if (changed == null) return;
+    final entry = (await service.store.loadProgress()).entryFor(
+      await service.today(),
+    );
+    if (entry?.itemId != changed) return;
+    await service.ensureToday(
+      trigger: ApplyTrigger.settingsChanged,
+      force: true,
+    );
+    ref
+      ..invalidate(progressProvider)
+      ..invalidate(todayProvider);
+  }
+
+  Future<void> add(String text, String detail) async => _save([
+    ...await future,
+    MyListItem(id: _newId(), text: text, detail: detail),
+  ]);
+
+  Future<void> edit(MyListItem item) async => _save([
+    for (final i in await future) i.id == item.id ? item : i,
+  ], changed: item.id);
+
+  Future<void> remove(String id) async => _save([
+    for (final i in await future)
+      if (i.id != id) i,
+  ], changed: id);
+
+  /// Undoes [remove].
+  Future<void> restore(MyListItem item, int index) async {
+    final items = [...await future];
+    items.insert(index.clamp(0, items.length), item);
+    await _save(items);
+  }
+
+  Future<({int added, int skipped})> import(String source) async {
+    final r = MyListCsv.merge(await future, source, newId: _newId);
+    if (r.added > 0) await _save(r.items);
+    return (added: r.added, skipped: r.skipped);
+  }
+}
+
+final myListProvider = AsyncNotifierProvider<MyListNotifier, List<MyListItem>>(
+  MyListNotifier.new,
 );
 
 /// Today's pick (selecting it records it in the history).

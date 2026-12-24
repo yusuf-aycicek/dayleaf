@@ -170,5 +170,22 @@
   "settingsGroupContent": "Contenido",
   "settingsGroupLook": "Apariencia",
   "settingsGroupScreen": "Pantalla",
-  "stepOf": "{current} / {total}"
+  "stepOf": "{current} / {total}",
+  "categoryMyList": "Mi lista",
+  "categoryMyListDescription": "Tus propias palabras, frases y notas",
+  "myListEmpty": "Añade una palabra, una frase o una nota. Aparecerá en tu fondo cuando le toque.",
+  "myListAdd": "Añadir",
+  "myListEdit": "Editar",
+  "myListDelete": "Eliminar",
+  "myListDeleted": "Eliminado",
+  "undo": "Deshacer",
+  "save": "Guardar",
+  "myListText": "Palabra, frase o nota",
+  "myListDetail": "Significado o detalle (opcional)",
+  "myListUse": "Mostrar en el fondo",
+  "myListImport": "Importar",
+  "myListExport": "Exportar",
+  "myListFormat": "Archivo de texto o CSV: un elemento por línea, como «texto,detalle».",
+  "myListImported": "Añadidos: {added} · Omitidos: {skipped}",
+  "myListImportFailed": "No se pudo leer el archivo"
 }

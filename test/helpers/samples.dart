@@ -6,6 +6,7 @@ import 'package:dayleaf/app/wallpaper_text.dart';
 import 'package:dayleaf/core/clock.dart';
 import 'package:dayleaf/data/content_models.dart';
 import 'package:dayleaf/data/content_schema.dart';
+import 'package:dayleaf/domain/my_list.dart';
 import 'package:dayleaf/l10n/gen/app_localizations.dart';
 import 'package:dayleaf/rendering/style/style_book.dart';
 import 'package:dayleaf/rendering/wallpaper_content.dart';
@@ -121,5 +122,13 @@ List<WallpaperContent> stressContents() {
       title: words(ContentLimits.text),
       body: words(ContentLimits.detail),
     ),
+    // The user's own list: no detail, and text that cannot be wrapped at
+    // a space.
+    for (final text in ['ok', words(MyListItem.maxText).replaceAll(' ', '-')])
+      wallpaperContentFor(
+        MyListItem(id: 'my_1', text: text).toContent(),
+        l10n: l10nFor('tr'),
+        day: sampleDay,
+      ),
   ];
 }

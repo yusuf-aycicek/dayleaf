@@ -604,4 +604,60 @@ class AppLocalizationsPt extends AppLocalizations {
   String stepOf(int current, int total) {
     return '$current / $total';
   }
+
+  @override
+  String get categoryMyList => 'Minha lista';
+
+  @override
+  String get categoryMyListDescription =>
+      'Suas próprias palavras, frases e notas';
+
+  @override
+  String get myListEmpty =>
+      'Adicione uma palavra, uma frase ou uma nota. Ela aparece no papel de parede na sua vez.';
+
+  @override
+  String get myListAdd => 'Adicionar';
+
+  @override
+  String get myListEdit => 'Editar';
+
+  @override
+  String get myListDelete => 'Excluir';
+
+  @override
+  String get myListDeleted => 'Excluído';
+
+  @override
+  String get undo => 'Desfazer';
+
+  @override
+  String get save => 'Salvar';
+
+  @override
+  String get myListText => 'Palavra, frase ou nota';
+
+  @override
+  String get myListDetail => 'Significado ou detalhe (opcional)';
+
+  @override
+  String get myListUse => 'Mostrar no papel de parede';
+
+  @override
+  String get myListImport => 'Importar';
+
+  @override
+  String get myListExport => 'Exportar';
+
+  @override
+  String get myListFormat =>
+      'Arquivo de texto ou CSV: um item por linha, como “texto,detalhe”.';
+
+  @override
+  String myListImported(int added, int skipped) {
+    return 'Adicionados: $added · Ignorados: $skipped';
+  }
+
+  @override
+  String get myListImportFailed => 'Não foi possível ler o arquivo';
 }

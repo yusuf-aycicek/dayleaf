@@ -32,6 +32,10 @@ abstract final class WallpaperBridge {
     'target': target,
   });
 
+  /// Opens the system file picker for a text file; null when cancelled.
+  static Future<Uint8List?> pickText() =>
+      channel.invokeMethod<Uint8List>('pickText');
+
   /// Stores and shows [snapshot] on the home screen widget.
   static Future<void> updateWidget(Map<String, Object?> snapshot) =>
       channel.invokeMethod<void>('updateWidget', snapshot);

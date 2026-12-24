@@ -34,7 +34,8 @@ class DailyPick {
 /// * Within a category the items are walked in a seeded shuffled order;
 ///   nothing repeats until every eligible item was shown (one "cycle"),
 ///   then a new order is drawn.
-/// * On an English-words day a due "show again" word wins over a new word.
+/// * On a day of a category with marks (words, the user's list) a due "show
+///   again" item wins over a new one.
 class ContentSelector {
   const ContentSelector(this.library, {this.premiumUnlocked = true});
 
@@ -71,7 +72,7 @@ class ContentSelector {
     }
 
     final categories = [
-      for (final c in ContentCatalog.categories)
+      for (final c in ContentCatalog.selectable)
         if (settings.categoryIds.contains(c.id) && _allowed(c)) c,
     ];
     if (categories.isEmpty) return (null, state);
@@ -91,7 +92,7 @@ class ContentSelector {
     UserSettings settings,
     ProgressState state,
   ) {
-    if (category.kind == ContentKind.word) {
+    if (category.canMark) {
       for (final id in SpacedRepetition.dueOn(state, day)) {
         final item = library.findById(id);
         if (item == null ||
@@ -177,10 +178,10 @@ class ContentSelector {
 
   bool _eligibleNew(ContentItem item, CefrLevel? level, ProgressState state) {
     if (!_allowedItem(item)) return false;
-    if (item is WordItem) {
-      if (level != null && item.level != level) return false;
+    if (item is WordItem && level != null && item.level != level) return false;
+    if (item.canMark) {
       if (state.known.contains(item.id)) return false;
-      // Scheduled words come back through the review path, not as new.
+      // Scheduled items come back through the review path, not as new.
       if (state.reviews.containsKey(item.id)) return false;
     }
     return true;

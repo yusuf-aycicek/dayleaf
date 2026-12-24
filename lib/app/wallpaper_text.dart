@@ -96,7 +96,8 @@ WallpaperContent wallpaperContentFor(
       day: day,
       labels: labels,
       title: item.text.resolve(language),
-      body: item.detail.resolve(language),
+      // An entry of the user's list may have no detail.
+      body: item.detail.isEmpty ? null : item.detail.resolve(language),
       bodyIsDetail: true,
     ),
     TermItem() => WallpaperContent(

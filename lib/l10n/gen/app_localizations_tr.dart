@@ -595,4 +595,60 @@ class AppLocalizationsTr extends AppLocalizations {
   String stepOf(int current, int total) {
     return '$current / $total';
   }
+
+  @override
+  String get categoryMyList => 'Benim listem';
+
+  @override
+  String get categoryMyListDescription =>
+      'Kendi kelimelerin, sözlerin ve notların';
+
+  @override
+  String get myListEmpty =>
+      'Bir kelime, söz ya da not ekle. Sırası gelince duvar kâğıdında görünür.';
+
+  @override
+  String get myListAdd => 'Ekle';
+
+  @override
+  String get myListEdit => 'Düzenle';
+
+  @override
+  String get myListDelete => 'Sil';
+
+  @override
+  String get myListDeleted => 'Silindi';
+
+  @override
+  String get undo => 'Geri al';
+
+  @override
+  String get save => 'Kaydet';
+
+  @override
+  String get myListText => 'Kelime, söz ya da not';
+
+  @override
+  String get myListDetail => 'Anlamı ya da açıklaması (isteğe bağlı)';
+
+  @override
+  String get myListUse => 'Duvar kâğıdında göster';
+
+  @override
+  String get myListImport => 'İçe aktar';
+
+  @override
+  String get myListExport => 'Dışa aktar';
+
+  @override
+  String get myListFormat =>
+      'Metin ya da CSV dosyası: her satırda bir madde, “metin,açıklama” biçiminde.';
+
+  @override
+  String myListImported(int added, int skipped) {
+    return 'Eklendi: $added · Atlandı: $skipped';
+  }
+
+  @override
+  String get myListImportFailed => 'Dosya okunamadı';
 }

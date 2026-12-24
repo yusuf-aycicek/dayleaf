@@ -596,4 +596,60 @@ class AppLocalizationsId extends AppLocalizations {
   String stepOf(int current, int total) {
     return '$current / $total';
   }
+
+  @override
+  String get categoryMyList => 'Daftarku';
+
+  @override
+  String get categoryMyListDescription =>
+      'Kata, kutipan, dan catatanmu sendiri';
+
+  @override
+  String get myListEmpty =>
+      'Tambahkan kata, kutipan, atau catatan. Isinya akan tampil di wallpaper saat gilirannya tiba.';
+
+  @override
+  String get myListAdd => 'Tambah';
+
+  @override
+  String get myListEdit => 'Edit';
+
+  @override
+  String get myListDelete => 'Hapus';
+
+  @override
+  String get myListDeleted => 'Dihapus';
+
+  @override
+  String get undo => 'Urungkan';
+
+  @override
+  String get save => 'Simpan';
+
+  @override
+  String get myListText => 'Kata, kutipan, atau catatan';
+
+  @override
+  String get myListDetail => 'Arti atau penjelasan (opsional)';
+
+  @override
+  String get myListUse => 'Tampilkan di wallpaper';
+
+  @override
+  String get myListImport => 'Impor';
+
+  @override
+  String get myListExport => 'Ekspor';
+
+  @override
+  String get myListFormat =>
+      'File teks atau CSV: satu entri per baris, dengan format “teks,penjelasan”.';
+
+  @override
+  String myListImported(int added, int skipped) {
+    return 'Ditambahkan: $added · Dilewati: $skipped';
+  }
+
+  @override
+  String get myListImportFailed => 'File tidak dapat dibaca';
 }

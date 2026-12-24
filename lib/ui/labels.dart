@@ -30,6 +30,7 @@ extension Labels on AppLocalizations {
     'philosophy_concepts' => categoryPhilosophyConceptsDescription,
     'psychology_concepts' => categoryPsychologyConceptsDescription,
     'etymology' => categoryEtymologyDescription,
+    'my_list' => categoryMyListDescription,
     _ => '',
   };
 
@@ -38,6 +39,7 @@ extension Labels on AppLocalizations {
     CategoryGroup.software => groupSoftware,
     CategoryGroup.knowledge => groupKnowledge,
     CategoryGroup.mind => groupMind,
+    CategoryGroup.mine => categoryMyList,
   };
 
   /// "German" / "Almanca": the name of a word language in the interface
@@ -84,6 +86,7 @@ IconData categoryIcon(String id) => switch (id) {
   'philosophy_concepts' => Icons.psychology_alt_outlined,
   'psychology_concepts' => Icons.psychology_outlined,
   'etymology' => Icons.history_edu_outlined,
+  'my_list' => Icons.edit_note_rounded,
   _ => Icons.category_outlined,
 };
 
@@ -133,5 +136,6 @@ String categoryCode(String id) => switch (id) {
   'philosophy_concepts' => 'PHIL',
   'psychology_concepts' => 'PSY',
   'etymology' => 'ETYM',
+  'my_list' => 'MY',
   _ => id.toUpperCase(),
 };

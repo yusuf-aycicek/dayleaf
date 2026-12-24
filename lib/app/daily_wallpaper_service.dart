@@ -80,6 +80,12 @@ class DailyWallpaperService {
     return dayIndexOf(clock.now()) + offset;
   }
 
+  /// The bundled content plus the user's own list.
+  Future<ContentLibrary> library() async => (await content.load()).withCategory(
+    ContentCatalog.myList.id,
+    [for (final i in await store.loadMyList()) i.toContent()],
+  );
+
   String languageFor(UserSettings settings) {
     final code =
         settings.languageCode ??
@@ -156,7 +162,7 @@ class DailyWallpaperService {
     }
 
     try {
-      final library = await content.load();
+      final library = await this.library();
       final (unstyled, picked) = ContentSelector(library)
           .pickForDay(day, settings, progress);
       progress = picked;
@@ -214,7 +220,7 @@ class DailyWallpaperService {
   Future<DailyPick?> todaysPick() async {
     await collectWidgetMarks();
     final settings = await store.loadSettings();
-    final library = await content.load();
+    final library = await this.library();
     final (unstyled, picked) = ContentSelector(library)
         .pickForDay(await today(), settings, await store.loadProgress());
     if (unstyled == null) {
@@ -259,7 +265,7 @@ class DailyWallpaperService {
       final entry = progress.entryFor(await today());
       final item = entry == null
           ? null
-          : (await content.load()).findById(entry.itemId);
+          : (await library()).findById(entry.itemId);
       if (item == null) return;
       final l10n = lookupAppLocalizations(ui.Locale(languageFor(settings)));
       final c = wallpaperContentFor(
@@ -274,7 +280,7 @@ class DailyWallpaperService {
           badge: c.badge,
           title: c.title,
           subtitle: c.subtitle ?? c.body,
-          canMark: item is WordItem,
+          canMark: item.canMark,
           known: progress.known.contains(item.id),
           knowLabel: l10n.iKnowThis,
         ),
@@ -437,6 +443,7 @@ String categoryLabel(AppLocalizations l10n, String categoryId) =>
       'philosophy_concepts' => l10n.categoryPhilosophyConcepts,
       'psychology_concepts' => l10n.categoryPsychologyConcepts,
       'etymology' => l10n.categoryEtymology,
+      'my_list' => l10n.categoryMyList,
       _ => categoryId,
     };
 

@@ -170,5 +170,22 @@
   "settingsGroupContent": "Contenuti",
   "settingsGroupLook": "Aspetto",
   "settingsGroupScreen": "Schermata",
-  "stepOf": "{current} / {total}"
+  "stepOf": "{current} / {total}",
+  "categoryMyList": "La mia lista",
+  "categoryMyListDescription": "Le tue parole, frasi e note",
+  "myListEmpty": "Aggiungi una parola, una frase o una nota. Comparirà sullo sfondo al suo turno.",
+  "myListAdd": "Aggiungi",
+  "myListEdit": "Modifica",
+  "myListDelete": "Elimina",
+  "myListDeleted": "Eliminato",
+  "undo": "Annulla",
+  "save": "Salva",
+  "myListText": "Parola, frase o nota",
+  "myListDetail": "Significato o dettaglio (facoltativo)",
+  "myListUse": "Mostra sullo sfondo",
+  "myListImport": "Importa",
+  "myListExport": "Esporta",
+  "myListFormat": "File di testo o CSV: una voce per riga, come «testo,dettaglio».",
+  "myListImported": "Aggiunte: {added} · Saltate: {skipped}",
+  "myListImportFailed": "Impossibile leggere il file"
 }

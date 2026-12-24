@@ -170,5 +170,22 @@
   "settingsGroupContent": "Conteúdo",
   "settingsGroupLook": "Aparência",
   "settingsGroupScreen": "Tela",
-  "stepOf": "{current} / {total}"
+  "stepOf": "{current} / {total}",
+  "categoryMyList": "Minha lista",
+  "categoryMyListDescription": "Suas próprias palavras, frases e notas",
+  "myListEmpty": "Adicione uma palavra, uma frase ou uma nota. Ela aparece no papel de parede na sua vez.",
+  "myListAdd": "Adicionar",
+  "myListEdit": "Editar",
+  "myListDelete": "Excluir",
+  "myListDeleted": "Excluído",
+  "undo": "Desfazer",
+  "save": "Salvar",
+  "myListText": "Palavra, frase ou nota",
+  "myListDetail": "Significado ou detalhe (opcional)",
+  "myListUse": "Mostrar no papel de parede",
+  "myListImport": "Importar",
+  "myListExport": "Exportar",
+  "myListFormat": "Arquivo de texto ou CSV: um item por linha, como “texto,detalhe”.",
+  "myListImported": "Adicionados: {added} · Ignorados: {skipped}",
+  "myListImportFailed": "Não foi possível ler o arquivo"
 }

@@ -173,7 +173,7 @@ List<String> toggleCategory(List<String> ids, String id) {
   final set = {...ids};
   if (!set.remove(id)) set.add(id);
   return [
-    for (final c in ContentCatalog.categories)
+    for (final c in ContentCatalog.selectable)
       if (set.contains(c.id)) c.id,
   ];
 }
@@ -545,45 +545,47 @@ class _Interests extends ConsumerWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        for (final g in CategoryGroup.values) ...[
-          GroupLabel(l10n.group(g)),
-          for (final c in ContentCatalog.categories)
-            if (c.group == g) ...[
-              _InterestCard(
-                category: c,
-                example: _example(library, c.id, lang, meaningLang),
-                selected: settings.categoryIds.contains(c.id),
-                onTap: () => onChanged(
-                  (x) => x.copyWith(
-                    categoryIds: toggleCategory(x.categoryIds, c.id),
+        for (final g in CategoryGroup.values)
+          // The user's own list is still empty at this point.
+          if (g != CategoryGroup.mine) ...[
+            GroupLabel(l10n.group(g)),
+            for (final c in ContentCatalog.categories)
+              if (c.group == g) ...[
+                _InterestCard(
+                  category: c,
+                  example: _example(library, c.id, lang, meaningLang),
+                  selected: settings.categoryIds.contains(c.id),
+                  onTap: () => onChanged(
+                    (x) => x.copyWith(
+                      categoryIds: toggleCategory(x.categoryIds, c.id),
+                    ),
                   ),
                 ),
-              ),
-              if (c.kind == ContentKind.word &&
-                  c.language != null &&
-                  settings.categoryIds.contains(c.id) &&
-                  levelShownFor.add(c.language!))
-                Padding(
-                  padding: const EdgeInsets.fromLTRB(6, 2, 6, 14),
-                  child: _LevelPicker(
-                    language: c.language!,
-                    level: settings.levelFor(c.language!),
-                    onSelected: (l) =>
-                        onChanged((x) => x.withLevel(c.language!, l)),
+                if (c.kind == ContentKind.word &&
+                    c.language != null &&
+                    settings.categoryIds.contains(c.id) &&
+                    levelShownFor.add(c.language!))
+                  Padding(
+                    padding: const EdgeInsets.fromLTRB(6, 2, 6, 14),
+                    child: _LevelPicker(
+                      language: c.language!,
+                      level: settings.levelFor(c.language!),
+                      onSelected: (l) =>
+                          onChanged((x) => x.withLevel(c.language!, l)),
+                    ),
                   ),
+              ],
+            // With a word category selected, the language of its meanings.
+            if (g == CategoryGroup.languages && settings.hasWordCategory)
+              Padding(
+                padding: const EdgeInsets.fromLTRB(6, 0, 6, 14),
+                child: _MeaningLanguagePicker(
+                  language: meaningLang,
+                  onSelected: (code) =>
+                      onChanged((x) => x.copyWith(meaningLanguageCode: code)),
                 ),
-            ],
-          // With a word category selected, the language of its meanings.
-          if (g == CategoryGroup.languages && settings.hasWordCategory)
-            Padding(
-              padding: const EdgeInsets.fromLTRB(6, 0, 6, 14),
-              child: _MeaningLanguagePicker(
-                language: meaningLang,
-                onSelected: (code) =>
-                    onChanged((x) => x.copyWith(meaningLanguageCode: code)),
               ),
-            ),
-        ],
+          ],
       ],
     );
   }

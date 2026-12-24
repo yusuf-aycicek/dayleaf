@@ -17,7 +17,14 @@ import '../labels.dart';
     headword,
     meaning.resolve(meaningLang ?? lang),
   ),
-  TextItem(:final text) => (text.resolve(lang), null),
+  // The user's own entries show their meaning; bundled texts are read on
+  // their own.
+  TextItem(:final text, :final detail, :final categoryId) => (
+    text.resolve(lang),
+    categoryId == ContentCatalog.myList.id && !detail.isEmpty
+        ? detail.resolve(lang)
+        : null,
+  ),
   TermItem(:final term, :final text) => (term, text.resolve(lang)),
 };
 

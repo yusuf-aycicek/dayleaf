@@ -34,7 +34,15 @@ enum ContentKind {
 }
 
 /// How the interests list is grouped.
-enum CategoryGroup { languages, software, knowledge, mind }
+enum CategoryGroup {
+  languages,
+  software,
+  knowledge,
+  mind,
+
+  /// The user's own list; it has no bundled content.
+  mine,
+}
 
 /// Grammatical gender of a noun in German, Spanish or French.
 enum GrammaticalGender {
@@ -63,6 +71,8 @@ class LocalizedText {
   String resolve(String language) =>
       values[language] ?? values['en'] ?? values.values.first;
 
+  bool get isEmpty => values.values.every((v) => v.trim().isEmpty);
+
   bool has(String language) => (values[language] ?? '').trim().isNotEmpty;
 }
 
@@ -79,6 +89,9 @@ sealed class ContentItem {
 
   /// Reserved for a future premium tier. Everything is free for now.
   final bool isPremium;
+
+  /// Whether it can be marked "I know this" / "show again".
+  bool get canMark => ContentCatalog.byId(categoryId)?.canMark ?? false;
 }
 
 final class WordItem extends ContentItem {
@@ -207,6 +220,9 @@ class ContentCategory {
 
   /// Reserved for a future premium tier. Everything is free for now.
   final bool isPremium;
+
+  /// Whether its items can be marked "I know this" / "show again".
+  bool get canMark => kind == ContentKind.word || group == CategoryGroup.mine;
 
   String get assetPath => 'assets/content/$id.json';
 }
@@ -363,8 +379,20 @@ abstract final class ContentCatalog {
     etymology,
   ];
 
+  /// The user's own words, quotes and notes. Not in [categories]: its
+  /// items come from the phone's storage, not from an asset file.
+  static const myList = ContentCategory(
+    id: 'my_list',
+    kind: ContentKind.text,
+    idPrefix: 'my',
+    group: CategoryGroup.mine,
+  );
+
+  /// Everything the user can select, in rotation order.
+  static const List<ContentCategory> selectable = [...categories, myList];
+
   static ContentCategory? byId(String id) {
-    for (final c in categories) {
+    for (final c in selectable) {
       if (c.id == id) return c;
     }
     return null;
@@ -376,6 +404,10 @@ class ContentLibrary {
   const ContentLibrary(this.itemsByCategory);
 
   final Map<String, List<ContentItem>> itemsByCategory;
+
+  /// This library with [items] as the content of [categoryId].
+  ContentLibrary withCategory(String categoryId, List<ContentItem> items) =>
+      ContentLibrary({...itemsByCategory, categoryId: items});
 
   List<ContentItem> itemsOf(String categoryId) =>
       itemsByCategory[categoryId] ?? const [];

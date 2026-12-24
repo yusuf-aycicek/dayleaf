@@ -98,6 +98,7 @@ class DayleafPalette extends ThemeExtension<DayleafPalette> {
     CategoryGroup.software => lightBlue,
     CategoryGroup.knowledge => yellow,
     CategoryGroup.mind => pinkTint,
+    CategoryGroup.mine => yellow,
   };
 
   @override

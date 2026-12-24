@@ -12,6 +12,7 @@ import '../../platform/background_tasks.dart';
 import '../design/components.dart';
 import '../design/palette.dart';
 import '../labels.dart';
+import '../my_list/my_list_screen.dart';
 import '../onboarding/onboarding_screen.dart' show toggleCategory;
 import '../widgets/choice_tiles.dart';
 import '../theme.dart';
@@ -58,6 +59,17 @@ class SettingsScreen extends ConsumerWidget {
                     showDragHandle: true,
                     isScrollControlled: true,
                     builder: (_) => const _InterestsSheet(),
+                  ),
+                ),
+                SettingRow(
+                  icon: categoryIcon(ContentCatalog.myList.id),
+                  title: l10n.categoryMyList,
+                  value: '${ref.watch(myListProvider).value?.length ?? 0}',
+                  onTap: () => Navigator.push(
+                    context,
+                    MaterialPageRoute<void>(
+                      builder: (_) => const MyListScreen(),
+                    ),
                   ),
                 ),
                 for (final lang in settings.wordLanguages)
@@ -289,6 +301,7 @@ class _InterestsSheet extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context);
     final s = ref.watch(settingsProvider).value ?? const UserSettings();
+    final hasMyList = ref.watch(myListProvider).value?.isNotEmpty ?? false;
     return SafeArea(
       child: SingleChildScrollView(
         padding: const EdgeInsets.fromLTRB(20, 0, 20, 16),
@@ -296,27 +309,28 @@ class _InterestsSheet extends ConsumerWidget {
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             ScreenTitle(l10n.settingsInterests, size: 26),
-            for (final g in CategoryGroup.values) ...[
-              GroupLabel(l10n.group(g)),
-              for (final c in ContentCatalog.categories)
-                if (c.group == g)
-                  ChoiceTile(
-                    title: l10n.category(c.id),
-                    subtitle: l10n.categoryDescription(c.id),
-                    icon: categoryIcon(c.id),
-                    multi: true,
-                    color: DayleafPalette.groupColor(g),
-                    selected: s.categoryIds.contains(c.id),
-                    onTap: () {
-                      final next = toggleCategory(s.categoryIds, c.id);
-                      // At least one interest must stay selected.
-                      if (next.isEmpty) return;
-                      ref
-                          .read(settingsProvider.notifier)
-                          .change((x) => x.copyWith(categoryIds: next));
-                    },
-                  ),
-            ],
+            for (final g in CategoryGroup.values)
+              if (g != CategoryGroup.mine || hasMyList) ...[
+                GroupLabel(l10n.group(g)),
+                for (final c in ContentCatalog.selectable)
+                  if (c.group == g)
+                    ChoiceTile(
+                      title: l10n.category(c.id),
+                      subtitle: l10n.categoryDescription(c.id),
+                      icon: categoryIcon(c.id),
+                      multi: true,
+                      color: DayleafPalette.groupColor(g),
+                      selected: s.categoryIds.contains(c.id),
+                      onTap: () {
+                        final next = toggleCategory(s.categoryIds, c.id);
+                        // At least one interest must stay selected.
+                        if (next.isEmpty) return;
+                        ref
+                            .read(settingsProvider.notifier)
+                            .change((x) => x.copyWith(categoryIds: next));
+                      },
+                    ),
+              ],
             const SizedBox(height: 12),
             PrimaryButton(
               label: l10n.done,

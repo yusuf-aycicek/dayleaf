@@ -2,6 +2,7 @@ import 'dart:convert';
 
 import 'package:shared_preferences/shared_preferences.dart';
 
+import '../domain/my_list.dart';
 import '../domain/progress.dart';
 import '../domain/user_settings.dart';
 
@@ -18,6 +19,7 @@ class AppStore {
 
   static const _settingsKey = 'settings.v1';
   static const _progressKey = 'progress.v1';
+  static const _myListKey = 'myList.v1';
   static const _displaySizeKey = 'displaySize.v1';
   static const _backgroundLogKey = 'backgroundLog.v1';
   static const _debugDayOffsetKey = 'debugDayOffset.v1';
@@ -35,6 +37,26 @@ class AppStore {
 
   Future<void> saveProgress(ProgressState progress) =>
       _prefs.setString(_progressKey, jsonEncode(progress.toJson()));
+
+  /// The user's own list; entries that cannot be read are left out.
+  Future<List<MyListItem>> loadMyList() async =>
+      _decode(
+        await _prefs.getString(_myListKey),
+        (json) => switch (json['items']) {
+          final List<Object?> items => [
+            for (final i in items) ?MyListItem.tryParse(i),
+          ],
+          _ => const <MyListItem>[],
+        },
+      ) ??
+      const [];
+
+  Future<void> saveMyList(List<MyListItem> items) => _prefs.setString(
+    _myListKey,
+    jsonEncode({
+      'items': [for (final i in items) i.toJson()],
+    }),
+  );
 
   /// Last known physical screen size, for when the platform cannot be asked.
   Future<(int, int)?> loadDisplaySize() async {
