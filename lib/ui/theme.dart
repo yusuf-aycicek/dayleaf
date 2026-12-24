@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 
 import 'design/palette.dart';
 
@@ -121,6 +122,10 @@ abstract final class AppTheme {
         foregroundColor: p.ink,
         elevation: 0,
         scrolledUnderElevation: 0,
+        // The bar is transparent, so Flutter cannot tell what is behind it.
+        systemOverlayStyle: p.brightness == Brightness.light
+            ? SystemUiOverlayStyle.dark
+            : SystemUiOverlayStyle.light,
         titleTextStyle: s(18, FontWeight.w800),
       ),
       cardTheme: CardThemeData(

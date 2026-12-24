@@ -605,7 +605,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get myListEmpty =>
-      'Bir kelime, söz ya da not ekle. Sırası gelince duvar kâğıdında görünür.';
+      'Bir kelime, söz ya da not ekle. Sırası gelince duvar kağıdında görünür.';
 
   @override
   String get myListAdd => 'Ekle';
@@ -632,7 +632,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get myListDetail => 'Anlamı ya da açıklaması (isteğe bağlı)';
 
   @override
-  String get myListUse => 'Duvar kâğıdında göster';
+  String get myListUse => 'Duvar kağıdında göster';
 
   @override
   String get myListImport => 'İçe aktar';
