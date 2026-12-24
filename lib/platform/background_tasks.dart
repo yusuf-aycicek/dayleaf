@@ -1,4 +1,7 @@
+import 'dart:ui' show DartPluginRegistrant;
+
 import 'package:flutter/widgets.dart';
+import 'package:wallpaper_bridge/wallpaper_bridge.dart';
 import 'package:workmanager/workmanager.dart';
 
 import '../app/daily_wallpaper_service.dart';
@@ -49,6 +52,22 @@ abstract final class BackgroundTasks {
         existingWorkPolicy: ExistingWorkPolicy.append,
         initialDelay: delay,
       );
+}
+
+/// Entry point of the "New leaf" Quick Settings tile. `NewLeafJob` (Kotlin)
+/// starts it by this library and name in an engine of its own.
+@pragma('vm:entry-point')
+Future<void> newLeafMain() async {
+  WidgetsFlutterBinding.ensureInitialized();
+  DartPluginRegistrant.ensureInitialized();
+  var ok = false;
+  try {
+    final result = await createDailyWallpaperService().newLeaf();
+    debugPrint('dayleaf tile: $result');
+    ok = result.outcome == ApplyOutcome.applied;
+  } finally {
+    await WallpaperBridge.newLeafDone(ok: ok);
+  }
 }
 
 /// Entry point of the background engine. Must be a top-level function

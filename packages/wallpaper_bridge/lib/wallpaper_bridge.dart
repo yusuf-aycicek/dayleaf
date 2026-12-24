@@ -46,6 +46,10 @@ abstract final class WallpaperBridge {
 
   static Future<void> clearPhoto() => channel.invokeMethod<void>('clearPhoto');
 
+  /// Tells the Quick Settings tile's job that it can end.
+  static Future<void> newLeafDone({required bool ok}) =>
+      channel.invokeMethod<void>('newLeafDone', ok);
+
   /// Stores and shows [snapshot] on the home screen widget.
   static Future<void> updateWidget(Map<String, Object?> snapshot) =>
       channel.invokeMethod<void>('updateWidget', snapshot);

@@ -56,6 +56,9 @@ class DayleafWidget : AppWidgetProvider() {
             refresh(context)
         }
 
+        /** Whether the app has been set up and chose a leaf. */
+        fun hasLeaf(context: Context): Boolean = prefs(context).contains(ITEM_ID)
+
         fun pendingKnown(context: Context): List<String> =
             prefs(context).getStringSet(PENDING, emptySet()).orEmpty().toList()
 

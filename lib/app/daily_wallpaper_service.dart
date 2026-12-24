@@ -349,6 +349,15 @@ class DailyWallpaperService {
     return next;
   }
 
+  /// The Quick Settings tile: sets the current leaf if it is not on the
+  /// screen yet, otherwise sets the same leaf in another style.
+  Future<ApplyResult> newLeaf() async {
+    final result = await ensureToday(trigger: ApplyTrigger.user);
+    if (result.outcome != ApplyOutcome.alreadyApplied) return result;
+    await tryAnotherStyle();
+    return ensureToday(trigger: ApplyTrigger.user, force: true);
+  }
+
   Future<(DailyPick, ProgressState)> _styled(
     DailyPick pick,
     UserSettings settings,

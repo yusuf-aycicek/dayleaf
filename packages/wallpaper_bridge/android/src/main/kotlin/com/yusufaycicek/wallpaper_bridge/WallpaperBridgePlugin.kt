@@ -71,6 +71,10 @@ class WallpaperBridgePlugin : FlutterPlugin, MethodChannel.MethodCallHandler, Ac
                 PhotoStore.clear(context)
                 result.success(null)
             }
+            "newLeafDone" -> {
+                NewLeafJob.finished(call.arguments<Boolean>() == true)
+                result.success(null)
+            }
             "updateWidget" -> {
                 DayleafWidget.save(context, call.arguments<Map<String, Any?>>().orEmpty())
                 result.success(null)

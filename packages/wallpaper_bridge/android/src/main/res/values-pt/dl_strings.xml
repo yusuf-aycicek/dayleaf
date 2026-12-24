@@ -2,4 +2,6 @@
 <resources>
     <string name="dl_widget_description">A folha de hoje num cartão pequeno</string>
     <string name="dl_widget_empty">Abra o Dayleaf para ver a folha de hoje</string>
+    <string name="dl_tile_label">Nova folha</string>
+    <string name="dl_tile_busy">Preparando…</string>
 </resources>

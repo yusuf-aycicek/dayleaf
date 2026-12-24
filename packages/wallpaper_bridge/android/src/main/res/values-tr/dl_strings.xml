@@ -2,4 +2,6 @@
 <resources>
     <string name="dl_widget_description">Günün yaprağı, küçük bir kart olarak</string>
     <string name="dl_widget_empty">Günün yaprağı için Dayleaf’i aç</string>
+    <string name="dl_tile_label">Yeni yaprak</string>
+    <string name="dl_tile_busy">Hazırlanıyor…</string>
 </resources>
