@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The same colours as lib/ui/design/palette.dart. -->
+<resources>
+    <color name="dl_card">#F7F3EC</color>
+    <color name="dl_ink">#1A1A1A</color>
+    <color name="dl_ink_soft">#57534A</color>
+    <color name="dl_line">#1A1A1A</color>
+    <color name="dl_pink">#FF5C8A</color>
+    <color name="dl_yellow">#FFD23F</color>
+    <color name="dl_on_accent">#1A1A1A</color>
+</resources>

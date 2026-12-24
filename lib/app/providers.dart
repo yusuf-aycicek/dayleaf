@@ -78,6 +78,8 @@ class ProgressNotifier extends AsyncNotifier<ProgressState> {
     final next = change(await store.loadProgress());
     await store.saveProgress(next);
     state = AsyncData(next);
+    // "I know this" also shows on the home screen widget.
+    unawaited(ref.read(serviceProvider).refreshWidget());
   }
 
   Future<void> toggleFavorite(String itemId) =>

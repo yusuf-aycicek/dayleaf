@@ -6,11 +6,14 @@ import 'package:flutter/foundation.dart';
 import '../core/app_config.dart';
 import '../core/clock.dart';
 import '../data/app_store.dart';
+import '../data/content_models.dart';
 import '../data/content_repository.dart';
 import '../domain/content_selector.dart';
 import '../domain/progress.dart';
+import '../domain/spaced_repetition.dart';
 import '../domain/user_settings.dart';
 import '../l10n/gen/app_localizations.dart';
+import '../platform/home_widget_port.dart';
 import '../platform/wallpaper_port.dart';
 import '../domain/style_selector.dart';
 import '../rendering/layout.dart';
@@ -52,6 +55,7 @@ class DailyWallpaperService {
     required this.port,
     this.clock = const SystemClock(),
     this.systemLanguage,
+    this.homeWidget,
     StyleRepository? styles,
   }) : styles = styles ?? StyleRepository(languages: appLanguages);
 
@@ -60,6 +64,9 @@ class DailyWallpaperService {
   final WallpaperPort port;
   final Clock clock;
   final StyleRepository styles;
+
+  /// The home screen widget; null where there is none (tests).
+  final HomeWidgetPort? homeWidget;
 
   /// Overrides the platform locale (tests).
   final String? systemLanguage;
@@ -105,7 +112,11 @@ class DailyWallpaperService {
     final done = Completer<void>();
     _running = done.future;
     try {
+      final marked = await collectWidgetMarks();
       final result = await _ensureToday(trigger, force);
+      // The cheap early exit loads no content, so it leaves the widget
+      // alone unless a mark changed.
+      if (marked || result.pick != null) await refreshWidget();
       if (trigger == ApplyTrigger.background) {
         await store.appendBackgroundLog(
           '${DateTime.now().toIso8601String().substring(0, 19)} ${result.outcome.name}'
@@ -201,6 +212,7 @@ class DailyWallpaperService {
 
   /// Today's content without applying it (home screen preview).
   Future<DailyPick?> todaysPick() async {
+    await collectWidgetMarks();
     final settings = await store.loadSettings();
     final library = await content.load();
     final (unstyled, picked) = ContentSelector(library)
@@ -211,7 +223,65 @@ class DailyWallpaperService {
     }
     final (pick, progress) = await _styled(unstyled, settings, picked);
     await store.saveProgress(progress);
+    await refreshWidget();
     return pick;
+  }
+
+  /// Moves "I know this" taps made on the widget into the progress. True
+  /// when there were any. A widget problem must never stop the wallpaper.
+  Future<bool> collectWidgetMarks() async {
+    final port = homeWidget;
+    if (port == null) return false;
+    try {
+      final ids = await port.pendingKnown();
+      if (ids.isEmpty) return false;
+      var progress = await store.loadProgress();
+      for (final id in ids) {
+        progress = SpacedRepetition.markKnown(progress, id);
+      }
+      // Cleared only once saved, so a crash in between loses nothing.
+      await store.saveProgress(progress);
+      await port.clearKnown(ids);
+      return true;
+    } catch (e) {
+      debugPrint('dayleaf: reading widget marks failed: $e');
+      return false;
+    }
+  }
+
+  /// Shows the stored pick of today on the home screen widget.
+  Future<void> refreshWidget() async {
+    final port = homeWidget;
+    if (port == null) return;
+    try {
+      final settings = await store.loadSettings();
+      final progress = await store.loadProgress();
+      final entry = progress.entryFor(await today());
+      final item = entry == null
+          ? null
+          : (await content.load()).findById(entry.itemId);
+      if (item == null) return;
+      final l10n = lookupAppLocalizations(ui.Locale(languageFor(settings)));
+      final c = wallpaperContentFor(
+        item,
+        l10n: l10n,
+        day: entry!.day,
+        meaningLanguage: meaningLanguageFor(settings),
+      );
+      await port.update(
+        WidgetSnapshot(
+          itemId: item.id,
+          badge: c.badge,
+          title: c.title,
+          subtitle: c.subtitle ?? c.body,
+          canMark: item is WordItem,
+          known: progress.known.contains(item.id),
+          knowLabel: l10n.iKnowThis,
+        ),
+      );
+    } catch (e) {
+      debugPrint('dayleaf: updating the widget failed: $e');
+    }
   }
 
   /// The style of [day]: the one stored for it when still allowed,
@@ -381,5 +451,6 @@ DailyWallpaperService createDailyWallpaperService({
   store: AppStore(),
   content: ContentRepository(languages: appLanguages, throwOnErrors: false),
   port: const AndroidWallpaperPort(),
+  homeWidget: const AndroidHomeWidgetPort(),
   clock: clock,
 );

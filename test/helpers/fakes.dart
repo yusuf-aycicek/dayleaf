@@ -1,4 +1,5 @@
 import 'package:dayleaf/domain/user_settings.dart';
+import 'package:dayleaf/platform/home_widget_port.dart';
 import 'package:dayleaf/platform/wallpaper_port.dart';
 import 'package:flutter/services.dart';
 
@@ -24,4 +25,24 @@ class FakePort implements WallpaperPort {
     applied.add((width, height, target, rgba.length));
     images.add(rgba);
   }
+}
+
+class FakeHomeWidget implements HomeWidgetPort {
+  final shown = <WidgetSnapshot>[];
+  final pending = <String>[];
+  bool fail = false;
+
+  @override
+  Future<void> update(WidgetSnapshot snapshot) async {
+    if (fail) throw PlatformException(code: 'WIDGET');
+    shown.add(snapshot);
+  }
+
+  @override
+  Future<List<String>> pendingKnown() async =>
+      fail ? throw PlatformException(code: 'WIDGET') : [...pending];
+
+  @override
+  Future<void> clearKnown(List<String> ids) async =>
+      pending.removeWhere(ids.contains);
 }

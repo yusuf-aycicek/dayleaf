@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="dl_widget_description">La hoja de hoy en una tarjeta pequeña</string>
+    <string name="dl_widget_empty">Abre Dayleaf para ver la hoja de hoy</string>
+</resources>

@@ -1,4 +1,19 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
     <!-- Normal (install-time) permission: no runtime prompt. -->
     <uses-permission android:name="android.permission.SET_WALLPAPER" />
+
+    <application>
+        <!-- Exported so the launcher can reach it; the "I know this" tap
+             comes back through an explicit PendingIntent. -->
+        <receiver
+            android:name=".DayleafWidget"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/dl_widget_info" />
+        </receiver>
+    </application>
 </manifest>

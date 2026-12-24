@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="dl_widget_description">Il foglio di oggi in una piccola scheda</string>
+    <string name="dl_widget_empty">Apri Dayleaf per il foglio di oggi</string>
+</resources>

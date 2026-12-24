@@ -31,4 +31,15 @@ abstract final class WallpaperBridge {
     'height': height,
     'target': target,
   });
+
+  /// Stores and shows [snapshot] on the home screen widget.
+  static Future<void> updateWidget(Map<String, Object?> snapshot) =>
+      channel.invokeMethod<void>('updateWidget', snapshot);
+
+  /// Item ids marked "I know this" on the widget and not yet cleared.
+  static Future<List<String>> pendingKnown() async =>
+      await channel.invokeListMethod<String>('pendingKnown') ?? const [];
+
+  static Future<void> clearKnown(List<String> ids) =>
+      channel.invokeMethod<void>('clearKnown', ids);
 }

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="dl_card">#201E1B</color>
+    <color name="dl_ink">#F2EDE4</color>
+    <color name="dl_ink_soft">#B9B2A6</color>
+    <color name="dl_line">#F2EDE4</color>
+</resources>

@@ -49,6 +49,15 @@ class WallpaperBridgePlugin : FlutterPlugin, MethodChannel.MethodCallHandler {
                 result.success(wm.isWallpaperSupported && wm.isSetWallpaperAllowed)
             }
             "setWallpaper" -> setWallpaper(call, result)
+            "updateWidget" -> {
+                DayleafWidget.save(context, call.arguments<Map<String, Any?>>().orEmpty())
+                result.success(null)
+            }
+            "pendingKnown" -> result.success(DayleafWidget.pendingKnown(context))
+            "clearKnown" -> {
+                DayleafWidget.clearKnown(context, call.arguments<List<String>>().orEmpty())
+                result.success(null)
+            }
             else -> result.notImplemented()
         }
     }
