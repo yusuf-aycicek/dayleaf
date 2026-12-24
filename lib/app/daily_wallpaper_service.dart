@@ -149,12 +149,19 @@ class DailyWallpaperService {
     final language = languageFor(settings);
 
     // Fast path: nothing changed since the last apply today.
-    final entry = progress.entryFor(day);
+    final slot = settings.slotAt(clock.now());
+    final entry = progress.entryFor(day, slot);
     if (!force &&
         entry != null &&
         settings.categoryIds.contains(entry.categoryId) &&
         progress.lastApplied?.day == day) {
-      final style = await _styleFor(day, entry.categoryId, settings, progress);
+      final style = await _styleFor(
+        day,
+        slot,
+        entry.categoryId,
+        settings,
+        progress,
+      );
       if (progress.lastApplied?.key ==
           applyKey(entry.itemId, style, settings, language)) {
         return const ApplyResult(ApplyOutcome.alreadyApplied);
@@ -164,7 +171,7 @@ class DailyWallpaperService {
     try {
       final library = await this.library();
       final (unstyled, picked) = ContentSelector(library)
-          .pickForDay(day, settings, progress);
+          .pickForDay(day, settings, progress, slot: slot);
       progress = picked;
       if (unstyled == null) {
         await store.saveProgress(progress);
@@ -221,8 +228,12 @@ class DailyWallpaperService {
     await collectWidgetMarks();
     final settings = await store.loadSettings();
     final library = await this.library();
-    final (unstyled, picked) = ContentSelector(library)
-        .pickForDay(await today(), settings, await store.loadProgress());
+    final (unstyled, picked) = ContentSelector(library).pickForDay(
+      await today(),
+      settings,
+      await store.loadProgress(),
+      slot: settings.slotAt(clock.now()),
+    );
     if (unstyled == null) {
       await store.saveProgress(picked);
       return null;
@@ -263,7 +274,10 @@ class DailyWallpaperService {
     try {
       final settings = await store.loadSettings();
       final progress = await store.loadProgress();
-      final entry = progress.entryFor(await today());
+      final entry = progress.entryFor(
+        await today(),
+        settings.slotAt(clock.now()),
+      );
       final item = entry == null
           ? null
           : (await library()).findById(entry.itemId);
@@ -291,10 +305,11 @@ class DailyWallpaperService {
     }
   }
 
-  /// The style of [day]: the one stored for it when still allowed,
-  /// otherwise a new pick that differs from yesterday's.
+  /// The style of a leaf: the one stored for it when still allowed,
+  /// otherwise a new pick that differs from the leaf before it.
   Future<String?> _styleFor(
     int day,
+    int slot,
     String categoryId,
     UserSettings settings,
     ProgressState progress,
@@ -303,9 +318,9 @@ class DailyWallpaperService {
     categoryId: categoryId,
     settings: settings,
     choices: (await styles.load()).choices,
-    today: progress.entryFor(day)?.styleName,
-    yesterday: progress.entryFor(day - 1)?.styleName,
-    todayIsTrial: progress.entryFor(day)?.trialStyle ?? false,
+    today: progress.entryFor(day, slot)?.styleName,
+    yesterday: progress.entryBefore(day, slot)?.styleName,
+    todayIsTrial: progress.entryFor(day, slot)?.trialStyle ?? false,
   );
 
   /// "Try another style": today's content in a different style, for today
@@ -315,14 +330,15 @@ class DailyWallpaperService {
     final day = await today();
     final settings = await store.loadSettings();
     final progress = await store.loadProgress();
-    final entry = progress.entryFor(day);
+    final slot = settings.slotAt(clock.now());
+    final entry = progress.entryFor(day, slot);
     if (entry == null) return null;
     final next = StyleSelector.another(
       categoryId: entry.categoryId,
       choices: (await styles.load()).choices,
-      current: await _styleFor(day, entry.categoryId, settings, progress),
+      current: await _styleFor(day, slot, entry.categoryId, settings, progress),
     );
-    await store.saveProgress(progress.withTrialStyle(day, next));
+    await store.saveProgress(progress.withTrialStyle(day, next, slot: slot));
     return next;
   }
 
@@ -331,8 +347,17 @@ class DailyWallpaperService {
     UserSettings settings,
     ProgressState progress,
   ) async {
-    final name = await _styleFor(pick.day, pick.categoryId, settings, progress);
-    return (pick.withStyle(name), progress.withStyle(pick.day, name));
+    final name = await _styleFor(
+      pick.day,
+      pick.slot,
+      pick.categoryId,
+      settings,
+      progress,
+    );
+    return (
+      pick.withStyle(name),
+      progress.withStyle(pick.day, name, slot: pick.slot),
+    );
   }
 
   Future<RenderedWallpaper> render(
@@ -350,6 +375,7 @@ class DailyWallpaperService {
         book.byName(
           await _styleFor(
             pick.day,
+            pick.slot,
             pick.categoryId,
             settings,
             const ProgressState(),

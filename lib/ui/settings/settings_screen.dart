@@ -192,12 +192,28 @@ class SettingsScreen extends ConsumerWidget {
                     ),
                   ),
                 ),
+                Semantics(
+                  toggled: settings.twiceDaily,
+                  child: SettingRow(
+                    icon: Icons.wb_twilight_rounded,
+                    title: l10n.settingsTwiceDaily,
+                    onTap: () =>
+                        update((s) => s.copyWith(twiceDaily: !s.twiceDaily)),
+                    trailing: InkSwitch(
+                      value: settings.twiceDaily,
+                      onChanged: (v) =>
+                          update((s) => s.copyWith(twiceDaily: v)),
+                    ),
+                  ),
+                ),
               ],
             ),
             Padding(
               padding: const EdgeInsets.fromLTRB(4, 8, 4, 0),
               child: Text(
-                l10n.settingsDailyChangeSubtitle,
+                settings.twiceDaily
+                    ? l10n.settingsTwiceDailySubtitle
+                    : l10n.settingsDailyChangeSubtitle,
                 style: AppType.sansStyle(
                   12.5,
                   FontWeight.w400,

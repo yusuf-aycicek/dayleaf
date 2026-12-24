@@ -724,4 +724,17 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get settingsShowProgress => 'Fortschritt anzeigen';
+
+  @override
+  String get settingsTwiceDaily => 'Zwei Blätter am Tag';
+
+  @override
+  String get settingsTwiceDailySubtitle =>
+      'Eines am Morgen und eines ab 18 Uhr. Das Abendblatt kann einige Stunden brauchen; beim Öffnen der App erscheint es sofort.';
+
+  @override
+  String get slotMorning => 'Morgen';
+
+  @override
+  String get slotEvening => 'Abend';
 }

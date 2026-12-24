@@ -6,7 +6,7 @@ import '../app/daily_wallpaper_service.dart';
 /// The daily job, scheduled with WorkManager.
 ///
 /// Android does not run periodic work at an exact time, so the job runs
-/// every [period] and does real work at most once a day: if today's
+/// every [period] and does real work once per leaf: if the current
 /// wallpaper is already set it returns after reading two preferences.
 /// Opening the app also applies today's wallpaper if the job has not yet.
 abstract final class BackgroundTasks {
@@ -21,16 +21,20 @@ abstract final class BackgroundTasks {
   static Future<void> initialize() =>
       Workmanager().initialize(callbackDispatcher);
 
-  static Future<void> schedule() => Workmanager().registerPeriodicTask(
-    uniqueName,
-    taskName,
-    frequency: period,
-    existingWorkPolicy: ExistingPeriodicWorkPolicy.update,
-    constraints: Constraints(
-      networkType: NetworkType.notRequired,
-      requiresBatteryNotLow: true,
-    ),
-  );
+  /// With two leaves a day: the evening leaf follows 18:00 sooner.
+  static const twiceDailyPeriod = Duration(hours: 3);
+
+  static Future<void> schedule({bool twiceDaily = false}) =>
+      Workmanager().registerPeriodicTask(
+        uniqueName,
+        taskName,
+        frequency: twiceDaily ? twiceDailyPeriod : period,
+        existingWorkPolicy: ExistingPeriodicWorkPolicy.update,
+        constraints: Constraints(
+          networkType: NetworkType.notRequired,
+          requiresBatteryNotLow: true,
+        ),
+      );
 
   static Future<void> cancel() => Workmanager().cancelByUniqueName(uniqueName);
 

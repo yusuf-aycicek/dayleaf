@@ -199,5 +199,9 @@
   "progressLegendLeaf": "Yaprak",
   "progressLegendMark": "İşaretleme yaptın",
   "progressHint": "Koyu kareler, Bugün ekranında “{know}” ya da “{again}” dediğin günlerdir.",
-  "settingsShowProgress": "İlerlemeyi göster"
+  "settingsShowProgress": "İlerlemeyi göster",
+  "settingsTwiceDaily": "Günde iki yaprak",
+  "settingsTwiceDailySubtitle": "Biri sabah, biri 18.00'den sonra. Akşam yaprağının gelmesi birkaç saat sürebilir; uygulamayı açarsan hemen gelir.",
+  "slotMorning": "Sabah",
+  "slotEvening": "Akşam"
 }

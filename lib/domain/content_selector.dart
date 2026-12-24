@@ -7,20 +7,29 @@ import 'user_settings.dart';
 class DailyPick {
   const DailyPick({
     required this.day,
+    this.slot = 0,
     required this.item,
     this.isReview = false,
     this.styleName,
   });
 
   final int day;
+
+  /// See [HistoryEntry.slot].
+  final int slot;
   final ContentItem item;
   final bool isReview;
 
   /// The style recipe chosen for the day (set by the service).
   final String? styleName;
 
-  DailyPick withStyle(String? name) =>
-      DailyPick(day: day, item: item, isReview: isReview, styleName: name);
+  DailyPick withStyle(String? name) => DailyPick(
+    day: day,
+    slot: slot,
+    item: item,
+    isReview: isReview,
+    styleName: name,
+  );
 
   String get categoryId => item.categoryId;
 }
@@ -30,7 +39,8 @@ class DailyPick {
 /// The choice is a pure function of (day, settings, progress, content):
 /// * Same day, same content: once a day has an entry in the history it is
 ///   returned unchanged.
-/// * Categories take turns: day `d` starts with `selected[d % n]`.
+/// * Categories take turns: day `d` starts with `selected[d % n]`. With two
+///   leaves a day every leaf is a turn.
 /// * Within a category the items are walked in a seeded shuffled order;
 ///   nothing repeats until every eligible item was shown (one "cycle"),
 ///   then a new order is drawn.
@@ -50,9 +60,10 @@ class ContentSelector {
   (DailyPick?, ProgressState) pickForDay(
     int day,
     UserSettings settings,
-    ProgressState state,
-  ) {
-    final existing = state.entryFor(day);
+    ProgressState state, {
+    int slot = 0,
+  }) {
+    final existing = state.entryFor(day, slot);
     if (existing != null) {
       final item = library.findById(existing.itemId);
       final category = ContentCatalog.byId(existing.categoryId);
@@ -61,13 +72,18 @@ class ContentSelector {
           settings.categoryIds.contains(existing.categoryId) &&
           _allowed(category)) {
         return (
-          DailyPick(day: day, item: item, isReview: existing.isReview),
+          DailyPick(
+            day: day,
+            slot: slot,
+            item: item,
+            isReview: existing.isReview,
+          ),
           state,
         );
       }
       // The category was deselected (or the item removed): choose again.
       state = state.copyWith(
-        history: [...state.history]..removeWhere((h) => h.day == day),
+        history: [...state.history]..removeWhere((h) => h.isAt(day, slot)),
       );
     }
 
@@ -77,10 +93,11 @@ class ContentSelector {
     ];
     if (categories.isEmpty) return (null, state);
 
-    final start = day % categories.length;
+    final turn = settings.twiceDaily ? day * 2 + slot : day;
+    final start = turn % categories.length;
     for (var offset = 0; offset < categories.length; offset++) {
       final category = categories[(start + offset) % categories.length];
-      final result = _pickFrom(category, day, settings, state);
+      final result = _pickFrom(category, day, slot, settings, state);
       if (result != null) return result;
     }
     return (null, state);
@@ -89,6 +106,7 @@ class ContentSelector {
   (DailyPick, ProgressState)? _pickFrom(
     ContentCategory category,
     int day,
+    int slot,
     UserSettings settings,
     ProgressState state,
   ) {
@@ -104,11 +122,12 @@ class ContentSelector {
         final reviews = {...state.reviews};
         next == null ? reviews.remove(id) : reviews[id] = next;
         return (
-          DailyPick(day: day, item: item, isReview: true),
+          DailyPick(day: day, slot: slot, item: item, isReview: true),
           state
               .withEntry(
                 HistoryEntry(
                   day: day,
+                  slot: slot,
                   itemId: id,
                   categoryId: category.id,
                   isReview: true,
@@ -153,10 +172,15 @@ class ContentSelector {
     final id = candidates.first;
     final item = library.findById(id)!;
     return (
-      DailyPick(day: day, item: item),
+      DailyPick(day: day, slot: slot, item: item),
       state
           .withEntry(
-            HistoryEntry(day: day, itemId: id, categoryId: category.id),
+            HistoryEntry(
+              day: day,
+              slot: slot,
+              itemId: id,
+              categoryId: category.id,
+            ),
           )
           .copyWith(
             cycles: {

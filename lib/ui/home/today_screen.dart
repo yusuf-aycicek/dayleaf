@@ -109,10 +109,14 @@ class _TodayScreenState extends ConsumerState<TodayScreen> {
             final header = _Header(
               date: pick == null
                   ? null
-                  : DateFormat(
-                      'EEEE · d MMMM',
-                      lang,
-                    ).format(dateOfDayIndex(pick.day)),
+                  : [
+                      DateFormat(
+                        'EEEE · d MMMM',
+                        lang,
+                      ).format(dateOfDayIndex(pick.day)),
+                      if (settings.twiceDaily)
+                        pick.slot == 1 ? l10n.slotEvening : l10n.slotMorning,
+                    ].join(' · '),
               surprise: settings.styleSurprise,
             );
             if (pick == null) {

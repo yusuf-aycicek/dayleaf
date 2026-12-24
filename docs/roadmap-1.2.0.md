@@ -71,7 +71,8 @@ Sal ▢▣▣▣...            koyu: yaprak ve işaretleme
 Ayarlar'daki "İlerlemeyi göster" kapatılınca kart gizlenir.
 
 **İzin.** Yok. **Riskler.** Eski sürümde toplam sayaç yoktu; ilk değer geçmiş kaydından
-(en çok 365) alınır. İşaretleme günleri 1.2.0'dan itibaren bilinir.
+(en çok 365) alınır. Kayıt en çok 730 yaprak
+tuttuğu için seri de bu kadar geriye sayılabilir. İşaretleme günleri 1.2.0'dan itibaren bilinir.
 
 ## 4. Günde iki değişim
 

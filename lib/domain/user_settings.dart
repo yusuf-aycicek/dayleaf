@@ -24,6 +24,7 @@ class UserSettings {
     this.dailyChangeEnabled = true,
     this.onboardingComplete = false,
     this.showProgress = true,
+    this.twiceDaily = false,
   });
 
   /// Interface and content language; null means "follow the system".
@@ -54,6 +55,14 @@ class UserSettings {
 
   /// Whether the Today screen shows the progress card.
   final bool showProgress;
+
+  /// A second leaf from [eveningHour] on.
+  final bool twiceDaily;
+
+  static const int eveningHour = 18;
+
+  /// Which leaf of the day belongs to [time]: 0, or 1 in the evening.
+  int slotAt(DateTime time) => twiceDaily && time.hour >= eveningHour ? 1 : 0;
 
   /// Level of a language that has no saved level yet.
   static CefrLevel defaultLevel(String language) =>
@@ -99,6 +108,7 @@ class UserSettings {
     bool? dailyChangeEnabled,
     bool? onboardingComplete,
     bool? showProgress,
+    bool? twiceDaily,
   }) => UserSettings(
     languageCode: languageCode ?? this.languageCode,
     meaningLanguageCode: meaningLanguageCode ?? this.meaningLanguageCode,
@@ -111,6 +121,7 @@ class UserSettings {
     dailyChangeEnabled: dailyChangeEnabled ?? this.dailyChangeEnabled,
     onboardingComplete: onboardingComplete ?? this.onboardingComplete,
     showProgress: showProgress ?? this.showProgress,
+    twiceDaily: twiceDaily ?? this.twiceDaily,
   );
 
   Map<String, Object?> toJson() => {
@@ -125,6 +136,7 @@ class UserSettings {
     'dailyChangeEnabled': dailyChangeEnabled,
     'onboardingComplete': onboardingComplete,
     'showProgress': showProgress,
+    'twiceDaily': twiceDaily,
   };
 
   factory UserSettings.fromJson(Map<String, Object?> json) => UserSettings(
@@ -151,5 +163,6 @@ class UserSettings {
     dailyChangeEnabled: json['dailyChangeEnabled'] as bool? ?? true,
     onboardingComplete: json['onboardingComplete'] as bool? ?? false,
     showProgress: json['showProgress'] as bool? ?? true,
+    twiceDaily: json['twiceDaily'] as bool? ?? false,
   );
 }

@@ -717,4 +717,17 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get settingsShowProgress => 'Show progress';
+
+  @override
+  String get settingsTwiceDaily => 'Two leaves a day';
+
+  @override
+  String get settingsTwiceDailySubtitle =>
+      'One in the morning and another from 6 pm. The evening one may take a few hours to appear; opening the app brings it at once.';
+
+  @override
+  String get slotMorning => 'Morning';
+
+  @override
+  String get slotEvening => 'Evening';
 }

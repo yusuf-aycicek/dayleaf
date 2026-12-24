@@ -198,5 +198,9 @@
   "progressLegendLeaf": "Blatt",
   "progressLegendMark": "Du hast etwas markiert",
   "progressHint": "Die dunkleren Felder sind Tage, an denen du auf dem Heute-Bildschirm „{know}“ oder „{again}“ gewählt hast.",
-  "settingsShowProgress": "Fortschritt anzeigen"
+  "settingsShowProgress": "Fortschritt anzeigen",
+  "settingsTwiceDaily": "Zwei Blätter am Tag",
+  "settingsTwiceDailySubtitle": "Eines am Morgen und eines ab 18 Uhr. Das Abendblatt kann einige Stunden brauchen; beim Öffnen der App erscheint es sofort.",
+  "slotMorning": "Morgen",
+  "slotEvening": "Abend"
 }

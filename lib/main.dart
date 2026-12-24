@@ -54,7 +54,7 @@ class _DayleafRootState extends ConsumerState<DayleafRoot>
     if (first && settings.dailyChangeEnabled) {
       // Idempotent (policy "update"); also repairs a schedule lost to a
       // force-stop or an app update.
-      await ref.read(scheduleDailyProvider)(true);
+      await ref.read(scheduleDailyProvider)(settings);
     }
     final result = await ref
         .read(serviceProvider)

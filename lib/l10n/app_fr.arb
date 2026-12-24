@@ -198,5 +198,9 @@
   "progressLegendLeaf": "Feuille",
   "progressLegendMark": "Vous avez marqué un élément",
   "progressHint": "Les cases foncées sont les jours où vous avez choisi « {know} » ou « {again} » sur l’écran du jour.",
-  "settingsShowProgress": "Afficher la progression"
+  "settingsShowProgress": "Afficher la progression",
+  "settingsTwiceDaily": "Deux feuilles par jour",
+  "settingsTwiceDailySubtitle": "Une le matin et une autre à partir de 18 h. Celle du soir peut mettre quelques heures ; ouvrez l’app pour l’avoir tout de suite.",
+  "slotMorning": "Matin",
+  "slotEvening": "Soir"
 }

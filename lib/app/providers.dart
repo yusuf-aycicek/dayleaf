@@ -20,12 +20,15 @@ final serviceProvider = Provider<DailyWallpaperService>(
   (ref) => createDailyWallpaperService(),
 );
 
-/// Turns the background job on or off. Overridden in widget tests.
-final scheduleDailyProvider = Provider<Future<void> Function(bool enabled)>(
-  (ref) =>
-      (enabled) =>
-          enabled ? BackgroundTasks.schedule() : BackgroundTasks.cancel(),
-);
+/// Turns the background job on or off as the settings say. Overridden in
+/// widget tests.
+final scheduleDailyProvider =
+    Provider<Future<void> Function(UserSettings settings)>(
+      (ref) =>
+          (s) => s.dailyChangeEnabled
+          ? BackgroundTasks.schedule(twiceDaily: s.twiceDaily)
+          : BackgroundTasks.cancel(),
+    );
 
 final contentLibraryProvider = FutureProvider<ContentLibrary>(
   (ref) => ref.watch(serviceProvider).library(),
@@ -50,8 +53,9 @@ class SettingsNotifier extends AsyncNotifier<UserSettings> {
     await service.store.saveSettings(next);
     if (!next.onboardingComplete) return;
     if (next.dailyChangeEnabled != current.dailyChangeEnabled ||
+        next.twiceDaily != current.twiceDaily ||
         !current.onboardingComplete) {
-      await ref.read(scheduleDailyProvider)(next.dailyChangeEnabled);
+      await ref.read(scheduleDailyProvider)(next);
     }
     // todayProvider watches this provider, so it re-runs by itself;
     // invalidating it from here is a circular dependency in Riverpod.
@@ -128,8 +132,10 @@ class MyListNotifier extends AsyncNotifier<List<MyListItem>> {
     state = AsyncData(next);
     ref.invalidate(contentLibraryProvider);
     if (changed == null) return;
+    final settings = await service.store.loadSettings();
     final entry = (await service.store.loadProgress()).entryFor(
       await service.today(),
+      settings.slotAt(service.clock.now()),
     );
     if (entry?.itemId != changed) return;
     await service.ensureToday(

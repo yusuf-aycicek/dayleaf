@@ -715,4 +715,17 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get settingsShowProgress => 'Tampilkan kemajuan';
+
+  @override
+  String get settingsTwiceDaily => 'Dua lembar sehari';
+
+  @override
+  String get settingsTwiceDailySubtitle =>
+      'Satu di pagi hari dan satu mulai pukul 18.00. Lembar malam bisa muncul beberapa jam kemudian; buka aplikasi agar langsung tampil.';
+
+  @override
+  String get slotMorning => 'Pagi';
+
+  @override
+  String get slotEvening => 'Malam';
 }

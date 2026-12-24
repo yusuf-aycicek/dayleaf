@@ -12,7 +12,7 @@ class ProgressState {
     this.markDays = const {},
   });
 
-  /// One entry per day, oldest first, at most [historyLimit] entries.
+  /// One entry per leaf (one or two a day), oldest first, at most [historyLimit] entries.
   final List<HistoryEntry> history;
 
   /// Per category: which pass through the items we are in and what was
@@ -38,15 +38,20 @@ class ProgressState {
   /// Leaves shown so far.
   int get shownCount => droppedCount + history.length;
 
-  static const int historyLimit = 365;
+  static const int historyLimit = 730;
 
-  HistoryEntry? entryFor(int day) {
+  HistoryEntry? entryFor(int day, [int slot = 0]) {
     for (var i = history.length - 1; i >= 0; i--) {
-      if (history[i].day == day) return history[i];
+      if (history[i].isAt(day, slot)) return history[i];
       if (history[i].day < day) break;
     }
     return null;
   }
+
+  /// The leaf right before the one of [day] and [slot], if it was shown
+  /// yesterday or this morning.
+  HistoryEntry? entryBefore(int day, int slot) =>
+      slot == 1 ? entryFor(day) : entryFor(day - 1, 1) ?? entryFor(day - 1);
 
   ProgressState copyWith({
     List<HistoryEntry>? history,
@@ -68,25 +73,29 @@ class ProgressState {
     markDays: markDays ?? this.markDays,
   );
 
-  /// Records the style of [day] in its history entry, if there is one.
-  ProgressState withStyle(int day, String? styleName) => copyWith(
-    history: [
-      for (final h in history) h.day == day ? h.withStyle(styleName) : h,
-    ],
-  );
+  /// Records the style of a leaf in its history entry, if there is one.
+  ProgressState withStyle(int day, String? styleName, {int slot = 0}) =>
+      copyWith(
+        history: [
+          for (final h in history)
+            h.isAt(day, slot) ? h.withStyle(styleName) : h,
+        ],
+      );
 
-  /// "Try another style": [styleName] for [day] only, kept even when the
-  /// style settings would not choose it.
-  ProgressState withTrialStyle(int day, String? styleName) => copyWith(
-    history: [
-      for (final h in history)
-        h.day == day ? h.withStyle(styleName, trial: true) : h,
-    ],
-  );
+  /// "Try another style": [styleName] for that leaf only, kept even when
+  /// the style settings would not choose it.
+  ProgressState withTrialStyle(int day, String? styleName, {int slot = 0}) =>
+      copyWith(
+        history: [
+          for (final h in history)
+            h.isAt(day, slot) ? h.withStyle(styleName, trial: true) : h,
+        ],
+      );
 
   /// Adds [entry]; the oldest entry makes room when the history is full.
   ProgressState withEntry(HistoryEntry entry) {
-    final next = [...history, entry]..sort((a, b) => a.day.compareTo(b.day));
+    final next = [...history, entry]
+      ..sort((a, b) => (a.day * 2 + a.slot).compareTo(b.day * 2 + b.slot));
     final extra = next.length - historyLimit;
     return copyWith(
       history: extra > 0 ? next.sublist(extra) : next,
@@ -158,6 +167,7 @@ class ProgressState {
 class HistoryEntry {
   const HistoryEntry({
     required this.day,
+    this.slot = 0,
     required this.itemId,
     required this.categoryId,
     this.isReview = false,
@@ -166,6 +176,12 @@ class HistoryEntry {
   });
 
   final int day;
+
+  /// 0 for the morning (or the only) leaf of the day, 1 for the evening.
+  final int slot;
+
+  bool isAt(int day, int slot) => this.day == day && this.slot == slot;
+
   final String itemId;
   final String categoryId;
 
@@ -180,6 +196,7 @@ class HistoryEntry {
   /// A trial style stays a trial while the name does not change.
   HistoryEntry withStyle(String? name, {bool trial = false}) => HistoryEntry(
     day: day,
+    slot: slot,
     itemId: itemId,
     categoryId: categoryId,
     isReview: isReview,
@@ -192,6 +209,7 @@ class HistoryEntry {
 
   Map<String, Object?> toJson() => {
     'day': day,
+    if (slot != 0) 'slot': slot,
     'itemId': itemId,
     'categoryId': categoryId,
     if (isReview) 'isReview': true,
@@ -201,6 +219,7 @@ class HistoryEntry {
 
   factory HistoryEntry.fromJson(Map<String, Object?> json) => HistoryEntry(
     day: json['day'] as int,
+    slot: json['slot'] == 1 ? 1 : 0,
     itemId: json['itemId'] as String,
     categoryId: json['categoryId'] as String,
     isReview: json['isReview'] as bool? ?? false,

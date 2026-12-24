@@ -731,4 +731,17 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get settingsShowProgress => 'Afficher la progression';
+
+  @override
+  String get settingsTwiceDaily => 'Deux feuilles par jour';
+
+  @override
+  String get settingsTwiceDailySubtitle =>
+      'Une le matin et une autre à partir de 18 h. Celle du soir peut mettre quelques heures ; ouvrez l’app pour l’avoir tout de suite.';
+
+  @override
+  String get slotMorning => 'Matin';
+
+  @override
+  String get slotEvening => 'Soir';
 }

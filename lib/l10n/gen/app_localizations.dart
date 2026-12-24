@@ -1255,6 +1255,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Show progress'**
   String get settingsShowProgress;
+
+  /// No description provided for @settingsTwiceDaily.
+  ///
+  /// In en, this message translates to:
+  /// **'Two leaves a day'**
+  String get settingsTwiceDaily;
+
+  /// No description provided for @settingsTwiceDailySubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'One in the morning and another from 6 pm. The evening one may take a few hours to appear; opening the app brings it at once.'**
+  String get settingsTwiceDailySubtitle;
+
+  /// No description provided for @slotMorning.
+  ///
+  /// In en, this message translates to:
+  /// **'Morning'**
+  String get slotMorning;
+
+  /// No description provided for @slotEvening.
+  ///
+  /// In en, this message translates to:
+  /// **'Evening'**
+  String get slotEvening;
 }
 
 class _AppLocalizationsDelegate

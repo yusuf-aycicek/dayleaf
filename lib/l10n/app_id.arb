@@ -198,5 +198,9 @@
   "progressLegendLeaf": "Lembar",
   "progressLegendMark": "Kamu menandai sesuatu",
   "progressHint": "Kotak yang lebih gelap adalah hari saat kamu memilih “{know}” atau “{again}” di layar Hari ini.",
-  "settingsShowProgress": "Tampilkan kemajuan"
+  "settingsShowProgress": "Tampilkan kemajuan",
+  "settingsTwiceDaily": "Dua lembar sehari",
+  "settingsTwiceDailySubtitle": "Satu di pagi hari dan satu mulai pukul 18.00. Lembar malam bisa muncul beberapa jam kemudian; buka aplikasi agar langsung tampil.",
+  "slotMorning": "Pagi",
+  "slotEvening": "Malam"
 }

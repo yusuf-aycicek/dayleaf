@@ -198,5 +198,9 @@
   "progressLegendLeaf": "Hoja",
   "progressLegendMark": "Marcaste algo",
   "progressHint": "Las casillas más oscuras son los días en que tocaste «{know}» o «{again}» en la pantalla Hoy.",
-  "settingsShowProgress": "Mostrar el progreso"
+  "settingsShowProgress": "Mostrar el progreso",
+  "settingsTwiceDaily": "Dos hojas al día",
+  "settingsTwiceDailySubtitle": "Una por la mañana y otra desde las 18:00. La de la tarde puede tardar unas horas; al abrir la app aparece al momento.",
+  "slotMorning": "Mañana",
+  "slotEvening": "Tarde"
 }

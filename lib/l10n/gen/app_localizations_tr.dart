@@ -714,4 +714,17 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get settingsShowProgress => 'İlerlemeyi göster';
+
+  @override
+  String get settingsTwiceDaily => 'Günde iki yaprak';
+
+  @override
+  String get settingsTwiceDailySubtitle =>
+      'Biri sabah, biri 18.00\'den sonra. Akşam yaprağının gelmesi birkaç saat sürebilir; uygulamayı açarsan hemen gelir.';
+
+  @override
+  String get slotMorning => 'Sabah';
+
+  @override
+  String get slotEvening => 'Akşam';
 }
