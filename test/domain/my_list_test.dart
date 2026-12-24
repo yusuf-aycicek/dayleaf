@@ -61,7 +61,7 @@ void main() {
       }
       expect(seen, hasLength(3));
 
-      p = SpacedRepetition.markKnown(p, 'my_1');
+      p = SpacedRepetition.markKnown(p, 'my_1', 0);
       p = SpacedRepetition.markRepeat(p, 'my_2', 2);
       expect(s.pickForDay(3, settings, p).$1!.item.id, 'my_3');
       final due = s.pickForDay(4, settings, p).$1!;

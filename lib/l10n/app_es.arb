@@ -187,5 +187,16 @@
   "myListExport": "Exportar",
   "myListFormat": "Archivo de texto o CSV: un elemento por línea, como «texto,detalle».",
   "myListImported": "Añadidos: {added} · Omitidos: {skipped}",
-  "myListImportFailed": "No se pudo leer el archivo"
+  "myListImportFailed": "No se pudo leer el archivo",
+  "progressTitle": "Progreso",
+  "progressStreak": "{n, plural, one{día seguido} other{días seguidos}}",
+  "progressShown": "{n, plural, one{hoja mostrada} other{hojas mostradas}}",
+  "progressLearned": "{n, plural, one{palabra aprendida} other{palabras aprendidas}}",
+  "progressWeeks": "Últimas 12 semanas",
+  "progressWeeksSummary": "{n, plural, one{{n} día con hoja} other{{n} días con hoja}}",
+  "progressLegendNone": "Sin hoja",
+  "progressLegendLeaf": "Hoja",
+  "progressLegendMark": "Marcaste algo",
+  "progressHint": "Las casillas más oscuras son los días en que tocaste «{know}» o «{again}» en la pantalla Hoy.",
+  "settingsShowProgress": "Mostrar el progreso"
 }

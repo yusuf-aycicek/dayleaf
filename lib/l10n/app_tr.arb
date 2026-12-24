@@ -188,5 +188,16 @@
   "myListExport": "Dışa aktar",
   "myListFormat": "Metin ya da CSV dosyası: her satırda bir madde, “metin,açıklama” biçiminde.",
   "myListImported": "Eklendi: {added} · Atlandı: {skipped}",
-  "myListImportFailed": "Dosya okunamadı"
+  "myListImportFailed": "Dosya okunamadı",
+  "progressTitle": "İlerleme",
+  "progressStreak": "{n, plural, other{gün üst üste}}",
+  "progressShown": "{n, plural, other{yaprak gösterildi}}",
+  "progressLearned": "{n, plural, other{kelime öğrenildi}}",
+  "progressWeeks": "Son 12 hafta",
+  "progressWeeksSummary": "{n, plural, other{{n} gün yaprak vardı}}",
+  "progressLegendNone": "Yaprak yok",
+  "progressLegendLeaf": "Yaprak",
+  "progressLegendMark": "İşaretleme yaptın",
+  "progressHint": "Koyu kareler, Bugün ekranında “{know}” ya da “{again}” dediğin günlerdir.",
+  "settingsShowProgress": "İlerlemeyi göster"
 }

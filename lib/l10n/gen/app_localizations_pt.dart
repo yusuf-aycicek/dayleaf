@@ -660,4 +660,71 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get myListImportFailed => 'Não foi possível ler o arquivo';
+
+  @override
+  String get progressTitle => 'Progresso';
+
+  @override
+  String progressStreak(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'dias seguidos',
+      one: 'dia seguido',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String progressShown(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'folhas mostradas',
+      one: 'folha mostrada',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String progressLearned(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'palavras aprendidas',
+      one: 'palavra aprendida',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get progressWeeks => 'Últimas 12 semanas';
+
+  @override
+  String progressWeeksSummary(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n dias com folha',
+      one: '$n dia com folha',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get progressLegendNone => 'Sem folha';
+
+  @override
+  String get progressLegendLeaf => 'Folha';
+
+  @override
+  String get progressLegendMark => 'Você marcou algo';
+
+  @override
+  String progressHint(String know, String again) {
+    return 'Os quadrados mais escuros são os dias em que você tocou em “$know” ou “$again” na tela Hoje.';
+  }
+
+  @override
+  String get settingsShowProgress => 'Mostrar o progresso';
 }

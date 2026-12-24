@@ -13,6 +13,7 @@ import '../../l10n/gen/app_localizations.dart';
 import '../design/components.dart';
 import '../design/palette.dart';
 import '../labels.dart';
+import '../progress/progress_screen.dart';
 import '../theme.dart';
 import '../widgets/content_tile.dart';
 import '../widgets/style_picker.dart';
@@ -197,6 +198,10 @@ class _TodayScreenState extends ConsumerState<TodayScreen> {
                     known: known,
                     repeat: repeat,
                   ),
+                ],
+                if (settings.showProgress) ...[
+                  const SizedBox(height: 26),
+                  const ProgressCard(),
                 ],
               ],
             );

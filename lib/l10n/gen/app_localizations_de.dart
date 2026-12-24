@@ -657,4 +657,71 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get myListImportFailed => 'Die Datei konnte nicht gelesen werden';
+
+  @override
+  String get progressTitle => 'Fortschritt';
+
+  @override
+  String progressStreak(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'Tage in Folge',
+      one: 'Tag in Folge',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String progressShown(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'Blätter gezeigt',
+      one: 'Blatt gezeigt',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String progressLearned(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'Wörter gelernt',
+      one: 'Wort gelernt',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get progressWeeks => 'Letzte 12 Wochen';
+
+  @override
+  String progressWeeksSummary(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n Tage mit Blatt',
+      one: '$n Tag mit Blatt',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get progressLegendNone => 'Kein Blatt';
+
+  @override
+  String get progressLegendLeaf => 'Blatt';
+
+  @override
+  String get progressLegendMark => 'Du hast etwas markiert';
+
+  @override
+  String progressHint(String know, String again) {
+    return 'Die dunkleren Felder sind Tage, an denen du auf dem Heute-Bildschirm „$know“ oder „$again“ gewählt hast.';
+  }
+
+  @override
+  String get settingsShowProgress => 'Fortschritt anzeigen';
 }

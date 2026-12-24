@@ -1,4 +1,5 @@
 import 'progress.dart';
+import 'progress_stats.dart';
 
 /// "I know this" / "Show again" for English words.
 ///
@@ -19,13 +20,18 @@ abstract final class SpacedRepetition {
       ...state.reviews,
       itemId: ReviewState(stage: 0, dueDay: today + intervals.first),
     },
+    markDays: ProgressStats.withMark(state.markDays, today),
   );
 
-  static ProgressState markKnown(ProgressState state, String itemId) =>
-      state.copyWith(
-        known: {...state.known, itemId},
-        reviews: {...state.reviews}..remove(itemId),
-      );
+  static ProgressState markKnown(
+    ProgressState state,
+    String itemId,
+    int today,
+  ) => state.copyWith(
+    known: {...state.known, itemId},
+    reviews: {...state.reviews}..remove(itemId),
+    markDays: ProgressStats.withMark(state.markDays, today),
+  );
 
   /// Undo both marks.
   static ProgressState clear(ProgressState state, String itemId) =>

@@ -156,7 +156,7 @@ void main() {
     const settings = UserSettings(categoryIds: ['english_words']);
     var (picks, state) = run(settings);
     final known = picks.single.item.id;
-    state = SpacedRepetition.markKnown(state, known);
+    state = SpacedRepetition.markKnown(state, known, 0);
     final (later, _) = run(settings, start: day0 + 1, days: 30, state: state);
     expect(later.map((p) => p.item.id), isNot(contains(known)));
     expect(later, hasLength(30));

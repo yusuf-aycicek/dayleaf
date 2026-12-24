@@ -204,5 +204,21 @@
   "myListFormat": "Text or CSV file: one item per line, as “text,detail”.",
   "myListImported": "Added: {added} · Skipped: {skipped}",
   "@myListImported": {"placeholders": {"added": {"type": "int"}, "skipped": {"type": "int"}}},
-  "myListImportFailed": "The file could not be read"
+  "myListImportFailed": "The file could not be read",
+  "progressTitle": "Progress",
+  "progressStreak": "{n, plural, one{day in a row} other{days in a row}}",
+  "@progressStreak": {"placeholders": {"n": {"type": "int"}}},
+  "progressShown": "{n, plural, one{leaf shown} other{leaves shown}}",
+  "@progressShown": {"placeholders": {"n": {"type": "int"}}},
+  "progressLearned": "{n, plural, one{word learned} other{words learned}}",
+  "@progressLearned": {"placeholders": {"n": {"type": "int"}}},
+  "progressWeeks": "Last 12 weeks",
+  "progressWeeksSummary": "{n, plural, one{{n} day with a leaf} other{{n} days with a leaf}}",
+  "@progressWeeksSummary": {"placeholders": {"n": {"type": "int"}}},
+  "progressLegendNone": "No leaf",
+  "progressLegendLeaf": "Leaf",
+  "progressLegendMark": "You marked an item",
+  "progressHint": "Mark items with “{know}” or “{again}” on the Today screen to fill in the darker squares.",
+  "@progressHint": {"placeholders": {"know": {"type": "String"}, "again": {"type": "String"}}},
+  "settingsShowProgress": "Show progress"
 }

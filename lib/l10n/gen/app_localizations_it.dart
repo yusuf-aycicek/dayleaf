@@ -659,4 +659,71 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get myListImportFailed => 'Impossibile leggere il file';
+
+  @override
+  String get progressTitle => 'Progressi';
+
+  @override
+  String progressStreak(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'giorni di fila',
+      one: 'giorno di fila',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String progressShown(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'fogli mostrati',
+      one: 'foglio mostrato',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String progressLearned(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'parole imparate',
+      one: 'parola imparata',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get progressWeeks => 'Ultime 12 settimane';
+
+  @override
+  String progressWeeksSummary(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n giorni con un foglio',
+      one: '$n giorno con un foglio',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get progressLegendNone => 'Nessun foglio';
+
+  @override
+  String get progressLegendLeaf => 'Foglio';
+
+  @override
+  String get progressLegendMark => 'Hai segnato qualcosa';
+
+  @override
+  String progressHint(String know, String again) {
+    return 'Le caselle più scure sono i giorni in cui hai scelto «$know» o «$again» nella schermata Oggi.';
+  }
+
+  @override
+  String get settingsShowProgress => 'Mostra i progressi';
 }

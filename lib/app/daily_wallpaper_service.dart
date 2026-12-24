@@ -242,8 +242,9 @@ class DailyWallpaperService {
       final ids = await port.pendingKnown();
       if (ids.isEmpty) return false;
       var progress = await store.loadProgress();
+      final day = await today();
       for (final id in ids) {
-        progress = SpacedRepetition.markKnown(progress, id);
+        progress = SpacedRepetition.markKnown(progress, id, day);
       }
       // Cleared only once saved, so a crash in between loses nothing.
       await store.saveProgress(progress);

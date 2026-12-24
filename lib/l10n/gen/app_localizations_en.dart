@@ -650,4 +650,71 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get myListImportFailed => 'The file could not be read';
+
+  @override
+  String get progressTitle => 'Progress';
+
+  @override
+  String progressStreak(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'days in a row',
+      one: 'day in a row',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String progressShown(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'leaves shown',
+      one: 'leaf shown',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String progressLearned(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'words learned',
+      one: 'word learned',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get progressWeeks => 'Last 12 weeks';
+
+  @override
+  String progressWeeksSummary(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n days with a leaf',
+      one: '$n day with a leaf',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get progressLegendNone => 'No leaf';
+
+  @override
+  String get progressLegendLeaf => 'Leaf';
+
+  @override
+  String get progressLegendMark => 'You marked an item';
+
+  @override
+  String progressHint(String know, String again) {
+    return 'Mark items with “$know” or “$again” on the Today screen to fill in the darker squares.';
+  }
+
+  @override
+  String get settingsShowProgress => 'Show progress';
 }

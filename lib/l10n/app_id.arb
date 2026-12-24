@@ -187,5 +187,16 @@
   "myListExport": "Ekspor",
   "myListFormat": "File teks atau CSV: satu entri per baris, dengan format “teks,penjelasan”.",
   "myListImported": "Ditambahkan: {added} · Dilewati: {skipped}",
-  "myListImportFailed": "File tidak dapat dibaca"
+  "myListImportFailed": "File tidak dapat dibaca",
+  "progressTitle": "Kemajuan",
+  "progressStreak": "{n, plural, other{hari berturut-turut}}",
+  "progressShown": "{n, plural, other{lembar ditampilkan}}",
+  "progressLearned": "{n, plural, other{kata dipelajari}}",
+  "progressWeeks": "12 minggu terakhir",
+  "progressWeeksSummary": "{n, plural, other{{n} hari dengan lembar}}",
+  "progressLegendNone": "Tanpa lembar",
+  "progressLegendLeaf": "Lembar",
+  "progressLegendMark": "Kamu menandai sesuatu",
+  "progressHint": "Kotak yang lebih gelap adalah hari saat kamu memilih “{know}” atau “{again}” di layar Hari ini.",
+  "settingsShowProgress": "Tampilkan kemajuan"
 }

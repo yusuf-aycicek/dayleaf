@@ -7,6 +7,7 @@ import '../data/content_models.dart';
 import '../domain/content_selector.dart';
 import '../domain/my_list.dart';
 import '../domain/progress.dart';
+import '../domain/progress_stats.dart';
 import '../domain/spaced_repetition.dart';
 import '../domain/user_settings.dart';
 import '../platform/background_tasks.dart';
@@ -86,8 +87,10 @@ class ProgressNotifier extends AsyncNotifier<ProgressState> {
   Future<void> toggleFavorite(String itemId) =>
       _save((p) => p.toggleFavorite(itemId));
 
-  Future<void> markKnown(String itemId) =>
-      _save((p) => SpacedRepetition.markKnown(p, itemId));
+  Future<void> markKnown(String itemId) async {
+    final today = await ref.read(serviceProvider).today();
+    await _save((p) => SpacedRepetition.markKnown(p, itemId, today));
+  }
 
   Future<void> markRepeat(String itemId) async {
     final today = await ref.read(serviceProvider).today();
@@ -101,6 +104,12 @@ class ProgressNotifier extends AsyncNotifier<ProgressState> {
 final progressProvider = AsyncNotifierProvider<ProgressNotifier, ProgressState>(
   ProgressNotifier.new,
 );
+
+/// Streak, totals and the 12-week heat map.
+final progressStatsProvider = FutureProvider<ProgressStats>((ref) async {
+  final progress = await ref.watch(progressProvider.future);
+  return ProgressStats.of(progress, await ref.watch(serviceProvider).today());
+});
 
 /// The user's own words, quotes and notes.
 class MyListNotifier extends AsyncNotifier<List<MyListItem>> {

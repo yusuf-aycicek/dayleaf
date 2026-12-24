@@ -105,18 +105,16 @@ class ContentSelector {
         next == null ? reviews.remove(id) : reviews[id] = next;
         return (
           DailyPick(day: day, item: item, isReview: true),
-          state.copyWith(
-            history: _append(
-              state.history,
-              HistoryEntry(
-                day: day,
-                itemId: id,
-                categoryId: category.id,
-                isReview: true,
-              ),
-            ),
-            reviews: reviews,
-          ),
+          state
+              .withEntry(
+                HistoryEntry(
+                  day: day,
+                  itemId: id,
+                  categoryId: category.id,
+                  isReview: true,
+                ),
+              )
+              .copyWith(reviews: reviews),
         );
       }
     }
@@ -156,19 +154,19 @@ class ContentSelector {
     final item = library.findById(id)!;
     return (
       DailyPick(day: day, item: item),
-      state.copyWith(
-        history: _append(
-          state.history,
-          HistoryEntry(day: day, itemId: id, categoryId: category.id),
-        ),
-        cycles: {
-          ...state.cycles,
-          category.id: CategoryCycle(
-            cycle: cycle.cycle,
-            seen: {...cycle.seen, id},
+      state
+          .withEntry(
+            HistoryEntry(day: day, itemId: id, categoryId: category.id),
+          )
+          .copyWith(
+            cycles: {
+              ...state.cycles,
+              category.id: CategoryCycle(
+                cycle: cycle.cycle,
+                seen: {...cycle.seen, id},
+              ),
+            },
           ),
-        },
-      ),
     );
   }
 
@@ -198,15 +196,5 @@ class ContentSelector {
       if (history[i].categoryId == categoryId) return history[i].itemId;
     }
     return null;
-  }
-
-  static List<HistoryEntry> _append(
-    List<HistoryEntry> history,
-    HistoryEntry entry,
-  ) {
-    final next = [...history, entry]..sort((a, b) => a.day.compareTo(b.day));
-    return next.length > ProgressState.historyLimit
-        ? next.sublist(next.length - ProgressState.historyLimit)
-        : next;
   }
 }

@@ -23,6 +23,7 @@ class UserSettings {
     this.styleName,
     this.dailyChangeEnabled = true,
     this.onboardingComplete = false,
+    this.showProgress = true,
   });
 
   /// Interface and content language; null means "follow the system".
@@ -50,6 +51,9 @@ class UserSettings {
   final String? styleName;
   final bool dailyChangeEnabled;
   final bool onboardingComplete;
+
+  /// Whether the Today screen shows the progress card.
+  final bool showProgress;
 
   /// Level of a language that has no saved level yet.
   static CefrLevel defaultLevel(String language) =>
@@ -94,6 +98,7 @@ class UserSettings {
     String? styleName,
     bool? dailyChangeEnabled,
     bool? onboardingComplete,
+    bool? showProgress,
   }) => UserSettings(
     languageCode: languageCode ?? this.languageCode,
     meaningLanguageCode: meaningLanguageCode ?? this.meaningLanguageCode,
@@ -105,6 +110,7 @@ class UserSettings {
     styleName: styleName ?? this.styleName,
     dailyChangeEnabled: dailyChangeEnabled ?? this.dailyChangeEnabled,
     onboardingComplete: onboardingComplete ?? this.onboardingComplete,
+    showProgress: showProgress ?? this.showProgress,
   );
 
   Map<String, Object?> toJson() => {
@@ -118,6 +124,7 @@ class UserSettings {
     'styleName': styleName,
     'dailyChangeEnabled': dailyChangeEnabled,
     'onboardingComplete': onboardingComplete,
+    'showProgress': showProgress,
   };
 
   factory UserSettings.fromJson(Map<String, Object?> json) => UserSettings(
@@ -143,5 +150,6 @@ class UserSettings {
     styleName: json['styleName'] as String?,
     dailyChangeEnabled: json['dailyChangeEnabled'] as bool? ?? true,
     onboardingComplete: json['onboardingComplete'] as bool? ?? false,
+    showProgress: json['showProgress'] as bool? ?? true,
   );
 }

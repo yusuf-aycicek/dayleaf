@@ -651,4 +651,67 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get myListImportFailed => 'Dosya okunamadı';
+
+  @override
+  String get progressTitle => 'İlerleme';
+
+  @override
+  String progressStreak(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'gün üst üste',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String progressShown(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'yaprak gösterildi',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String progressLearned(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'kelime öğrenildi',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get progressWeeks => 'Son 12 hafta';
+
+  @override
+  String progressWeeksSummary(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n gün yaprak vardı',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get progressLegendNone => 'Yaprak yok';
+
+  @override
+  String get progressLegendLeaf => 'Yaprak';
+
+  @override
+  String get progressLegendMark => 'İşaretleme yaptın';
+
+  @override
+  String progressHint(String know, String again) {
+    return 'Koyu kareler, Bugün ekranında “$know” ya da “$again” dediğin günlerdir.';
+  }
+
+  @override
+  String get settingsShowProgress => 'İlerlemeyi göster';
 }

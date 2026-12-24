@@ -652,4 +652,67 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get myListImportFailed => 'File tidak dapat dibaca';
+
+  @override
+  String get progressTitle => 'Kemajuan';
+
+  @override
+  String progressStreak(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'hari berturut-turut',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String progressShown(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'lembar ditampilkan',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String progressLearned(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'kata dipelajari',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get progressWeeks => '12 minggu terakhir';
+
+  @override
+  String progressWeeksSummary(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n hari dengan lembar',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get progressLegendNone => 'Tanpa lembar';
+
+  @override
+  String get progressLegendLeaf => 'Lembar';
+
+  @override
+  String get progressLegendMark => 'Kamu menandai sesuatu';
+
+  @override
+  String progressHint(String know, String again) {
+    return 'Kotak yang lebih gelap adalah hari saat kamu memilih “$know” atau “$again” di layar Hari ini.';
+  }
+
+  @override
+  String get settingsShowProgress => 'Tampilkan kemajuan';
 }

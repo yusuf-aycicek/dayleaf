@@ -664,4 +664,71 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get myListImportFailed => 'Impossible de lire le fichier';
+
+  @override
+  String get progressTitle => 'Progression';
+
+  @override
+  String progressStreak(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'jours d\'\'affilée',
+      one: 'jour d\'\'affilée',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String progressShown(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'feuilles affichées',
+      one: 'feuille affichée',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String progressLearned(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'mots appris',
+      one: 'mot appris',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get progressWeeks => '12 dernières semaines';
+
+  @override
+  String progressWeeksSummary(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n jours avec une feuille',
+      one: '$n jour avec une feuille',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get progressLegendNone => 'Aucune feuille';
+
+  @override
+  String get progressLegendLeaf => 'Feuille';
+
+  @override
+  String get progressLegendMark => 'Vous avez marqué un élément';
+
+  @override
+  String progressHint(String know, String again) {
+    return 'Les cases foncées sont les jours où vous avez choisi « $know » ou « $again » sur l’écran du jour.';
+  }
+
+  @override
+  String get settingsShowProgress => 'Afficher la progression';
 }

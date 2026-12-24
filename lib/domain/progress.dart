@@ -8,6 +8,8 @@ class ProgressState {
     this.reviews = const {},
     this.favorites = const {},
     this.lastApplied,
+    this.droppedCount = 0,
+    this.markDays = const {},
   });
 
   /// One entry per day, oldest first, at most [historyLimit] entries.
@@ -27,6 +29,15 @@ class ProgressState {
   /// What was last set as the wallpaper, so the daily job can exit early.
   final AppliedWallpaper? lastApplied;
 
+  /// Entries that no longer fit in [history].
+  final int droppedCount;
+
+  /// Days on which the user marked an item (recent ones only).
+  final Set<int> markDays;
+
+  /// Leaves shown so far.
+  int get shownCount => droppedCount + history.length;
+
   static const int historyLimit = 365;
 
   HistoryEntry? entryFor(int day) {
@@ -44,6 +55,8 @@ class ProgressState {
     Map<String, ReviewState>? reviews,
     Set<String>? favorites,
     AppliedWallpaper? lastApplied,
+    int? droppedCount,
+    Set<int>? markDays,
   }) => ProgressState(
     history: history ?? this.history,
     cycles: cycles ?? this.cycles,
@@ -51,6 +64,8 @@ class ProgressState {
     reviews: reviews ?? this.reviews,
     favorites: favorites ?? this.favorites,
     lastApplied: lastApplied ?? this.lastApplied,
+    droppedCount: droppedCount ?? this.droppedCount,
+    markDays: markDays ?? this.markDays,
   );
 
   /// Records the style of [day] in its history entry, if there is one.
@@ -69,6 +84,16 @@ class ProgressState {
     ],
   );
 
+  /// Adds [entry]; the oldest entry makes room when the history is full.
+  ProgressState withEntry(HistoryEntry entry) {
+    final next = [...history, entry]..sort((a, b) => a.day.compareTo(b.day));
+    final extra = next.length - historyLimit;
+    return copyWith(
+      history: extra > 0 ? next.sublist(extra) : next,
+      droppedCount: extra > 0 ? droppedCount + extra : droppedCount,
+    );
+  }
+
   ProgressState toggleFavorite(String itemId) {
     final next = {...favorites};
     if (!next.remove(itemId)) next.add(itemId);
@@ -82,6 +107,8 @@ class ProgressState {
     'reviews': {for (final e in reviews.entries) e.key: e.value.toJson()},
     'favorites': favorites.toList()..sort(),
     'lastApplied': lastApplied?.toJson(),
+    'droppedCount': droppedCount,
+    'markDays': markDays.toList()..sort(),
   };
 
   factory ProgressState.fromJson(Map<String, Object?> json) {
@@ -116,6 +143,14 @@ class ProgressState {
               json['lastApplied'] as Map<String, Object?>,
             )
           : null,
+      droppedCount: switch (json['droppedCount']) {
+        final int n when n > 0 => n,
+        _ => 0,
+      },
+      markDays: {
+        for (final d in list(json['markDays']))
+          if (d is int) d,
+      },
     );
   }
 }

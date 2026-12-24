@@ -37,7 +37,7 @@ void main() {
 
   test('I know this removes a scheduled review and the reverse', () {
     var s = SpacedRepetition.markRepeat(empty, 'w', today);
-    s = SpacedRepetition.markKnown(s, 'w');
+    s = SpacedRepetition.markKnown(s, 'w', 0);
     expect(s.known, {'w'});
     expect(s.reviews, isEmpty);
     s = SpacedRepetition.markRepeat(s, 'w', today);
@@ -61,7 +61,7 @@ void main() {
   });
 
   test('marks do not mutate the original state', () {
-    final s = SpacedRepetition.markKnown(empty, 'w');
+    final s = SpacedRepetition.markKnown(empty, 'w', 0);
     expect(empty.known, isEmpty);
     expect(s.known, {'w'});
   });

@@ -1189,6 +1189,72 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'The file could not be read'**
   String get myListImportFailed;
+
+  /// No description provided for @progressTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Progress'**
+  String get progressTitle;
+
+  /// No description provided for @progressStreak.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, one{day in a row} other{days in a row}}'**
+  String progressStreak(int n);
+
+  /// No description provided for @progressShown.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, one{leaf shown} other{leaves shown}}'**
+  String progressShown(int n);
+
+  /// No description provided for @progressLearned.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, one{word learned} other{words learned}}'**
+  String progressLearned(int n);
+
+  /// No description provided for @progressWeeks.
+  ///
+  /// In en, this message translates to:
+  /// **'Last 12 weeks'**
+  String get progressWeeks;
+
+  /// No description provided for @progressWeeksSummary.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, one{{n} day with a leaf} other{{n} days with a leaf}}'**
+  String progressWeeksSummary(int n);
+
+  /// No description provided for @progressLegendNone.
+  ///
+  /// In en, this message translates to:
+  /// **'No leaf'**
+  String get progressLegendNone;
+
+  /// No description provided for @progressLegendLeaf.
+  ///
+  /// In en, this message translates to:
+  /// **'Leaf'**
+  String get progressLegendLeaf;
+
+  /// No description provided for @progressLegendMark.
+  ///
+  /// In en, this message translates to:
+  /// **'You marked an item'**
+  String get progressLegendMark;
+
+  /// No description provided for @progressHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Mark items with “{know}” or “{again}” on the Today screen to fill in the darker squares.'**
+  String progressHint(String know, String again);
+
+  /// No description provided for @settingsShowProgress.
+  ///
+  /// In en, this message translates to:
+  /// **'Show progress'**
+  String get settingsShowProgress;
 }
 
 class _AppLocalizationsDelegate

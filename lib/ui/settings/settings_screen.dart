@@ -100,6 +100,21 @@ class SettingsScreen extends ConsumerWidget {
                         update((s) => s.copyWith(meaningLanguageCode: c)),
                   ),
                 ),
+                Semantics(
+                  toggled: settings.showProgress,
+                  child: SettingRow(
+                    icon: Icons.insights_rounded,
+                    title: l10n.settingsShowProgress,
+                    onTap: () => update(
+                      (s) => s.copyWith(showProgress: !s.showProgress),
+                    ),
+                    trailing: InkSwitch(
+                      value: settings.showProgress,
+                      onChanged: (v) =>
+                          update((s) => s.copyWith(showProgress: v)),
+                    ),
+                  ),
+                ),
               ],
             ),
             GroupLabel(l10n.settingsGroupLook),

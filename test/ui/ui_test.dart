@@ -348,6 +348,11 @@ Future<void> settle(WidgetTester tester) async {
 /// Scrolls [finder] into the upper part of its list, clear of any fixed
 /// bar at the bottom.
 Future<void> reveal(WidgetTester tester, Finder finder) async {
+  if (finder.evaluate().isEmpty) {
+    // It may be above, scrolled out of the lazily built list.
+    await tester.drag(find.byType(ListView).first, const Offset(0, 5000));
+    await settle(tester);
+  }
   await tester.scrollUntilVisible(
     finder,
     100,
