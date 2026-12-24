@@ -5,7 +5,7 @@ permalink: /privacy-policy
 
 # Dayleaf – Privacy Policy
 
-*Effective date: 6 November 2026*
+*Effective date: 24 December 2026*
 
 Dayleaf ("the app") is developed by Yusuf Ayçiçek. This policy explains what the app
 does with your data. In short, it collects nothing and sends nothing anywhere.
@@ -26,12 +26,18 @@ phone:
 - what was shown on which day (history), your favorites, and the words you marked
   "I know it" or "Show again";
 - the words, quotes and notes you add to "My list";
-- if you choose your own background photo, a small copy of that one photo (it is left
-  out of Android's backup; the app cannot see your other photos);
+- if you choose your own background photo, a small copy of that one photo (the
+  app cannot see your other photos);
 - a short technical log of the last background runs (time and result only).
 
 Only the app can read this data. It never leaves your device unless you send it
 yourself. Clearing the app's storage or uninstalling the app deletes all of it.
+
+**No backup.** Since version 1.1.2 the app's data is excluded from Android's cloud
+backup (Google account) and from the transfer to a new phone. On a new phone, or after
+reinstalling, the app therefore starts from scratch. In earlier versions, Android could
+include this data in your own Google backup if backup was turned on in your phone's
+settings; the developer never had access to it.
 
 ## Sharing
 
@@ -67,7 +73,7 @@ Questions: open an issue at
 
 # Dayleaf – Gizlilik Politikası
 
-*Yürürlük tarihi: 6 Kasım 2026*
+*Yürürlük tarihi: 24 Aralık 2026*
 
 Dayleaf'i ("uygulama") Yusuf Ayçiçek geliştirmiştir. Bu metin, uygulamanın
 verilerinizle ne yaptığını açıklar. Kısaca: hiçbir veri toplamaz ve hiçbir yere bir
@@ -88,12 +94,18 @@ Uygulama, çalışabilmek için şunları telefonunuzda kendi özel alanında sa
   göster" dediğiniz kelimeler;
 - "Benim listem"e eklediğiniz kelime, söz ve notlar;
 - kendi fotoğrafınızı arka plan seçerseniz yalnızca o fotoğrafın küçük bir kopyası
-  (Android yedeğine girmez; uygulama diğer fotoğraflarınızı göremez);
+  (uygulama diğer fotoğraflarınızı göremez);
 - son arka plan çalışmalarının kısa bir teknik günlüğü (yalnızca zaman ve sonuç).
 
 Bu verileri yalnızca uygulama okuyabilir. Siz kendiniz göndermedikçe cihazınızdan
 çıkmaz. Uygulamanın verilerini temizlediğinizde ya da uygulamayı kaldırdığınızda
 hepsi silinir.
+
+**Yedekleme yok.** 1.1.2 sürümünden itibaren uygulamanın verileri Android'in bulut
+yedeğine (Google hesabı) ve yeni telefona aktarıma dahil edilmez. Bu yüzden yeni
+telefonda ya da yeniden kurulumda uygulama sıfırdan başlar. Önceki sürümlerde,
+telefonun ayarlarında yedekleme açıksa Android bu verileri kendi Google yedeğinize
+ekleyebiliyordu; geliştiricinin bunlara hiçbir zaman erişimi olmadı.
 
 ## Paylaşma
 

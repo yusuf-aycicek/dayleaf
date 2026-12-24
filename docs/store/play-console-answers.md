@@ -3,7 +3,7 @@
 Play Console'daki "Uygulama içeriği" (App content) formları ve mağaza girişi için
 hazır cevaplar. Her cevabın yanında gerekçesi var; form değişirse gerekçeye bakarak
 karar verebilirsin. Dayanak: `android/app/src/main/AndroidManifest.xml` (yalnızca
-`SET_WALLPAPER` izni; `INTERNET` izni manifestten kaldırılmış) ve
+`SET_WALLPAPER` izni; `INTERNET` izni manifestten kaldırılmış, yedekleme kapalı) ve
 [gizlilik politikası](../privacy-policy.md).
 
 ## 1. Gizlilik politikası
@@ -89,6 +89,9 @@ Gerekçe (Google'ın tanımına göre):
   gönderemez.
 - Ayarlar, geçmiş ve favoriler yalnızca telefonda, uygulamanın kendi depolama alanında
   tutulur. Google'a göre cihazda kalan veri toplanmış sayılmaz.
+- Yedekleme yok (1.1.2'den itibaren): `allowBackup="false"` ve
+  `res/xml/data_extraction_rules.xml`, verileri Android'in bulut yedeğinden de cihazdan
+  cihaza aktarımdan da çıkarır. `test/data/no_backup_test.dart` bunu denetler.
 - Analitik, çökme raporu, reklam ya da üçüncü taraf SDK'sı yok.
 - "Paylaş" düğmesi kullanıcının kendi başlattığı bir işlem: görsel Android paylaşım
   menüsüne verilir, kullanıcı nereye gideceğini seçer. Google bunu da toplama ya da

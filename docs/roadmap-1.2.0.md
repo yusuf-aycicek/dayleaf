@@ -114,4 +114,4 @@ sürer. Pil tasarrufunda sistem işi geciktirebilir.
 
 ## Sürüm
 
-`versionCode 4`, `versionName 1.2.0`. Bu dalda AAB üretilmez ve Play'e yükleme yapılmaz.
+`versionCode 5` (4, 1.1.2 düzeltme sürümünde kullanıldı), `versionName 1.2.0`. Bu dalda AAB üretilmez ve Play'e yükleme yapılmaz.
