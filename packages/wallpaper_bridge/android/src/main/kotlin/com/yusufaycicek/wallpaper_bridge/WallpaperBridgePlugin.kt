@@ -63,6 +63,14 @@ class WallpaperBridgePlugin : FlutterPlugin, MethodChannel.MethodCallHandler, Ac
             }
             "setWallpaper" -> setWallpaper(call, result)
             "pickText" -> picker.pickText(result)
+            "pickPhoto" -> picker.pickPhoto(result)
+            "readPhoto" -> inBackground(result) {
+                PhotoStore.read(context, call.arguments<String>().orEmpty())
+            }
+            "clearPhoto" -> {
+                PhotoStore.clear(context)
+                result.success(null)
+            }
             "updateWidget" -> {
                 DayleafWidget.save(context, call.arguments<Map<String, Any?>>().orEmpty())
                 result.success(null)
@@ -73,6 +81,22 @@ class WallpaperBridgePlugin : FlutterPlugin, MethodChannel.MethodCallHandler, Ac
                 result.success(null)
             }
             else -> result.notImplemented()
+        }
+    }
+
+    private fun inBackground(result: MethodChannel.Result, work: () -> Any?) {
+        val worker = executor
+        if (worker == null) {
+            result.error("DETACHED", "Plugin is not attached to an engine", null)
+            return
+        }
+        worker.execute {
+            try {
+                val value = work()
+                mainHandler.post { result.success(value) }
+            } catch (e: Exception) {
+                mainHandler.post { result.error("FAILED", e.message, e.javaClass.name) }
+            }
         }
     }
 

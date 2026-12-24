@@ -740,4 +740,29 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get slotEvening => 'Tarde';
+
+  @override
+  String get settingsPhoto => 'Tu propia foto';
+
+  @override
+  String get photoOn => 'Activada';
+
+  @override
+  String get photoOff => 'Desactivada';
+
+  @override
+  String get photoHint =>
+      'Se usa como fondo desenfocado y oscurecido detrás del texto. La foto se copia en la app y nunca sale de tu teléfono.';
+
+  @override
+  String get photoChoose => 'Elegir una foto';
+
+  @override
+  String get photoChange => 'Cambiar la foto';
+
+  @override
+  String get photoRemove => 'Quitar';
+
+  @override
+  String get photoFailed => 'No se pudo abrir la foto';
 }

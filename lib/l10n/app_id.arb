@@ -202,5 +202,13 @@
   "settingsTwiceDaily": "Dua lembar sehari",
   "settingsTwiceDailySubtitle": "Satu di pagi hari dan satu mulai pukul 18.00. Lembar malam bisa muncul beberapa jam kemudian; buka aplikasi agar langsung tampil.",
   "slotMorning": "Pagi",
-  "slotEvening": "Malam"
+  "slotEvening": "Malam",
+  "settingsPhoto": "Fotomu sendiri",
+  "photoOn": "Aktif",
+  "photoOff": "Nonaktif",
+  "photoHint": "Dipakai sebagai latar buram dan gelap di belakang teks. Foto disalin ke aplikasi dan tidak pernah keluar dari ponselmu.",
+  "photoChoose": "Pilih foto",
+  "photoChange": "Ganti foto",
+  "photoRemove": "Hapus",
+  "photoFailed": "Foto tidak dapat dibuka"
 }

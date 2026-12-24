@@ -2,6 +2,7 @@ import 'dart:async';
 import 'dart:ui' as ui;
 
 import 'package:flutter/foundation.dart';
+import 'package:flutter/painting.dart' show decodeImageFromList;
 
 import '../core/app_config.dart';
 import '../core/clock.dart';
@@ -14,6 +15,7 @@ import '../domain/spaced_repetition.dart';
 import '../domain/user_settings.dart';
 import '../l10n/gen/app_localizations.dart';
 import '../platform/home_widget_port.dart';
+import '../platform/photo_port.dart';
 import '../platform/wallpaper_port.dart';
 import '../domain/style_selector.dart';
 import '../rendering/layout.dart';
@@ -56,6 +58,7 @@ class DailyWallpaperService {
     this.clock = const SystemClock(),
     this.systemLanguage,
     this.homeWidget,
+    this.photos,
     StyleRepository? styles,
   }) : styles = styles ?? StyleRepository(languages: appLanguages);
 
@@ -67,6 +70,10 @@ class DailyWallpaperService {
 
   /// The home screen widget; null where there is none (tests).
   final HomeWidgetPort? homeWidget;
+
+  /// The user's own background photo; null where there is none (tests).
+  final PhotoPort? photos;
+  (String, ui.Image)? _photo;
 
   /// Overrides the platform locale (tests).
   final String? systemLanguage;
@@ -393,7 +400,25 @@ class DailyWallpaperService {
       width: width,
       height: height,
       screen: screen,
+      photo: await _photoFor(settings.photoId),
     );
+  }
+
+  /// The decoded photo, kept because the history draws many small pictures.
+  /// Null, so the style's own background is drawn, when the file is gone.
+  Future<ui.Image?> _photoFor(String? id) async {
+    if (id == null) return null;
+    if (_photo case (final cached, final image) when cached == id) return image;
+    try {
+      final bytes = await photos?.read(id);
+      if (bytes == null) return null;
+      final image = await decodeImageFromList(bytes);
+      _photo = (id, image);
+      return image;
+    } catch (e) {
+      debugPrint('dayleaf: the photo could not be read: $e');
+      return null;
+    }
   }
 
   /// PNG of [pick] with the watermark, for sharing.
@@ -437,7 +462,8 @@ class DailyWallpaperService {
     String language,
   ) =>
       '$itemId|$styleName|${s.target.name}|$language|'
-      '${s.meaningLanguageFor(language)}|r3';
+      '${s.meaningLanguageFor(language)}|r3'
+      '${s.photoId == null ? '' : '|${s.photoId}'}';
 
   /// The screens to draw for [target], home first.
   static List<WallpaperScreen> screensFor(WallpaperTarget target) =>
@@ -486,5 +512,6 @@ DailyWallpaperService createDailyWallpaperService({
   content: ContentRepository(languages: appLanguages, throwOnErrors: false),
   port: const AndroidWallpaperPort(),
   homeWidget: const AndroidHomeWidgetPort(),
+  photos: const AndroidPhotoPort(),
   clock: clock,
 );

@@ -203,5 +203,13 @@
   "settingsTwiceDaily": "Günde iki yaprak",
   "settingsTwiceDailySubtitle": "Biri sabah, biri 18.00'den sonra. Akşam yaprağının gelmesi birkaç saat sürebilir; uygulamayı açarsan hemen gelir.",
   "slotMorning": "Sabah",
-  "slotEvening": "Akşam"
+  "slotEvening": "Akşam",
+  "settingsPhoto": "Kendi fotoğrafın",
+  "photoOn": "Açık",
+  "photoOff": "Kapalı",
+  "photoHint": "Yazının arkasında bulanık ve karartılmış arka plan olur. Fotoğraf uygulamaya kopyalanır, telefonundan çıkmaz.",
+  "photoChoose": "Fotoğraf seç",
+  "photoChange": "Fotoğrafı değiştir",
+  "photoRemove": "Kaldır",
+  "photoFailed": "Fotoğraf açılamadı"
 }

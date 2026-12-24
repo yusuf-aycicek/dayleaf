@@ -202,5 +202,13 @@
   "settingsTwiceDaily": "Zwei Blätter am Tag",
   "settingsTwiceDailySubtitle": "Eines am Morgen und eines ab 18 Uhr. Das Abendblatt kann einige Stunden brauchen; beim Öffnen der App erscheint es sofort.",
   "slotMorning": "Morgen",
-  "slotEvening": "Abend"
+  "slotEvening": "Abend",
+  "settingsPhoto": "Dein eigenes Foto",
+  "photoOn": "An",
+  "photoOff": "Aus",
+  "photoHint": "Wird als unscharfer, abgedunkelter Hintergrund hinter dem Text verwendet. Das Foto wird in die App kopiert und verlässt dein Telefon nie.",
+  "photoChoose": "Foto auswählen",
+  "photoChange": "Foto ändern",
+  "photoRemove": "Entfernen",
+  "photoFailed": "Das Foto konnte nicht geöffnet werden"
 }

@@ -179,6 +179,12 @@ final myListProvider = AsyncNotifierProvider<MyListNotifier, List<MyListItem>>(
   MyListNotifier.new,
 );
 
+/// The user's background photo, for its preview in the settings.
+final photoProvider = FutureProvider.autoDispose<Uint8List?>((ref) async {
+  final id = (await ref.watch(settingsProvider.future)).photoId;
+  return id == null ? null : ref.read(serviceProvider).photos?.read(id);
+});
+
 /// Today's pick (selecting it records it in the history).
 final todayProvider = FutureProvider<DailyPick?>((ref) async {
   final settings = await ref.watch(settingsProvider.future);

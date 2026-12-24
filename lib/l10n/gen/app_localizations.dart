@@ -1279,6 +1279,54 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Evening'**
   String get slotEvening;
+
+  /// No description provided for @settingsPhoto.
+  ///
+  /// In en, this message translates to:
+  /// **'Your own photo'**
+  String get settingsPhoto;
+
+  /// No description provided for @photoOn.
+  ///
+  /// In en, this message translates to:
+  /// **'On'**
+  String get photoOn;
+
+  /// No description provided for @photoOff.
+  ///
+  /// In en, this message translates to:
+  /// **'Off'**
+  String get photoOff;
+
+  /// No description provided for @photoHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Used as a blurred, darkened background behind the text. The photo is copied into the app and never leaves your phone.'**
+  String get photoHint;
+
+  /// No description provided for @photoChoose.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a photo'**
+  String get photoChoose;
+
+  /// No description provided for @photoChange.
+  ///
+  /// In en, this message translates to:
+  /// **'Change the photo'**
+  String get photoChange;
+
+  /// No description provided for @photoRemove.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove'**
+  String get photoRemove;
+
+  /// No description provided for @photoFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'The photo could not be opened'**
+  String get photoFailed;
 }
 
 class _AppLocalizationsDelegate

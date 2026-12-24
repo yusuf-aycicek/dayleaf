@@ -25,6 +25,7 @@ class UserSettings {
     this.onboardingComplete = false,
     this.showProgress = true,
     this.twiceDaily = false,
+    this.photoId,
   });
 
   /// Interface and content language; null means "follow the system".
@@ -58,6 +59,9 @@ class UserSettings {
 
   /// A second leaf from [eveningHour] on.
   final bool twiceDaily;
+
+  /// The user's own background photo; null draws the style's background.
+  final String? photoId;
 
   static const int eveningHour = 18;
 
@@ -96,6 +100,8 @@ class UserSettings {
   UserSettings withLevel(String language, CefrLevel level) =>
       copyWith(levels: {...levels, language: level});
 
+  UserSettings withPhoto(String? id) => _copy(photoId: id);
+
   UserSettings copyWith({
     String? languageCode,
     String? meaningLanguageCode,
@@ -109,6 +115,37 @@ class UserSettings {
     bool? onboardingComplete,
     bool? showProgress,
     bool? twiceDaily,
+  }) => _copy(
+    languageCode: languageCode,
+    meaningLanguageCode: meaningLanguageCode,
+    categoryIds: categoryIds,
+    levels: levels,
+    target: target,
+    styleSurprise: styleSurprise,
+    styleFamilies: styleFamilies,
+    styleName: styleName,
+    dailyChangeEnabled: dailyChangeEnabled,
+    onboardingComplete: onboardingComplete,
+    showProgress: showProgress,
+    twiceDaily: twiceDaily,
+    photoId: photoId,
+  );
+
+  /// [photoId] is always replaced, so that it can become null.
+  UserSettings _copy({
+    String? languageCode,
+    String? meaningLanguageCode,
+    List<String>? categoryIds,
+    Map<String, CefrLevel>? levels,
+    WallpaperTarget? target,
+    bool? styleSurprise,
+    List<String>? styleFamilies,
+    String? styleName,
+    bool? dailyChangeEnabled,
+    bool? onboardingComplete,
+    bool? showProgress,
+    bool? twiceDaily,
+    required String? photoId,
   }) => UserSettings(
     languageCode: languageCode ?? this.languageCode,
     meaningLanguageCode: meaningLanguageCode ?? this.meaningLanguageCode,
@@ -122,6 +159,7 @@ class UserSettings {
     onboardingComplete: onboardingComplete ?? this.onboardingComplete,
     showProgress: showProgress ?? this.showProgress,
     twiceDaily: twiceDaily ?? this.twiceDaily,
+    photoId: photoId,
   );
 
   Map<String, Object?> toJson() => {
@@ -137,6 +175,7 @@ class UserSettings {
     'onboardingComplete': onboardingComplete,
     'showProgress': showProgress,
     'twiceDaily': twiceDaily,
+    'photoId': photoId,
   };
 
   factory UserSettings.fromJson(Map<String, Object?> json) => UserSettings(
@@ -164,5 +203,6 @@ class UserSettings {
     onboardingComplete: json['onboardingComplete'] as bool? ?? false,
     showProgress: json['showProgress'] as bool? ?? true,
     twiceDaily: json['twiceDaily'] as bool? ?? false,
+    photoId: json['photoId'] as String?,
   );
 }

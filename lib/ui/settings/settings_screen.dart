@@ -19,6 +19,7 @@ import '../theme.dart';
 import '../widgets/style_picker.dart';
 import '../widgets/ya_logo.dart';
 import 'about_screen.dart';
+import 'photo_sheet.dart';
 
 class SettingsScreen extends ConsumerWidget {
   const SettingsScreen({super.key});
@@ -143,6 +144,19 @@ class SettingsScreen extends ConsumerWidget {
                         ),
                       ),
                     ),
+                  ),
+                ),
+                SettingRow(
+                  icon: Icons.photo_outlined,
+                  title: l10n.settingsPhoto,
+                  value: settings.photoId == null
+                      ? l10n.photoOff
+                      : l10n.photoOn,
+                  onTap: () => showModalBottomSheet<void>(
+                    context: context,
+                    showDragHandle: true,
+                    isScrollControlled: true,
+                    builder: (_) => const PhotoSheet(),
                   ),
                 ),
                 SettingRow(

@@ -36,6 +36,16 @@ abstract final class WallpaperBridge {
   static Future<Uint8List?> pickText() =>
       channel.invokeMethod<Uint8List>('pickText');
 
+  /// Opens the system photo picker and saves a small copy of the chosen
+  /// photo in place of the earlier one; its id, or null when cancelled.
+  static Future<String?> pickPhoto() =>
+      channel.invokeMethod<String>('pickPhoto');
+
+  static Future<Uint8List?> readPhoto(String id) =>
+      channel.invokeMethod<Uint8List>('readPhoto', id);
+
+  static Future<void> clearPhoto() => channel.invokeMethod<void>('clearPhoto');
+
   /// Stores and shows [snapshot] on the home screen widget.
   static Future<void> updateWidget(Map<String, Object?> snapshot) =>
       channel.invokeMethod<void>('updateWidget', snapshot);

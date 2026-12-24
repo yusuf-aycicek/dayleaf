@@ -728,4 +728,29 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get slotEvening => 'Malam';
+
+  @override
+  String get settingsPhoto => 'Fotomu sendiri';
+
+  @override
+  String get photoOn => 'Aktif';
+
+  @override
+  String get photoOff => 'Nonaktif';
+
+  @override
+  String get photoHint =>
+      'Dipakai sebagai latar buram dan gelap di belakang teks. Foto disalin ke aplikasi dan tidak pernah keluar dari ponselmu.';
+
+  @override
+  String get photoChoose => 'Pilih foto';
+
+  @override
+  String get photoChange => 'Ganti foto';
+
+  @override
+  String get photoRemove => 'Hapus';
+
+  @override
+  String get photoFailed => 'Foto tidak dapat dibuka';
 }

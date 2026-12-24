@@ -6,6 +6,7 @@ import 'package:flutter/painting.dart';
 import '../core/seeded_random.dart';
 import 'layout.dart';
 import 'style/layouts.dart';
+import 'style/photo_background.dart';
 import 'style/style_book.dart';
 import 'wallpaper_content.dart';
 
@@ -27,11 +28,19 @@ abstract final class WallpaperRenderer {
     required int width,
     required int height,
     WallpaperScreen screen = .home,
+    ui.Image? photo,
   }) async {
     final size = Size(width.toDouble(), height.toDouble());
     final recorder = ui.PictureRecorder();
     final canvas = Canvas(recorder, Offset.zero & size);
-    final report = paint(canvas, size, content, recipe, screen: screen);
+    final report = paint(
+      canvas,
+      size,
+      content,
+      recipe,
+      screen: screen,
+      photo: photo,
+    );
     final picture = recorder.endRecording();
     try {
       return RenderedWallpaper(await picture.toImage(width, height), report);
@@ -42,23 +51,25 @@ abstract final class WallpaperRenderer {
 
   /// Background, then layout. The background is seeded by the day, the
   /// category and the recipe: the same day always gives the same picture.
-  /// [screen] picks the text area; the background keeps out of it.
+  /// [screen] picks the text area; the background keeps out of it. With a
+  /// [photo] the photo is the background, in its own colors.
   static LayoutReport paint(
     Canvas canvas,
     Size size,
     WallpaperContent content,
     StyleRecipe recipe, {
     WallpaperScreen screen = .home,
+    ui.Image? photo,
   }) {
     // The lock band is short: when the lock version still does not fit,
     // the body goes too (a dry run decides, on a throwaway canvas).
     if (screen == .lock && content.compact && content.body != null) {
       final dry = ui.PictureRecorder();
-      final report = _paint(Canvas(dry), size, content, recipe, screen);
+      final report = _paint(Canvas(dry), size, content, recipe, screen, photo);
       dry.endRecording().dispose();
       if (report.overflowed) content = content.forLock(keepBody: false);
     }
-    return _paint(canvas, size, content, recipe, screen);
+    return _paint(canvas, size, content, recipe, screen, photo);
   }
 
   static LayoutReport _paint(
@@ -67,11 +78,16 @@ abstract final class WallpaperRenderer {
     WallpaperContent content,
     StyleRecipe recipe,
     WallpaperScreen screen,
+    ui.Image? photo,
   ) {
-    final bg = recipe.background.paint(
+    final background = photo == null
+        ? recipe.background
+        : PhotoBackground(photo);
+    final palette = photo == null ? recipe.palette : PhotoBackground.palette;
+    final bg = background.paint(
       canvas,
       size,
-      recipe.palette,
+      palette,
       SeededRandom.of([
         'background',
         content.day,
@@ -84,7 +100,7 @@ abstract final class WallpaperRenderer {
       canvas,
       size,
       content,
-      recipe.palette,
+      palette,
       recipe.fonts,
       bg,
     );

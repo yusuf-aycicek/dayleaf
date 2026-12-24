@@ -87,7 +87,8 @@ yaklaşık 21.00 arasında gelir, uygulama açılırsa hemen.
 ## 5. Kendi fotoğrafın
 
 **Tasarım.** Ayarlar'da "Kendi fotoğrafın". Android fotoğraf seçicisi (13+), eskilerde sistem
-belge seçicisi. Seçilen fotoğraf küçültülüp uygulamanın özel klasörüne kopyalanır; özgün dosyaya
+belge seçicisi. Seçilen fotoğraf küçültülüp uygulamanın Android yedeğine
+girmeyen özel klasörüne kopyalanır; özgün dosyaya
 bir daha erişilmez. Çizimde fotoğraf ekranı kaplar, bulanıklaştırılır ve koyu bir katmanla
 örtülür. Yazı, en açık fotoğrafta bile 4,5:1 kontrastı geçen sabit bir açık renk paletiyle
 yazılır; bu, bembeyaz bir fotoğrafla testte denetlenir.

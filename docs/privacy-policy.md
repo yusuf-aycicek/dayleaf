@@ -25,6 +25,9 @@ phone:
   whether the daily change is on);
 - what was shown on which day (history), your favorites, and the words you marked
   "I know it" or "Show again";
+- the words, quotes and notes you add to "My list";
+- if you choose your own background photo, a small copy of that one photo (it is left
+  out of Android's backup; the app cannot see your other photos);
 - a short technical log of the last background runs (time and result only).
 
 Only the app can read this data. It never leaves your device unless you send it
@@ -83,6 +86,9 @@ Uygulama, çalışabilmek için şunları telefonunuzda kendi özel alanında sa
   stil, günlük değişimin açık olup olmadığı);
 - hangi gün ne gösterildiği (geçmiş), favorileriniz, "Biliyorum" ya da "Tekrar
   göster" dediğiniz kelimeler;
+- "Benim listem"e eklediğiniz kelime, söz ve notlar;
+- kendi fotoğrafınızı arka plan seçerseniz yalnızca o fotoğrafın küçük bir kopyası
+  (Android yedeğine girmez; uygulama diğer fotoğraflarınızı göremez);
 - son arka plan çalışmalarının kısa bir teknik günlüğü (yalnızca zaman ve sonuç).
 
 Bu verileri yalnızca uygulama okuyabilir. Siz kendiniz göndermedikçe cihazınızdan

@@ -224,5 +224,13 @@
   "settingsTwiceDaily": "Two leaves a day",
   "settingsTwiceDailySubtitle": "One in the morning and another from 6 pm. The evening one may take a few hours to appear; opening the app brings it at once.",
   "slotMorning": "Morning",
-  "slotEvening": "Evening"
+  "slotEvening": "Evening",
+  "settingsPhoto": "Your own photo",
+  "photoOn": "On",
+  "photoOff": "Off",
+  "photoHint": "Used as a blurred, darkened background behind the text. The photo is copied into the app and never leaves your phone.",
+  "photoChoose": "Choose a photo",
+  "photoChange": "Change the photo",
+  "photoRemove": "Remove",
+  "photoFailed": "The photo could not be opened"
 }

@@ -727,4 +727,29 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get slotEvening => 'Akşam';
+
+  @override
+  String get settingsPhoto => 'Kendi fotoğrafın';
+
+  @override
+  String get photoOn => 'Açık';
+
+  @override
+  String get photoOff => 'Kapalı';
+
+  @override
+  String get photoHint =>
+      'Yazının arkasında bulanık ve karartılmış arka plan olur. Fotoğraf uygulamaya kopyalanır, telefonundan çıkmaz.';
+
+  @override
+  String get photoChoose => 'Fotoğraf seç';
+
+  @override
+  String get photoChange => 'Fotoğrafı değiştir';
+
+  @override
+  String get photoRemove => 'Kaldır';
+
+  @override
+  String get photoFailed => 'Fotoğraf açılamadı';
 }

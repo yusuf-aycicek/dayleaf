@@ -202,5 +202,13 @@
   "settingsTwiceDaily": "Dos hojas al día",
   "settingsTwiceDailySubtitle": "Una por la mañana y otra desde las 18:00. La de la tarde puede tardar unas horas; al abrir la app aparece al momento.",
   "slotMorning": "Mañana",
-  "slotEvening": "Tarde"
+  "slotEvening": "Tarde",
+  "settingsPhoto": "Tu propia foto",
+  "photoOn": "Activada",
+  "photoOff": "Desactivada",
+  "photoHint": "Se usa como fondo desenfocado y oscurecido detrás del texto. La foto se copia en la app y nunca sale de tu teléfono.",
+  "photoChoose": "Elegir una foto",
+  "photoChange": "Cambiar la foto",
+  "photoRemove": "Quitar",
+  "photoFailed": "No se pudo abrir la foto"
 }
